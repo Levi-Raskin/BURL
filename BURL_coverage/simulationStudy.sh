@@ -2,13 +2,13 @@
 
 ntips=(8 16 32)
 ntraits=(8 16 32)
-nimp=(0 8 16 32)
-nobsv=(2 4 8 16)
+nimp=(8)
+nobsv=(8)
 
-max_jobs=6
+max_jobs=1
 
 nc=250000
-nr=100
+nr=20
 
 run_burlc () {
     local t="$1" tr="$2" im="$3" no="$4"
