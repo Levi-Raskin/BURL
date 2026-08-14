@@ -1,0 +1,14 @@
+Output file name:                      /Users/levir/Documents/GitHub/BURL/test
+Chain length:                          1000000
+Number of chains:                      1
+Number of threads:                     1
+Print-to-screen frequency:             100000
+Chain sampling frequency:              1000
+---------------------------------------
+Number of repetitions:                 20
+Number of tips:                        5
+Number of traits:                      5
+Number of missing observations:        2
+Number of observations per tip:        5
+---------------------------------------
+Time elapsed (minutes):                44.2s
