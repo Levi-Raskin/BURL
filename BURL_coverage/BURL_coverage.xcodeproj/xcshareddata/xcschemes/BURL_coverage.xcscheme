@@ -61,7 +61,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-ntips 5"
+            argument = "-ntips 10"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument

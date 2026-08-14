@@ -1026,7 +1026,7 @@ Eigen::MatrixXd Probability::Wishart::rv(RandomVariable* rng, Eigen::MatrixXd* V
     for(int i = 0; i < dim; i++){
         for(int j = 0; j < dim; j++){
             if(i==j)
-                A(i,j) = std::sqrt(Probability::ChiSquare::rv(rng, (n - i + 1)));
+                A(i,j) = std::sqrt(Probability::ChiSquare::rv(rng, (n - i)));
             else if(i > j)
                 A(i,j) = Probability::Normal::rv(rng); //standard normal
         }
@@ -1218,7 +1218,7 @@ double Probability::InverseWishart::lnPdf(const Eigen::MatrixXd& x, const Eigen:
     thread_local static double logPi = std::log(PI);
     double multiGammaRes = p * (p - 1) / 4.0 * logPi;
     for (int j = 1; j <= p; ++j) {
-        multiGammaRes += std::lgamma(vHalf - (1-j) / 2.0);
+        multiGammaRes += std::lgamma(vHalf + (1-j) / 2.0);
     }
     res -= multiGammaRes;
     
@@ -1228,6 +1228,83 @@ double Probability::InverseWishart::lnPdf(const Eigen::MatrixXd& x, const Eigen:
     
     return res;
 }
+
+/* Lower-triangular Bartlett factor A: A*A^T ~ Wishart(I, dof).
+   Draw order (diagonal chi-square, then the sub-diagonal normals of that
+   row) is identical to the existing InverseWishart::rv(), so the random
+   number stream is unchanged. This is the ONLY part of an inverse Wishart
+   draw that consumes the RNG - keeping it separate is what lets the rest
+   of the draw run on a worker thread. */
+void Probability::InverseWishart::bartlettFactor(RandomVariable* rng, Eigen::MatrixXd& A, double n) {
+ 
+    const int p = (int)A.rows();
+    if (n <= p - 1)
+        Msg::error("dof needs to be greater than p - 1");
+    A.setZero();
+    for (int i = 0; i < p; ++i)
+        {
+        A(i,i) = std::sqrt(Probability::ChiSquare::rv(rng, n - i));
+        for (int j = 0; j < i; ++j)
+            A(i,j) = Probability::Normal::rv(rng);
+        }
+}
+ 
+/* X ~ InverseWishart(psiN, dof), given L with L*L^T = psiN and a Bartlett
+   factor A drawn at `dof` degrees of freedom.
+ 
+     W = A A^T            ~ Wishart(I, n)
+     L W^-1 L^T           ~ InverseWishart(L I L^T, n) = InverseWishart(psiN, n)
+     L W^-1 L^T = M M^T   with M^T = A^-1 L^T
+ 
+   so one triangular solve and one symmetric product replace the two
+   explicit matrix inverses in the current sampler. `scratch` must be
+   p x p and is overwritten. Contains no RNG calls - thread safe. */
+void Probability::InverseWishart::rvFromBartlett(Eigen::MatrixXd& out, Eigen::MatrixXd& scratch, const Eigen::MatrixXd& scaleCholLower, const Eigen::MatrixXd& A) {
+ 
+    scratch = scaleCholLower.transpose();
+    A.triangularView<Eigen::Lower>().solveInPlace(scratch);   // scratch = A^-1 L^T
+    out.noalias() = scratch.transpose() * scratch;            // out     = M M^T
+}
+ 
+/* The dof- and psi-dependent (i.e. constant) part of the IW log density:
+      (v/2)log|psi| - (v*p/2)log2 - log Gamma_p(v/2)
+   Call once at construction and keep the double. */
+double Probability::InverseWishart::lnNormalizingConstant(const Eigen::MatrixXd& psi, double v) {
+ 
+    const int p = (int)psi.cols();
+    if (v <= p - 1)
+        Msg::error("dof needs to be greater than p - 1");
+ 
+    Eigen::LLT<Eigen::MatrixXd> llt(psi);
+    if (llt.info() != Eigen::Success)
+        Msg::error("scale matrix of the inverse Wishart is not positive definite");
+ 
+    const double vHalf     = 0.5 * v;
+    const double logDetPsi = 2.0 * llt.matrixLLT().diagonal().array().log().sum();
+ 
+    double res = vHalf * logDetPsi - vHalf * p * std::log(2.0);
+ 
+    double lnMultiGamma = 0.25 * p * (p - 1.0) * std::log(PI);
+    for (int j = 1; j <= p; ++j)
+        lnMultiGamma += std::lgamma(vHalf + (1.0 - j) / 2.0);
+    res -= lnMultiGamma;
+ 
+    return res;
+}
+ 
+/* IW log density from a cached Cholesky factor of the support.
+      log|X|            -> passed in (2*sum log L_ii, already cached)
+      trace(psi X^-1)   -> || L_x^-1 L_psi ||_F^2   (one triangular solve)
+   `scratch` must be p x p and is overwritten. No lgamma, no determinant,
+   no inverse - thread safe. */
+double Probability::InverseWishart::lnPdfFromCholesky(const Eigen::MatrixXd& xCholLower, double xLogDet, const Eigen::MatrixXd& psiCholLower, double v, double lnNormConst, Eigen::MatrixXd& scratch) {
+ 
+    const int p = (int)xCholLower.rows();
+    scratch = psiCholLower;
+    xCholLower.triangularView<Eigen::Lower>().solveInPlace(scratch);
+    return lnNormConst - 0.5 * (v + p + 1.0) * xLogDet - 0.5 * scratch.squaredNorm();
+}
+
 
 #pragma mark - LKJ
 

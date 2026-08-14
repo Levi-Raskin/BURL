@@ -129,6 +129,11 @@ namespace  Probability {
         Eigen::MatrixXd rv(RandomVariable* rng, Eigen::MatrixXd* psi, double n);
         double          lnPdf(const Eigen::MatrixXd& x, const Eigen::MatrixXd& psi, double v);
         double          lnPdf(Eigen::MatrixXd* support, Eigen::MatrixXd* scale, double dof);
+        void            bartlettFactor(RandomVariable* rng, Eigen::MatrixXd& A, double dof);
+        void            rvFromBartlett(Eigen::MatrixXd& out, Eigen::MatrixXd& scratch, const Eigen::MatrixXd& scaleCholLower, const Eigen::MatrixXd& A);
+        double          lnNormalizingConstant(const Eigen::MatrixXd& psi, double dof);
+        double          lnPdfFromCholesky(const Eigen::MatrixXd& xCholLower, double xLogDet, const Eigen::MatrixXd& psiCholLower, double dof, double lnNormConst, Eigen::MatrixXd& scratch);
+
     }
     
     namespace LKJ{
