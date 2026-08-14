@@ -24,33 +24,13 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         double                                          update(void);
         void                                            updateForAcceptance(void);
         void                                            updateForRejection(void);
-
-        // ---- cached factorization of the current value ------------------
-        // Downstream code (the tip likelihood, the mean's random-walk
-        // proposal, the missing-data conditionals) all need chol(Sigma) and
-        // log|Sigma|. The Gibbs draw already has to factorize, so hand the
-        // factor out instead of letting three other places redo it.
-        // `version` ticks every time value[0] changes: use it to invalidate
-        // anything you derive from Sigma.
         const Eigen::MatrixXd&                          getCholeskyLower(void) const { return cholLower; }
         double                                          getLogDeterminant(void) const { return logDet; }
         unsigned long                                   getVersion(void) const { return version; }
-
-        // ---- cached sufficient statistics of the data -------------------
-        // sum_i (y_i - mu)(y_i - mu)^T = Sc + n (ybar - mu)(ybar - mu)^T
-        // with Sc the centred scatter. Sc and ybar depend only on the data,
-        // so the O(n p^2) pass happens once per data change instead of once
-        // per Gibbs draw, and the draw itself becomes O(p^2).
-        // Call markDataDirty() whenever tipDataComplete changes (imputation).
         void                                            markDataDirty(void) { dataMomentsDirty = true; }
         void                                            refreshDataMoments(void);
         const Eigen::VectorXd&                          getDataMean(void) { refreshDataMoments(); return dataMean; }
         const Eigen::MatrixXd&                          getCenteredScatter(void) { refreshDataMoments(); return centeredScatter; }
-
-        // ---- split Gibbs draw, for the joint (parallel) VCV sweep --------
-        // drawBartlettFactor() is the only half that touches the RNG and
-        // must run on the calling thread; completeGibbsDraw() is pure linear
-        // algebra on this object's own storage and is thread safe.
         void                                            drawBartlettFactor(RandomVariable* rng);
         void                                            completeGibbsDraw(void);
 

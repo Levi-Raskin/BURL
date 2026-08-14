@@ -83,10 +83,6 @@ TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : Phylogeneti
     if(numRows == 1 && missingPkVals.empty() == false)
         Msg::error("Imputation of species mean missing data not yet supported; coming soon");
 
-    // Seed the imputed cells at the observed column mean rather than at the
-    // ParameterDouble default. Costs nothing and starts the imputation Gibbs
-    // sampler somewhere sensible instead of dragging the initial species mean
-    // toward the default value during burn-in.
     if(numRows > 1 && missingPkVals.empty() == false){
         for(int j = 0; j < numCols; j++){
             double sum = 0.0;
@@ -151,8 +147,6 @@ TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : Phylogeneti
         numCnumR = (double)numCols * (double)numRows;
         term1    = -numCnumR / 2 * log2pi;
 
-        // prime the caches so that the very first accept/reject has a valid
-        // "last accepted" value to fall back on
         cachedLnL = computeLnLikelihood();
         cachedLnP = computeLnPriorProbability();
         lnLDirty  = false;
@@ -222,13 +216,6 @@ std::vector<double> TipModelV2::getParameterString(void){
     return parmValues;
 }
 
-/* sum_i (y_i - mu)' S^-1 (y_i - mu)
-     = trace(S^-1 Sc) + n (ybar - mu)' S^-1 (ybar - mu)
-   with Sc the centred scatter. The first term depends only on Sigma and the
-   data, so it is cached and refreshed once per VCV draw; a mean proposal then
-   costs one p-vector triangular solve instead of an O(n p^2) pass with a
-   fresh Cholesky. For Homo sapiens (n in the hundreds) that is the single
-   biggest per-cycle saving in the model. */
 double TipModelV2::computeLnLikelihood(void){
     if(numRows == 1)
         return 0.0;
@@ -303,8 +290,6 @@ void TipModelV2::rebuildUpdatableParameters(void){
             updatableParameters.push_back(p);
 }
 
-/* Called by BURL when the intraspecific VCVs are being redrawn as one joint
-   Gibbs block, so the per-tip VCV move must be taken out of the mixture. */
 void TipModelV2::disableVarianceMove(void){
     if(numRows == 1)
         return;
@@ -312,10 +297,6 @@ void TipModelV2::disableVarianceMove(void){
     rebuildUpdatableParameters();
 }
 
-/* Likewise for the mean: once BURL sweeps it with an exact Gibbs draw the
-   random-walk proposal is strictly worse, so take it out of the mixture. The
-   console line goes with it - a Gibbs move accepts every time and an
-   acceptance ratio pinned at 1.0 is noise on the screen, not diagnostics. */
 void TipModelV2::disableMeanMove(void){
     if(numRows == 1)
         return;
@@ -328,13 +309,6 @@ void TipModelV2::disableMeanMove(void){
 //  joint mean sweep
 // ---------------------------------------------------------------------
 
-/* mu moved, so the (ybar - mu) term of the likelihood is stale. Note what is
-   NOT invalidated: traceTerm and log|Sigma| are functions of Sigma and the
-   data only, so the cached factorization survives; the centred scatter and
-   data mean are functions of the data only, so the VCV parameter needs no
-   markDataDirty(); and the pattern caches for imputation depend on Sigma
-   alone. This is the whole payoff of splitting the quadratic form the way
-   computeLnLikelihood() does - a new mean costs one p-vector solve. */
 void TipModelV2::setMean(const Eigen::VectorXd& m){
     if(numRows == 1)
         Msg::error("tried to set the mean of " + tipName + ", whose species mean is fixed without error");
@@ -381,10 +355,6 @@ double TipModelV2::update(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
     meanMoved = false;
 
-    // With BURL sweeping both the mean and the VCV as joint Gibbs blocks the
-    // within-tip mixture is usually empty, and imputation is the only thing
-    // left to do. Falling through to the mixture below would index an empty
-    // updatableParameters.
     const bool onlyImputation = updatableParameters.empty();
     if(onlyImputation == true && hasMissingData == false)
         Msg::error("nothing left to update within " + tipName + "; it should not be in BURL's tip-move list");
@@ -439,8 +409,6 @@ void TipModelV2::updateForRejection(void){
     if(numRows > 1){
         if(gibbsPkUpdate == true){
             numImputationRejections++;
-            // restore only the cells that were touched instead of rebuilding
-            // the whole completed matrix through the missingPkVals map
             for(size_t k = 0; k < updatedImpPkDoubles.size(); k++){
                 updatedImpPkDoubles[k]->updateForRejection();
                 tipDataComplete(updatedImpPkIdx[k].first, updatedImpPkIdx[k].second) = updatedImpPkDoubles[k]->getValue();
@@ -450,8 +418,6 @@ void TipModelV2::updateForRejection(void){
         }else{
             updatedParameter->updateForRejection();
         }
-        // the state is back to the last accepted one, so the last accepted
-        // likelihood and prior are valid again - no recomputation needed
         cachedLnL = acceptedLnL;
         cachedLnP = acceptedLnP;
         lnLDirty  = false;
@@ -472,11 +438,6 @@ void TipModelV2::updateTipDataComplete(void){
             }
 }
 
-/* Sigma12 Sigma22^-1 and chol(Sigma11 - Sigma12 Sigma22^-1 Sigma21) depend
-   only on Sigma, not on the mean or the data, so they are built once per VCV
-   draw rather than once per imputation move - and, critically, once per
-   pattern rather than once per row. The old code factorized sigmaCond inside
-   Probability::MultivariateNormal::rv() for every single row. */
 void TipModelV2::refreshPatternCaches(void){
     const Eigen::MatrixXd& S = taxonVariance->getValue();
 
@@ -597,8 +558,6 @@ void TipModelV2::drawVarianceBartlett(RandomVariable* rng){
     taxonVariance->drawBartlettFactor(rng);
 }
 
-/* Runs on a worker thread. Touches only this tip model, its own two
-   parameters and its own scratch buffers; reads (never writes) the mean. */
 void TipModelV2::completeVarianceDraw(void){
     if(numRows == 1)
         return;

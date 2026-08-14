@@ -65,9 +65,6 @@ class BURL : public MultivariateBrownianMotionV2{
         Eigen::MatrixXd                                                             evoPsiNCholLower;
         Eigen::MatrixXd                                                             psiCholLower;
         Eigen::MatrixXd                                                             lnPScratch;
-        // Q = C^-1 - C^-1 1 1' C^-1 / (1' C^-1 1), the precision the contrast
-        // likelihood puts on the tip means. Depends only on the tree, which is
-        // fixed, so it is built once. Indexed by tip node index.
         Eigen::MatrixXd                                                             phyloPrecision;
         Eigen::MatrixXd                                                             evoVcvInverse;
         Eigen::MatrixXd                                                             meanPrecision;      // Lambda_i

@@ -32,13 +32,6 @@ ParameterIntraspecificMean::ParameterIntraspecificMean(double prob, std::string 
 
     proposalCholLower.resize(nTraits, nTraits);
 
-    // NOTE: the old constructor drew nTraits normal deviates into mu0 and
-    // then immediately overwrote mu0 with zeros, and built psi/dof/lambda
-    // that were never read (lnProbability() returns 0 - the prior on the
-    // mean lives in the Brownian motion layer). All of that is gone. The
-    // only visible consequence is that the random number stream shifts by
-    // nTraits draws per taxon, so runs are not bit-identical to previous
-    // ones (they are of course statistically identical).
 }
 
 double ParameterIntraspecificMean::lnProbability(void){
@@ -73,11 +66,6 @@ double ParameterIntraspecificMean::updateMHmvNDraw(void){
         }
     }
 
-    // Proposal covariance is windowSize^2 * Sigma / nObs, so its Cholesky
-    // factor is just (windowSize/sqrt(nObs)) * chol(Sigma). Sigma only moves
-    // on a Gibbs VCV draw, so instead of factorizing a p x p matrix on every
-    // single mean proposal we scale the factor the VCV parameter already
-    // cached, and only when it (or the tuning window) actually changed.
     const unsigned long v = varianceCovariance->getVersion();
     if(proposalDirty == true || v != cachedVcvVersion){
         proposalScale     = windowSize / std::sqrt((double)nObs);
@@ -86,7 +74,6 @@ double ParameterIntraspecificMean::updateMHmvNDraw(void){
         proposalDirty     = false;
     }
 
-    // mean[0] = mean[1] + L z  (symmetric random walk -> hastings ratio 0)
     Probability::MultivariateNormal::rv(&rng, mean[0], mean[1], proposalCholLower);
     return 0.0;
 }

@@ -30,27 +30,12 @@ class TipModelV2 : public PhylogeneticModel{
         void                                                                updateForRejection(void);
 
         // ---- interface used by BURL ------------------------------------
-        // hasIntraspecificParameters(): false for a taxon represented by a
-        //   single row (species mean known without error) - it has nothing
-        //   to update, so BURL should not waste cycles proposing to it.
-        // lastMoveChangedTipMean(): lets BURL skip the contrast pass and the
-        //   evolutionary likelihood when the move was a within-tip Gibbs draw.
         bool                                                                hasIntraspecificParameters(void) const { return numRows > 1; }
         bool                                                                lastMoveChangedTipMean(void) const { return meanMoved; }
         void                                                                disableVarianceMove(void);
-        // hasWithinTipMoves(): with both the mean and the VCV drawn as joint
-        //   Gibbs blocks in BURL, a taxon with complete data has nothing left
-        //   in its own move mixture. BURL must not propose to such a taxon,
-        //   because update() would have no parameter to pick.
         bool                                                                hasWithinTipMoves(void) const { return numRows > 1 && (hasMissingData == true || updatableParameters.empty() == false); }
 
         // ---- joint mean Gibbs sweep -------------------------------------
-        // The full conditional of mu_i couples the tip likelihood to the
-        // Brownian motion prior, i.e. to the tree and the evolutionary VCV,
-        // neither of which this class can see. So BURL forms the conditional
-        // and hands the draw back through setMean(); everything this class
-        // owns - the sufficient statistics and the cached factorization of
-        // Sigma_i - is exposed read-only for that purpose.
         void                                                                setMean(const Eigen::VectorXd& m);
         void                                                                commitMeanDraw(void);
         void                                                                revertMeanDraw(void);
@@ -60,10 +45,6 @@ class TipModelV2 : public PhylogeneticModel{
         const Eigen::MatrixXd&                                              getVarianceCholeskyLower(void);
 
         // ---- joint (optionally parallel) VCV sweep ----------------------
-        // Sigma_i | mu_i, Y_i is conditionally independent across taxa, so
-        // all of them can be redrawn in one blocked Gibbs step. Phase 1 is
-        // the only part that touches the RNG; phase 2 is pure linear algebra
-        // on this object and is safe to run on a worker thread.
         void                                                                drawVarianceBartlett(RandomVariable* rng);
         void                                                                completeVarianceDraw(void);
         void                                                                commitVarianceDraw(void);
