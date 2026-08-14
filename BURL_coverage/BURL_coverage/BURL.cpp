@@ -37,13 +37,9 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
     evoLnPDirty(true),
     tipMeanMoved(false),
     updateTipsOn(true),
-    pool(nullptr),
     savedTipIdx(-1){
 
     UserSettings& settings = UserSettings::userSettings();
-    if(settings.getWithIntraspecific() == false)
-        updateTipsOn = false;
-    withPhylo = settings.getWithPhylogeny();
 
     fixedTree = Tree(*backbone);
 
@@ -109,26 +105,7 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
         tipNames.push_back(s.first);
 
         TipModelV2* newTipModel = nullptr;
-        if(settings.getWithIntraspecific() == false){
-            Eigen::MatrixXd mean = Eigen::MatrixXd::Zero(1, s.second.cols());
-            Eigen::VectorXi nObserved = Eigen::VectorXi::Zero(s.second.cols());
-            for(int i = 0; i < s.second.rows(); i++){
-                for(int j = 0; j < s.second.cols(); j++){
-                    if(!std::isnan(s.second(i,j))){
-                        mean(0, j) += s.second(i,j);
-                        nObserved(j)++;
-                    }
-                }
-            }
-            for(int j = 0; j < s.second.cols(); j++){
-                if(nObserved(j) == 0)
-                    Msg::error("Taxon " + s.first + " has no observed values for trait " + std::to_string(j) + "; cannot compute a species mean");
-                mean(0, j) /= (double)nObserved(j);
-            }
-            newTipModel = new TipModelV2(s.first, mean, this);
-        }else{
-            newTipModel = new TipModelV2(s.first, s.second, this);
-        }
+        newTipModel = new TipModelV2(s.first, s.second, this);
         tipModels.push_back(newTipModel);   // tipModels[k] now guaranteed to correspond to tipNames[k]
     }
 
@@ -221,32 +198,18 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
 }
 
 BURL::~BURL(void){
-    if(pool != nullptr)
-        delete pool;
     for(TipModelV2* t : tipModels)
         delete t;
-}
-
-void BURL::setNumberOfThreads(int n){
-    if(pool != nullptr){
-        delete pool;
-        pool = nullptr;
-    }
-    numThreads = n;
-    if(n > 1 && updatableTips.size() > 1)
-        pool = new ThreadPool(n);
 }
 
 double BURL::lnLikelihood(void){
     double lnl = 0.0;
 
-    if(withPhylo == true){
-        if(evoLnLDirty == true){
-            evoLnLCached = evoLnLikelihood();
-            evoLnLDirty  = false;
-        }
-        lnl += evoLnLCached;
+    if(evoLnLDirty == true){
+        evoLnLCached = evoLnLikelihood();
+        evoLnLDirty  = false;
     }
+    lnl += evoLnLCached;
 
     for(TipModelV2* t : tipModels)
         lnl += t->lnLikelihood();
@@ -313,30 +276,9 @@ double BURL::jointVarianceSweep(void){
 
     for(TipModelV2* t : updatableTips)
         t->drawVarianceBartlett(&rng);
-
-    if(pool != nullptr){
-        {
-            std::lock_guard<std::mutex> lk(sweepMutex);
-            sweepRemaining = (int)updatableTips.size();
-        }
-        for(TipModelV2* t : updatableTips){
-            TipModelV2* tip = t;
-            pool->enqueue([this, tip]{
-                tip->completeVarianceDraw();
-                {
-                    std::lock_guard<std::mutex> lk(this->sweepMutex);
-                    this->sweepRemaining--;
-                }
-                this->sweepCv.notify_one();
-            });
-        }
-        std::unique_lock<std::mutex> lk(sweepMutex);
-        sweepCv.wait(lk, [this]{ return this->sweepRemaining == 0; });
-    }else{
-        for(TipModelV2* t : updatableTips)
-            t->completeVarianceDraw();
-    }
-
+    for(TipModelV2* t : updatableTips)
+        t->completeVarianceDraw();
+        
     return std::numeric_limits<double>::max();
 }
 
@@ -394,11 +336,9 @@ void BURL::buildPhylogeneticPrecision(void){
 double BURL::jointMeanSweep(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
 
-    if(withPhylo == true){
-        evoVcvInverse.setIdentity();
-        evoChol.triangularView<Eigen::Lower>().solveInPlace(evoVcvInverse);
-        evoChol.transpose().triangularView<Eigen::Upper>().solveInPlace(evoVcvInverse);
-    }
+    evoVcvInverse.setIdentity();
+    evoChol.triangularView<Eigen::Lower>().solveInPlace(evoVcvInverse);
+    evoChol.transpose().triangularView<Eigen::Upper>().solveInPlace(evoVcvInverse);
 
     for(int k = 0; k < (int)updatableTips.size(); k++){
         TipModelV2*  tip     = updatableTips[k];
@@ -416,22 +356,20 @@ double BURL::jointMeanSweep(void){
         meanRhs.noalias() = meanDataPrecision * tip->getDataMean();
 
         // ---- Brownian motion half ----------------------------------------
-        if(withPhylo == true){
-            const double qii = phyloPrecision(nodeIdx, nodeIdx);
+        const double qii = phyloPrecision(nodeIdx, nodeIdx);
 
-            phyloNeighborSum.setZero();
-            for(int j = 0; j < numberOfTips; j++){
-                if(j == nodeIdx)
-                    continue;
-                const double qij = phyloPrecision(nodeIdx, j);
-                if(qij != 0.0)
-                    phyloNeighborSum.noalias() += qij * MultivariateBrownianMotionV2::tipData.row(j).transpose();
-            }
-
-            meanPrecision.noalias() += qii * evoVcvInverse;
-            meanRhs.noalias()       -= evoVcvInverse * phyloNeighborSum;
+        phyloNeighborSum.setZero();
+        for(int j = 0; j < numberOfTips; j++){
+            if(j == nodeIdx)
+                continue;
+            const double qij = phyloPrecision(nodeIdx, j);
+            if(qij != 0.0)
+                phyloNeighborSum.noalias() += qij * MultivariateBrownianMotionV2::tipData.row(j).transpose();
         }
 
+        meanPrecision.noalias() += qii * evoVcvInverse;
+        meanRhs.noalias()       -= evoVcvInverse * phyloNeighborSum;
+        
         // ---- draw ---------------------------------------------------------
         // With Lambda = L L', mu = L^-T (L^-1 b + z) has mean Lambda^-1 b and
         // covariance L^-T L^-1 = Lambda^-1. One forward solve, one back solve,

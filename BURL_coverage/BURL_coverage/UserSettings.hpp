@@ -29,8 +29,6 @@ class UserSettings {
         bool                        getRankUniformTesting(void) { return runk; }
         std::string                 getReadDataType(void) { checkSettings(); return readDatDatatype; }
         int                         getSampleFrequency(void) { checkSettings(); return sampleFrequency; }
-        bool                        getWithPhylogeny(void) { checkSettings(); return withPhylogeny; }
-        bool                        getWithIntraspecific(void) { checkSettings(); return withIntraspecific; }
         void                        print(void);
         void                        printHelp(void);
         void                        endTiming(std::string s);
@@ -58,8 +56,6 @@ class UserSettings {
         bool                        settingsInitialized;
         bool                        runk;
         bool                        logTransformData;
-        bool                        withPhylogeny;
-        bool                        withIntraspecific;
 };
 
 #endif

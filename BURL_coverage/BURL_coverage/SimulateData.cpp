@@ -227,12 +227,10 @@ void SimulateData::checkRankUniformity(const Eigen::MatrixXd& rDat, const std::v
     }
 
     // --- evolutionary VCV: rank of the TRUE trace among posterior trace draws ---
-    if(settings.getWithPhylogeny() == true){
-        Eigen::VectorXd evoTrace = vcvTraceTrace(rDat, cn, "evo_vcv", ntraits);
-        double trueTrace = sampledEvoVCV.trace();
-        int rank = computeRank(evoTrace, trueTrace);
-        writeRankRow("evo_vcv_trace", rank, (int)evoTrace.size());
-    }
+    Eigen::VectorXd evoTrace = vcvTraceTrace(rDat, cn, "evo_vcv", ntraits);
+    double trueTrace = sampledEvoVCV.trace();
+    int rank = computeRank(evoTrace, trueTrace);
+    writeRankRow("evo_vcv_trace", rank, (int)evoTrace.size());
 
     // --- per-taxon intraspecific VCV: rank of TRUE trace among posterior trace draws ---
     for(auto& tipEntry : trueTipVCVs){
@@ -401,16 +399,10 @@ void SimulateData::checkCredInt(void){
     }
 
     int numThisRep = 0, denThisRep = 0;
-    if(settings.getWithIntraspecific() == false){
-        numThisRep = evoVCVCovered;
-        denThisRep = ntraits * ntraits;
-    } else if(settings.getWithPhylogeny() == false){
-        numThisRep = tipVCVCoveredThisRep + tipMeanCoveredThisRep + missingCoveredThisRep;
-        denThisRep = (ntips * ntraits * ntraits) + (ntips * ntraits) + nimp;
-    } else {
-        numThisRep = evoVCVCovered + tipVCVCoveredThisRep + tipMeanCoveredThisRep + missingCoveredThisRep;
-        denThisRep = (ntraits * ntraits) + (ntips * ntraits * ntraits) + (ntips * ntraits) + nimp;
-    }
+    
+    numThisRep = evoVCVCovered + tipVCVCoveredThisRep + tipMeanCoveredThisRep + missingCoveredThisRep;
+    denThisRep = (ntraits * ntraits) + (ntips * ntraits * ntraits) + (ntips * ntraits) + nimp;
+    
     double totalRateThisRep = (denThisRep > 0) ? (double)numThisRep / (double)denThisRep : std::nan("");
     totalRepCoverage.push_back(totalRateThisRep);
 }
@@ -483,21 +475,13 @@ void SimulateData::writeCoverage(void){
     for(auto& m : tipVCVInCredInt)
         total += m.sum();
     
-    if(settings.getWithIntraspecific() == false){
-        log << "Total coverage: " << vcvInCredInt.sum() << "/" << (trials * ntraits * ntraits) << " | (" << (double)vcvInCredInt.sum() / (trials * ntraits * ntraits) << ")\n";
-    }else if(settings.getWithPhylogeny() == false){
-        int cumCov = total;
-        cumCov += tipMeanInCredInt.sum();
-        cumCov += imputedInCredInt.sum();
-        log << "Total coverage: " << cumCov << "/" << ((trials * ntips * ntraits * ntraits) + (trials * ntips * ntraits) + (trials * nimp)) << " | ("<< (double) cumCov / ((trials * ntips * ntraits * ntraits) + (trials * ntips * ntraits) + (trials * nimp)) << ")\n";
-    }else{
-        int cumCov = total;
-        cumCov += vcvInCredInt.sum();
-        cumCov += tipMeanInCredInt.sum();
-        cumCov += imputedInCredInt.sum();
+    int cumCov = total;
+    cumCov += vcvInCredInt.sum();
+    cumCov += tipMeanInCredInt.sum();
+    cumCov += imputedInCredInt.sum();
 
-        log << "Total coverage: " << cumCov << "/" << ((trials * ntraits * ntraits) + (trials * ntips * ntraits * ntraits) + (trials * ntips * ntraits) + (trials * nimp)) << " | ("<< (double) cumCov / ((trials * ntraits * ntraits) + (trials * ntips * ntraits * ntraits) + (trials * ntips * ntraits) + (trials * nimp)) << ")\n";
-    }
+    log << "Total coverage: " << cumCov << "/" << ((trials * ntraits * ntraits) + (trials * ntips * ntraits * ntraits) + (trials * ntips * ntraits) + (trials * nimp)) << " | ("<< (double) cumCov / ((trials * ntraits * ntraits) + (trials * ntips * ntraits * ntraits) + (trials * ntips * ntraits) + (trials * nimp)) << ")\n";
+    
     log << "-----------------------------------------------------------------------\n";
     log << "Evolutionary VCV coverage:            " << vcvInCredInt.sum() << "/" << (trials * ntraits * ntraits) << " | (" << (double)vcvInCredInt.sum() / (trials * ntraits * ntraits) << ")" << "\n";
     log << "Tip VCV coverage:                     " << total << "/" << (trials * ntips * ntraits * ntraits) << " | (" << (double)total / (trials * ntips * ntraits * ntraits) << ")" << "\n";

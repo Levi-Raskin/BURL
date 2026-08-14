@@ -12,7 +12,6 @@
 class ParameterMatrix;
 class ParameterRates;
 class ParameterVectorDouble;
-class ThreadPool;
 class TipModelV2;
 class TipModel;
 class Tree;
@@ -30,10 +29,7 @@ class BURL : public MultivariateBrownianMotionV2{
         double                                                                      update(void) override;
         void                                                                        updateForAcceptance(void) override;
         void                                                                        updateForRejection(void) override;
-
-        // ---- tuning knobs, call right after construction -----------------
-        void                                                                        setNumberOfThreads(int n);
-
+        
     private:
         enum MoveType { MOVE_TIP, MOVE_JOINT_VCV, MOVE_JOINT_MEAN, MOVE_EVO_VCV };
         //functions
@@ -55,7 +51,6 @@ class BURL : public MultivariateBrownianMotionV2{
         std::vector<double>                                                         parmValues;
         std::vector<double>                                                         scratchVec;
         TipModelV2*                                                                 updatedTipModel;
-        ThreadPool*                                                                 pool;
         Eigen::MatrixXd                                                             tipMeansConcat;
         Eigen::MatrixXd                                                             evoChol;
         Eigen::MatrixXd                                                             evoCholSaved;
@@ -78,7 +73,6 @@ class BURL : public MultivariateBrownianMotionV2{
         Eigen::LLT<Eigen::MatrixXd>                                                 lltMeanPrecision;
         Eigen::RowVectorXd                                                          savedTipDataRow;
         Tree                                                                        fixedTree;
-        std::mutex                                                                  sweepMutex;
         std::condition_variable                                                     sweepCv;
         int                                                                         sweepRemaining;
         int                                                                         numThreads;
@@ -98,7 +92,6 @@ class BURL : public MultivariateBrownianMotionV2{
         bool                                                                        evoLnPDirty;
         bool                                                                        tipMeanMoved;
         bool                                                                        updateTipsOn;
-        bool                                                                        withPhylo; //sim study exploration
         int                                                                         savedTipIdx;
 };
 
