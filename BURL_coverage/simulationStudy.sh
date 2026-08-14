@@ -7,7 +7,7 @@ nobsv=(2 4 8 16)
 
 max_jobs=6
 
-nc=500000
+nc=250000
 nr=100
 
 run_burlc () {
