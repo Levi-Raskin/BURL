@@ -141,7 +141,8 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
     }else{
         for(TipModelV2* t : updatableTips){
             t->disableVarianceMove();
-            t->disableMeanMove();
+            if(settings.getMeansUseGibbs() == true)
+                t->disableMeanMove();
         }
     }
 
@@ -151,6 +152,7 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
             withinTipMoveNodeIdxs.push_back(tipNodeIdxs[idx]);
         }
     }
+    
     if(withinTipMoveTips.empty() == true){
         // no imputation to do: split the cycles over the three Gibbs blocks
         tipMoveProbability   = 0.0;

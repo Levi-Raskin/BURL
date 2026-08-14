@@ -6,6 +6,7 @@
 #include "BURL.hpp"
 #include "Probability.hpp"
 #include "TipModelV2.hpp"
+#include "UserSettings.hpp"
 
 #include <cmath>
 #include <iostream>
@@ -28,9 +29,14 @@ TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : Phylogeneti
     lnLDirty(true), lnPDirty(true),
     lnLCacheValid(false), patternCacheValid(false),
     hasMissingData(false), gibbsPkUpdate(false), meanMoved(false),
+    printFull(false),
     numCols((int)d.cols()),
     numRows((int)d.rows()),
     numImputationRejections(0), numImputationAcceptances(0){
+    
+    UserSettings& settings = UserSettings::userSettings();
+    if(settings.getMeansUseGibbs() == false)
+        printFull = true;
 
     //Data wrangling and setting up tipDataComplete and missingPkVals objects
     for(int i = 0; i < tipDataIncomplete.rows(); i++){
@@ -267,12 +273,15 @@ double TipModelV2::lnPriorProbability(void){
 }
 
 void TipModelV2::print(void){
-    if(numRows > 1){
-//        std::cout << " -- ";
+    if(numRows > 1 && printFull == true){
+        std::cout << " -- ";
+        for(Parameter* p : parameters)
+            if(p->getParmPrintConsole() == true)
+                std::cout << p->getName() << " a/r: " << p->getAcceptanceRatio() << " " << p->getAdaptiveProposalActive() << "\n";
+    }else if (numRows > 1 && printFull == false){
         for(Parameter* p : parameters)
             if(p->getParmPrintConsole() == true)
                 std::cout << p->getName() << " a/r: " << p->getAcceptanceRatio() << " " << p->getAdaptiveProposalActive();
-//        std::cout << "\n";
     }
 }
 

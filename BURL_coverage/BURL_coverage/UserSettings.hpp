@@ -17,6 +17,7 @@ class UserSettings {
         void                        initializeSettings(int argc, const char* argv[]);
         unsigned long               getChainLength(void) { checkSettings(); return chainLength; }
         bool                        getLogTransformData(void) { checkSettings(); return logTransformData; }
+        bool                        getMeansUseGibbs(void) { return meansUseGibbs; }
         int                         getNumChains(void) { return numChains; }
         int                         getNumThreads(void) { return numThreads; }
         int                         getNumReps(void) { return numReps; }
@@ -53,9 +54,10 @@ class UserSettings {
         int                         numObs;
         int                         printFrequency;
         int                         sampleFrequency;
-        bool                        settingsInitialized;
-        bool                        runk;
         bool                        logTransformData;
+        bool                        meansUseGibbs;
+        bool                        runk;
+        bool                        settingsInitialized;
 };
 
 #endif

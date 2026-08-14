@@ -29,6 +29,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     printFrequency  = 1000;
     sampleFrequency = 100;
     logTransformData = false;
+    meansUseGibbs = false;
 
     std::vector<std::string> arguments;
     for (int i = 0; i < argc; i++)
@@ -38,7 +39,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-o", "-c", "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-help", "-h"
+        "-o", "-c", "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-gibbs_means" , "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-o", "-c", "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk"
@@ -59,6 +60,15 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
             printHelp();
             return;
         }
+        
+        //-------------------------//
+        //BURL model specification flags ("-gibbsMeans", "-taxonomy", "-dimorphism"
+        
+        if (arg == "-gibbs_means"){
+            meansUseGibbs = true;
+        }
+        
+        //-------------------------//
 
         // All remaining flags require a value — check it exists
         if (valueFlags.count(arg)) {

@@ -111,6 +111,7 @@ class TipModelV2 : public PhylogeneticModel{
         bool                                                                hasMissingData;
         bool                                                                gibbsPkUpdate;
         bool                                                                meanMoved;
+        bool                                                                printFull;
         int                                                                 numCols;
         int                                                                 numRows;
         int                                                                 numImputationRejections;
