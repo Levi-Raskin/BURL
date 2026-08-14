@@ -57,10 +57,10 @@ RM = /opt/homebrew/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage
+CMAKE_SOURCE_DIR = /Users/levir/Documents/GitHub/BURL/BURL_coverage
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build
+CMAKE_BINARY_DIR = /Users/levir/Documents/GitHub/BURL/BURL_coverage/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles /Users/levir/Documents/GitHub/BURL/BURL_coverage/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -128,6 +128,30 @@ burlc: cmake_check_build_system
 burlc/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/burlc.dir/build.make CMakeFiles/burlc.dir/build
 .PHONY : burlc/fast
+
+BURL_coverage/BURL.o: BURL_coverage/BURL.cpp.o
+.PHONY : BURL_coverage/BURL.o
+
+# target to build an object file
+BURL_coverage/BURL.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burlc.dir/build.make CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o
+.PHONY : BURL_coverage/BURL.cpp.o
+
+BURL_coverage/BURL.i: BURL_coverage/BURL.cpp.i
+.PHONY : BURL_coverage/BURL.i
+
+# target to preprocess a source file
+BURL_coverage/BURL.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burlc.dir/build.make CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.i
+.PHONY : BURL_coverage/BURL.cpp.i
+
+BURL_coverage/BURL.s: BURL_coverage/BURL.cpp.s
+.PHONY : BURL_coverage/BURL.s
+
+# target to generate assembly for a file
+BURL_coverage/BURL.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burlc.dir/build.make CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.s
+.PHONY : BURL_coverage/BURL.cpp.s
 
 BURL_coverage/Mcmc.o: BURL_coverage/Mcmc.cpp.o
 .PHONY : BURL_coverage/Mcmc.o
@@ -392,30 +416,6 @@ BURL_coverage/ParameterTree.s: BURL_coverage/ParameterTree.cpp.s
 BURL_coverage/ParameterTree.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/burlc.dir/build.make CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.s
 .PHONY : BURL_coverage/ParameterTree.cpp.s
-
-BURL_coverage/PerikymataHSPv4.o: BURL_coverage/PerikymataHSPv4.cpp.o
-.PHONY : BURL_coverage/PerikymataHSPv4.o
-
-# target to build an object file
-BURL_coverage/PerikymataHSPv4.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burlc.dir/build.make CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o
-.PHONY : BURL_coverage/PerikymataHSPv4.cpp.o
-
-BURL_coverage/PerikymataHSPv4.i: BURL_coverage/PerikymataHSPv4.cpp.i
-.PHONY : BURL_coverage/PerikymataHSPv4.i
-
-# target to preprocess a source file
-BURL_coverage/PerikymataHSPv4.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burlc.dir/build.make CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.i
-.PHONY : BURL_coverage/PerikymataHSPv4.cpp.i
-
-BURL_coverage/PerikymataHSPv4.s: BURL_coverage/PerikymataHSPv4.cpp.s
-.PHONY : BURL_coverage/PerikymataHSPv4.s
-
-# target to generate assembly for a file
-BURL_coverage/PerikymataHSPv4.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burlc.dir/build.make CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.s
-.PHONY : BURL_coverage/PerikymataHSPv4.cpp.s
 
 BURL_coverage/PhylogeneticModel.o: BURL_coverage/PhylogeneticModel.cpp.o
 .PHONY : BURL_coverage/PhylogeneticModel.o
@@ -738,6 +738,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... burlc"
+	@echo "... BURL_coverage/BURL.o"
+	@echo "... BURL_coverage/BURL.i"
+	@echo "... BURL_coverage/BURL.s"
 	@echo "... BURL_coverage/Mcmc.o"
 	@echo "... BURL_coverage/Mcmc.i"
 	@echo "... BURL_coverage/Mcmc.s"
@@ -771,9 +774,6 @@ help:
 	@echo "... BURL_coverage/ParameterTree.o"
 	@echo "... BURL_coverage/ParameterTree.i"
 	@echo "... BURL_coverage/ParameterTree.s"
-	@echo "... BURL_coverage/PerikymataHSPv4.o"
-	@echo "... BURL_coverage/PerikymataHSPv4.i"
-	@echo "... BURL_coverage/PerikymataHSPv4.s"
 	@echo "... BURL_coverage/PhylogeneticModel.o"
 	@echo "... BURL_coverage/PhylogeneticModel.i"
 	@echo "... BURL_coverage/PhylogeneticModel.s"

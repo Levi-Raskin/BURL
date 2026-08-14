@@ -1,6 +1,6 @@
 CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Parameter.cpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Parameter.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Parameter.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Parameter.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/max.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/comp.h \

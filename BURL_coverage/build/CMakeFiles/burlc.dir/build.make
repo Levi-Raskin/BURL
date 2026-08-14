@@ -53,10 +53,10 @@ RM = /opt/homebrew/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage
+CMAKE_SOURCE_DIR = /Users/levir/Documents/GitHub/BURL/BURL_coverage
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build
+CMAKE_BINARY_DIR = /Users/levir/Documents/GitHub/BURL/BURL_coverage/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/burlc.dir/depend.make
@@ -72,358 +72,359 @@ include CMakeFiles/burlc.dir/flags.make
 CMakeFiles/burlc.dir/codegen:
 .PHONY : CMakeFiles/burlc.dir/codegen
 
+CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o: CMakeFiles/burlc.dir/flags.make
+CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/BURL.cpp
+CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/BURL.cpp
+
+CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/BURL.cpp > CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.i
+
+CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/BURL.cpp -o CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.s
+
 CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Mcmc.cpp
+CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Mcmc.cpp
 CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Mcmc.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Mcmc.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Mcmc.cpp > CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Mcmc.cpp > CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Mcmc.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Mcmc.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/MetropolisCoupledMcmc.cpp
+CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/MetropolisCoupledMcmc.cpp
 CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/MetropolisCoupledMcmc.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/MetropolisCoupledMcmc.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/MetropolisCoupledMcmc.cpp > CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/MetropolisCoupledMcmc.cpp > CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/MetropolisCoupledMcmc.cpp -o CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/MetropolisCoupledMcmc.cpp -o CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Msg.cpp
+CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Msg.cpp
 CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Msg.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Msg.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Msg.cpp > CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Msg.cpp > CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Msg.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Msg.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/MultivariateBrownianMotionV2.cpp
+CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/MultivariateBrownianMotionV2.cpp
 CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/MultivariateBrownianMotionV2.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/MultivariateBrownianMotionV2.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/MultivariateBrownianMotionV2.cpp > CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/MultivariateBrownianMotionV2.cpp > CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/MultivariateBrownianMotionV2.cpp -o CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/MultivariateBrownianMotionV2.cpp -o CMakeFiles/burlc.dir/BURL_coverage/MultivariateBrownianMotionV2.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Node.cpp
+CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Node.cpp
 CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Node.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Node.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Node.cpp > CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Node.cpp > CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Node.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Node.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Parameter.cpp
+CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Parameter.cpp
 CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Parameter.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Parameter.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Parameter.cpp > CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Parameter.cpp > CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Parameter.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Parameter.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Parameter.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterDouble.cpp
+CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterDouble.cpp
 CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterDouble.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterDouble.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterDouble.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterDouble.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterDouble.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterDouble.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterDouble.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterIntraspecificMean.cpp
+CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterIntraspecificMean.cpp
 CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterIntraspecificMean.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterIntraspecificMean.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterIntraspecificMean.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterIntraspecificMean.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterIntraspecificMean.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterIntraspecificMean.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp
+CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp
 CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterMatrix.cpp
+CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterMatrix.cpp
 CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterMatrix.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterMatrix.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterMatrix.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterMatrix.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterMatrix.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterMatrix.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterTree.cpp
+CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterTree.cpp
 CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterTree.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterTree.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterTree.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterTree.cpp > CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterTree.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.s
-
-CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PerikymataHSPv4.cpp
-CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PerikymataHSPv4.cpp
-
-CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PerikymataHSPv4.cpp > CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.i
-
-CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PerikymataHSPv4.cpp -o CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterTree.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp
+CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp
 CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp > CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp > CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp -o CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp -o CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Probability.cpp
+CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Probability.cpp
 CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Probability.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Probability.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Probability.cpp > CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Probability.cpp > CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Probability.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Probability.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/RandomVariable.cpp
+CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/RandomVariable.cpp
 CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/RandomVariable.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/RandomVariable.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/RandomVariable.cpp > CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/RandomVariable.cpp > CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/RandomVariable.cpp -o CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/RandomVariable.cpp -o CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ReadCSV.cpp
+CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ReadCSV.cpp
 CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ReadCSV.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ReadCSV.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ReadCSV.cpp > CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ReadCSV.cpp > CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ReadCSV.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ReadCSV.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ReadCSV.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ReadTSV.cpp
+CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ReadTSV.cpp
 CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ReadTSV.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ReadTSV.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ReadTSV.cpp > CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ReadTSV.cpp > CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ReadTSV.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ReadTSV.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ReadTSV.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/SimulateData.cpp
+CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/SimulateData.cpp
 CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/SimulateData.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/SimulateData.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/SimulateData.cpp > CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/SimulateData.cpp > CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/SimulateData.cpp -o CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/SimulateData.cpp -o CMakeFiles/burlc.dir/BURL_coverage/SimulateData.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ThreadPool.cpp
+CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ThreadPool.cpp
 CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ThreadPool.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ThreadPool.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ThreadPool.cpp > CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ThreadPool.cpp > CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ThreadPool.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ThreadPool.cpp -o CMakeFiles/burlc.dir/BURL_coverage/ThreadPool.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/TipModelV2.cpp
+CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/TipModelV2.cpp
 CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/TipModelV2.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/TipModelV2.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/TipModelV2.cpp > CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/TipModelV2.cpp > CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/TipModelV2.cpp -o CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/TipModelV2.cpp -o CMakeFiles/burlc.dir/BURL_coverage/TipModelV2.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Tree.cpp
+CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Tree.cpp
 CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Tree.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Tree.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Tree.cpp > CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Tree.cpp > CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Tree.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Tree.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Tree.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/UserSettings.cpp
+CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/UserSettings.cpp
 CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/UserSettings.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/UserSettings.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/UserSettings.cpp > CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/UserSettings.cpp > CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/UserSettings.cpp -o CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/UserSettings.cpp -o CMakeFiles/burlc.dir/BURL_coverage/UserSettings.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Utility.cpp
+CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Utility.cpp
 CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Utility.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Utility.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Utility.cpp > CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Utility.cpp > CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Utility.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Utility.cpp -o CMakeFiles/burlc.dir/BURL_coverage/Utility.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/WriteTSV.cpp
+CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/WriteTSV.cpp
 CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/WriteTSV.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/WriteTSV.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/WriteTSV.cpp > CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/WriteTSV.cpp > CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/WriteTSV.cpp -o CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/WriteTSV.cpp -o CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.s
 
 CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o: CMakeFiles/burlc.dir/flags.make
-CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o: /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/main.cpp
+CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/main.cpp
 CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o: CMakeFiles/burlc.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o -c /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o -MF CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o.d -o CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/main.cpp
 
 CMakeFiles/burlc.dir/BURL_coverage/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burlc.dir/BURL_coverage/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/main.cpp > CMakeFiles/burlc.dir/BURL_coverage/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/main.cpp > CMakeFiles/burlc.dir/BURL_coverage/main.cpp.i
 
 CMakeFiles/burlc.dir/BURL_coverage/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burlc.dir/BURL_coverage/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/main.cpp -o CMakeFiles/burlc.dir/BURL_coverage/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/main.cpp -o CMakeFiles/burlc.dir/BURL_coverage/main.cpp.s
 
 # Object files for target burlc
 burlc_OBJECTS = \
+"CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o" \
 "CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o" \
 "CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o" \
 "CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o" \
@@ -435,7 +436,6 @@ burlc_OBJECTS = \
 "CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o" \
 "CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o" \
 "CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o" \
-"CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o" \
 "CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o" \
 "CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o" \
 "CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o" \
@@ -453,6 +453,7 @@ burlc_OBJECTS = \
 # External object files for target burlc
 burlc_EXTERNAL_OBJECTS =
 
+burlc: CMakeFiles/burlc.dir/BURL_coverage/BURL.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/Mcmc.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/MetropolisCoupledMcmc.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/Msg.cpp.o
@@ -464,7 +465,6 @@ burlc: CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificMean.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/ParameterIntraspecificVarianceGibbs.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/ParameterMatrix.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/ParameterTree.cpp.o
-burlc: CMakeFiles/burlc.dir/BURL_coverage/PerikymataHSPv4.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/Probability.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o
@@ -480,7 +480,7 @@ burlc: CMakeFiles/burlc.dir/BURL_coverage/WriteTSV.cpp.o
 burlc: CMakeFiles/burlc.dir/BURL_coverage/main.cpp.o
 burlc: CMakeFiles/burlc.dir/build.make
 burlc: CMakeFiles/burlc.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Linking CXX executable burlc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Linking CXX executable burlc"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/burlc.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -492,6 +492,6 @@ CMakeFiles/burlc.dir/clean:
 .PHONY : CMakeFiles/burlc.dir/clean
 
 CMakeFiles/burlc.dir/depend:
-	cd /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/build/CMakeFiles/burlc.dir/DependInfo.cmake "--color=$(COLOR)" burlc
+	cd /Users/levir/Documents/GitHub/BURL/BURL_coverage/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/levir/Documents/GitHub/BURL/BURL_coverage /Users/levir/Documents/GitHub/BURL/BURL_coverage /Users/levir/Documents/GitHub/BURL/BURL_coverage/build /Users/levir/Documents/GitHub/BURL/BURL_coverage/build /Users/levir/Documents/GitHub/BURL/BURL_coverage/build/CMakeFiles/burlc.dir/DependInfo.cmake "--color=$(COLOR)" burlc
 .PHONY : CMakeFiles/burlc.dir/depend
 

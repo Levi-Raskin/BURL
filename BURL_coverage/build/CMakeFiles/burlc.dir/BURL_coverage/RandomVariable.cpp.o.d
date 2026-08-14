@@ -1,5 +1,5 @@
 CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/RandomVariable.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/RandomVariable.cpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cmath \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assert \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assertion_handler \
@@ -1016,4 +1016,4 @@ CMakeFiles/burlc.dir/BURL_coverage/RandomVariable.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/thread.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/this_thread.h \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/RandomVariable.hpp
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/RandomVariable.hpp

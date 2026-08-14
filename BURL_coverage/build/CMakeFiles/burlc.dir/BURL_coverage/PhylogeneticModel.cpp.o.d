@@ -1,5 +1,5 @@
 CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/PhylogeneticModel.cpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iomanip \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assert \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assertion_handler \
@@ -957,13 +957,13 @@ CMakeFiles/burlc.dir/BURL_coverage/PhylogeneticModel.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/print \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/unistd.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Msg.hpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Node.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Msg.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Node.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/set \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__tree \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/ParameterTree.hpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Parameter.hpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Tree.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/ParameterTree.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Parameter.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Tree.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/map \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/PhylogeneticModel.hpp
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/PhylogeneticModel.hpp

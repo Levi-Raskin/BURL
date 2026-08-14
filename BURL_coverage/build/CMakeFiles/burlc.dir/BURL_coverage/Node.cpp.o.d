@@ -1,6 +1,6 @@
 CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Node.cpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/Node.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Node.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/Node.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/set \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/equal.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/comp.h \
@@ -930,4 +930,4 @@ CMakeFiles/burlc.dir/BURL_coverage/Node.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/pointer_to_binary_function.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/pointer_to_unary_function.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/unary_negate.h \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL_coverage/BURL_coverage/BURL_coverage/RandomVariable.hpp
+  /Users/levir/Documents/GitHub/BURL/BURL_coverage/BURL_coverage/RandomVariable.hpp
