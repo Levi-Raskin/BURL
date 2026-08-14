@@ -12,7 +12,7 @@ nr=100
 
 run_burlc () {
     local t="$1" tr="$2" im="$3" no="$4"
-    local outbase="simulation_study/simulated_${t}_tips_${tr}_traits_${im}_nimp_${no}_nobs_${nr}_reps_"
+    local outbase="cov_runk/simulated_${t}_tips_${tr}_traits_${im}_nimp_${no}_nobs_${nr}_reps_"
     local outfile="${outbase}CoverageResults.txt"
 
     if [ -f "$outfile" ]; then
@@ -34,7 +34,7 @@ run_burlc () {
 
 run_burlc_runk () {
     local im="$1" no="$2"
-    local outbase="simulation_study/simulated_runk_8_tips_8_traits_${im}_nimp_${no}_nobs_5000_reps_"
+    local outbase="cov_runk/simulated_runk_8_tips_8_traits_${im}_nimp_${no}_nobs_5000_reps_"
     local outfile="${outbase}CoverageResults.txt"
 
     if [ -f "$outfile" ]; then
