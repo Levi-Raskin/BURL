@@ -73,7 +73,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-nimp 2"
+            argument = "-nimp 0"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
@@ -83,6 +83,10 @@
          <CommandLineArgument
             argument = "-gibbs_means"
             isEnabled = "NO">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "-dimorphism"
+            isEnabled = "YES">
          </CommandLineArgument>
       </CommandLineArguments>
    </LaunchAction>

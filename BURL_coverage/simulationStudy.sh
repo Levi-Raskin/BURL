@@ -2,13 +2,13 @@
 
 ntips=(8 16 32)
 ntraits=(8 16 32)
-nimp=(8)
-nobsv=(8)
+nimp=(0 2 8 16)
+nobsv=(2 4 8 16)
 
-max_jobs=1
+max_jobs=4
 
-nc=250000
-nr=20
+nc=100000
+nr=100
 
 run_burlc () {
     local t="$1" tr="$2" im="$3" no="$4"
@@ -28,7 +28,8 @@ run_burlc () {
         -ntraits "$tr" \
         -nimp "$im" \
         -nobs "$no" \
-        -runk F
+        -runk F \
+        -gibbs_means
 }
 
 
@@ -50,37 +51,38 @@ run_burlc_runk () {
         -ntraits 8 \
         -nimp "$im" \
         -nobs "$no" \
-        -runk T
+        -runk T \
+        -gibbs_means
 }
 
 ### RUNK ###
-# for im in 0 32; do
-#     for no in 2 16; do
+for im in 0 32; do
+    for no in 2 16; do
 
-#         while [ "$(jobs -rp | wc -l)" -ge "$max_jobs" ]; do
-#             wait -n 2>/dev/null || sleep 5
-#         done
-
-#         run_burlc_runk "$im" "$no" &
-
-#     done
-# done
-
-### Coverage ###
-for t in "${ntips[@]}"; do
-    for tr in "${ntraits[@]}"; do
-        for im in "${nimp[@]}"; do
-            for no in "${nobsv[@]}"; do
-
-                while [ "$(jobs -rp | wc -l)" -ge "$max_jobs" ]; do
-                    wait -n 2>/dev/null || sleep 5
-                done
-
-                run_burlc "$t" "$tr" "$im" "$no" &
-
-            done
+        while [ "$(jobs -rp | wc -l)" -ge "$max_jobs" ]; do
+            wait -n 2>/dev/null || sleep 5
         done
+
+        run_burlc_runk "$im" "$no" &
+
     done
 done
+
+# ### Coverage ###
+# for t in "${ntips[@]}"; do
+#     for tr in "${ntraits[@]}"; do
+#         for im in "${nimp[@]}"; do
+#             for no in "${nobsv[@]}"; do
+
+#                 while [ "$(jobs -rp | wc -l)" -ge "$max_jobs" ]; do
+#                     wait -n 2>/dev/null || sleep 5
+#                 done
+
+#                 run_burlc "$t" "$tr" "$im" "$no" &
+
+#             done
+#         done
+#     done
+# done
 
 wait

@@ -30,6 +30,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     sampleFrequency = 100;
     logTransformData = false;
     meansUseGibbs = false;
+    inferDimorphism = false;
 
     std::vector<std::string> arguments;
     for (int i = 0; i < argc; i++)
@@ -39,7 +40,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-o", "-c", "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-gibbs_means" , "-help", "-h"
+        "-o", "-c", "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-gibbs_means", "-dimorphism", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-o", "-c", "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk"
@@ -66,6 +67,10 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         
         if (arg == "-gibbs_means"){
             meansUseGibbs = true;
+        }
+        
+        if (arg == "-dimorphism"){
+            inferDimorphism = true;
         }
         
         //-------------------------//

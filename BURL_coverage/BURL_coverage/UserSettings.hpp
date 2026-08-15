@@ -16,18 +16,19 @@ class UserSettings {
         void                        appendOutputFile(std::string s) { outputFile = outputFile + s;}
         void                        initializeSettings(int argc, const char* argv[]);
         unsigned long               getChainLength(void) { checkSettings(); return chainLength; }
+        bool                        getInferDimorphism(void) { checkSettings(); return inferDimorphism; }
         bool                        getLogTransformData(void) { checkSettings(); return logTransformData; }
-        bool                        getMeansUseGibbs(void) { return meansUseGibbs; }
-        int                         getNumChains(void) { return numChains; }
-        int                         getNumThreads(void) { return numThreads; }
-        int                         getNumReps(void) { return numReps; }
-        int                         getNumTips(void) { return numTips; }
-        int                         getNumTraits(void) { return numTraits; }
-        int                         getNumImputed(void) { return numImp; }
-        int                         getNumObserved(void) { return numObs; }
+        bool                        getMeansUseGibbs(void) { checkSettings(); return meansUseGibbs; }
+        int                         getNumChains(void) { checkSettings(); return numChains; }
+        int                         getNumThreads(void) { checkSettings(); return numThreads; }
+        int                         getNumReps(void) { checkSettings(); return numReps; }
+        int                         getNumTips(void) { checkSettings(); return numTips; }
+        int                         getNumTraits(void) { checkSettings(); return numTraits; }
+        int                         getNumImputed(void) { checkSettings(); return numImp; }
+        int                         getNumObserved(void) { checkSettings(); return numObs; }
         std::string                 getOutputFile(void) { checkSettings(); return outputFile; }
         int                         getPrintFrequency(void) { checkSettings(); return printFrequency; }
-        bool                        getRankUniformTesting(void) { return runk; }
+        bool                        getRankUniformTesting(void) { checkSettings(); return runk; }
         std::string                 getReadDataType(void) { checkSettings(); return readDatDatatype; }
         int                         getSampleFrequency(void) { checkSettings(); return sampleFrequency; }
         void                        print(void);
@@ -54,6 +55,7 @@ class UserSettings {
         int                         numObs;
         int                         printFrequency;
         int                         sampleFrequency;
+        bool                        inferDimorphism;
         bool                        logTransformData;
         bool                        meansUseGibbs;
         bool                        runk;

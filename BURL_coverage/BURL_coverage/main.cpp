@@ -8,6 +8,9 @@
 #include "Tree.hpp"
 #include "UserSettings.hpp"
 
+
+#include "TipModelDimorphism.hpp"
+
 #include <iostream>
 #include <chrono>
 #include <iomanip>
@@ -29,9 +32,25 @@ int main(int argc, const char* argv[]) {
     int pf = settings.getPrintFrequency();
     int sf = settings.getSampleFrequency();
     
+    
     SimulateData s = SimulateData();
     
     int numReps = settings.getNumReps();
+    
+    
+    if(settings.getInferDimorphism() == true){
+        s.simulateData();
+        
+        TipModelDimorphism* m = new TipModelDimorphism("dimorphic", *(s.getSimulatedData()), nullptr);
+        
+        Mcmc mcmc(numCycles, pf, sf, m);
+        mcmc.run();
+        
+        return 0;
+    }
+    
+    
+    //--------------------------//
 
     for(int i = 0; i < numReps; i++){
         std::cout << "-----------------------------------------------------------------------" << std::endl;

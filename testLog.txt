@@ -8,7 +8,6 @@ Chain sampling frequency:              100
 Number of repetitions:                 20
 Number of tips:                        10
 Number of traits:                      5
-Number of missing observations:        2
+Number of missing observations:        0
 Number of observations per tip:        5
 ---------------------------------------
-Time elapsed (minutes):                9.5s
