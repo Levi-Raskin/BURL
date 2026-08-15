@@ -144,6 +144,10 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
             if(settings.getMeansUseGibbs() == true)
                 t->disableMeanMove();
         }
+        if(settings.getMeansUseGibbs() == false){
+            tipMoveProbability   += jointMeanProbability;
+            jointMeanProbability  = 0.0;
+        }
     }
 
     for(int idx = 0; idx < (int)tipModels.size(); idx++){
