@@ -73,7 +73,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-nimp 0"
+            argument = "-nimp 10"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
