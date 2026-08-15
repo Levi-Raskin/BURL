@@ -78,6 +78,13 @@ double ParameterIntraspecificMean::updateMHmvNDraw(void){
     return 0.0;
 }
 
+void ParameterIntraspecificMean::syncNumObservations(void){
+    nObs = (int)tipData->rows();
+    if(nObs < 1)
+        nObs = 1;
+    proposalDirty = true;
+}
+
 void ParameterIntraspecificMean::recordOutcome(bool accepted){
     if((int)recentAcceptRej.size() == recentWindow){
         if(recentAcceptRej.front() == true)

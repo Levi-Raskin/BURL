@@ -1,7 +1,7 @@
 #ifndef TipModelV2_hpp
 #define TipModelV2_hpp
 
-#include "PhylogeneticModel.hpp"
+#include "TipModelInterface.hpp"
 #include "Eigen/Dense"
 #include <map>
 #include <string>
@@ -14,7 +14,7 @@ class ParameterIntraspecificVarianceGibbs;
 class ParameterDouble;
 class RandomVariable;
 
-class TipModelV2 : public PhylogeneticModel{
+class TipModelV2 : public TipModelInterface {
 
     public:
                                                                             TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m);

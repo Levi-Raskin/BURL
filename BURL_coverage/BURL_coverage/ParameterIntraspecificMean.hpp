@@ -37,6 +37,7 @@ class ParameterIntraspecificMean : public Parameter {
         void                                            setVarianceCovarianceMatrix(ParameterIntraspecificVarianceGibbs* vcv) { varianceCovariance = vcv; proposalDirty = true; }
         // ---- Gibbs interface --------------------------------------------
         void                                            setValue(const Eigen::VectorXd& v) { mean[0] = v; }
+        void                                            syncNumObservations(void);
         double                                          update(void);
         void                                            updateForAcceptance(void);
         void                                            updateForRejection(void);

@@ -13,6 +13,7 @@ class ParameterMatrix;
 class ParameterRates;
 class ParameterVectorDouble;
 class TipModelV2;
+class TipModelInterface;
 class TipModel;
 class Tree;
 
@@ -41,16 +42,16 @@ class BURL : public MultivariateBrownianMotionV2{
         double                                                                      evoLnLikelihood(void);
         double                                                                      evoLnPriorProbability(void);
         //objects in order of memory footprint
-        std::vector<TipModelV2*>                                                    tipModels;
-        std::vector<TipModelV2*>                                                    updatableTips;   // tips with >1 observation
-        std::vector<TipModelV2*>                                                    withinTipMoveTips; // tips that still own a move
+        std::vector<TipModelInterface*>                                             tipModels;
+        std::vector<TipModelInterface*>                                             updatableTips;   // tips with >1 observation
+        std::vector<TipModelInterface*>                                             withinTipMoveTips; // tips that still own a move
         std::vector<int>                                                            updatableTipNodeIdxs;
         std::vector<int>                                                            withinTipMoveNodeIdxs;
         std::vector<int>                                                            tipNodeIdxs;
         std::vector<std::string>                                                    tipNames;
         std::vector<double>                                                         parmValues;
         std::vector<double>                                                         scratchVec;
-        TipModelV2*                                                                 updatedTipModel;
+        TipModelInterface*                                                          updatedTipModel;
         Eigen::MatrixXd                                                             tipMeansConcat;
         Eigen::MatrixXd                                                             evoChol;
         Eigen::MatrixXd                                                             evoCholSaved;

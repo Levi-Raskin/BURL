@@ -8,6 +8,7 @@
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 #include "ThreadPool.hpp"
+#include "TipModelInterface.hpp"
 #include "TipModelV2.hpp"
 #include "Tree.hpp"
 #include "UserSettings.hpp"
@@ -104,8 +105,9 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
     for(auto& s : tipMatrices){
         tipNames.push_back(s.first);
 
-        TipModelV2* newTipModel = nullptr;
-        newTipModel = new TipModelV2(s.first, s.second, this);
+        TipModelInterface* newTipModel = nullptr;
+        if(1 == 1) // will add future tip models here
+            newTipModel = new TipModelV2(s.first, s.second, this);
         tipModels.push_back(newTipModel);   // tipModels[k] now guaranteed to correspond to tipNames[k]
     }
 
@@ -139,7 +141,7 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
     if(updatableTips.empty() == true){
         updateTipsOn = false;
     }else{
-        for(TipModelV2* t : updatableTips){
+        for(TipModelInterface* t : updatableTips){
             t->disableVarianceMove();
             if(settings.getMeansUseGibbs() == true)
                 t->disableMeanMove();
@@ -204,7 +206,7 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
 }
 
 BURL::~BURL(void){
-    for(TipModelV2* t : tipModels)
+    for(TipModelInterface* t : tipModels)
         delete t;
 }
 
@@ -217,7 +219,7 @@ double BURL::lnLikelihood(void){
     }
     lnl += evoLnLCached;
 
-    for(TipModelV2* t : tipModels)
+    for(TipModelInterface* t : tipModels)
         lnl += t->lnLikelihood();
     return lnl;
 }
@@ -229,7 +231,7 @@ double BURL::lnPriorProbability(void){
     }
     double lnp = evoLnPCached;
 
-    for(TipModelV2* t : tipModels)
+    for(TipModelInterface* t : tipModels)
         lnp += t->lnPriorProbability();
     return lnp;
 }
@@ -280,9 +282,9 @@ void BURL::drawEvolutionaryVcv(void){
 double BURL::jointVarianceSweep(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
 
-    for(TipModelV2* t : updatableTips)
+    for(TipModelInterface* t : updatableTips)
         t->drawVarianceBartlett(&rng);
-    for(TipModelV2* t : updatableTips)
+    for(TipModelInterface* t : updatableTips)
         t->completeVarianceDraw();
         
     return std::numeric_limits<double>::max();
@@ -347,7 +349,7 @@ double BURL::jointMeanSweep(void){
     evoChol.transpose().triangularView<Eigen::Upper>().solveInPlace(evoVcvInverse);
 
     for(int k = 0; k < (int)updatableTips.size(); k++){
-        TipModelV2*  tip     = updatableTips[k];
+        TipModelInterface* tip = updatableTips[k];
         const int    nodeIdx = updatableTipNodeIdxs[k];
         const double nObs    = (double)tip->getNumObservations();
 
@@ -403,7 +405,7 @@ double BURL::jointMeanSweep(void){
 
 std::vector<std::string> BURL::getParameterNames(void){
     std::vector<std::string> parmNames = MultivariateBrownianMotionV2::getParameterNames();
-    for(TipModelV2* t : tipModels){
+    for(TipModelInterface* t : tipModels){
         std::vector<std::string> n = t->getParameterNames();
         parmNames.insert(parmNames.end(), n.begin(), n.end());
     }
@@ -412,7 +414,7 @@ std::vector<std::string> BURL::getParameterNames(void){
 
 std::vector<double> BURL::getParameterString(void){
     parmValues = MultivariateBrownianMotionV2::getParameterString();
-    for(TipModelV2* t : tipModels){
+    for(TipModelInterface* t : tipModels){
         scratchVec = t->getParameterString();
         parmValues.insert(parmValues.end(), scratchVec.begin(), scratchVec.end());
     }
@@ -420,7 +422,7 @@ std::vector<double> BURL::getParameterString(void){
 }
 
 void BURL::print(void){
-    for(TipModelV2* t : tipModels)
+    for(TipModelInterface* t : tipModels)
         t->print();
     std::cout << "\n";
 }
@@ -476,11 +478,11 @@ double BURL::update(void){
 void BURL::updateForAcceptance(void){
     switch(lastMove){
         case MOVE_JOINT_VCV:
-            for(TipModelV2* t : updatableTips)
+            for(TipModelInterface* t : updatableTips)
                 t->commitVarianceDraw();
             break;
         case MOVE_JOINT_MEAN:
-            for(TipModelV2* t : updatableTips)
+            for(TipModelInterface* t : updatableTips)
                 t->commitMeanDraw();
             evoLnLAccepted = evoLnLCached;
             break;
@@ -499,7 +501,7 @@ void BURL::updateForAcceptance(void){
 void BURL::updateForRejection(void){
     switch(lastMove){
         case MOVE_JOINT_VCV:
-            for(TipModelV2* t : updatableTips)
+            for(TipModelInterface* t : updatableTips)
                 t->revertVarianceDraw();
             break;
         case MOVE_JOINT_MEAN:

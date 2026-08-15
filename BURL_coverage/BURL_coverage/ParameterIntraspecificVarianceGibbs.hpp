@@ -28,6 +28,7 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         double                                          getLogDeterminant(void) const { return logDet; }
         unsigned long                                   getVersion(void) const { return version; }
         void                                            markDataDirty(void) { dataMomentsDirty = true; }
+        void                                            syncNumObservations(void);
         void                                            refreshDataMoments(void);
         const Eigen::VectorXd&                          getDataMean(void) { refreshDataMoments(); return dataMean; }
         const Eigen::MatrixXd&                          getCenteredScatter(void) { refreshDataMoments(); return centeredScatter; }

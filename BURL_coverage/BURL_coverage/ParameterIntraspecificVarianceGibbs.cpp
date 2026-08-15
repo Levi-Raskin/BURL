@@ -106,9 +106,22 @@ void ParameterIntraspecificVarianceGibbs::completeGibbsDraw(void){
     version++;
 }
 
+void ParameterIntraspecificVarianceGibbs::syncNumObservations(void){
+    nObs = (int)tipData->rows();
+    dofN = dof + nObs;
+    centered.resize(nObs, numtraits);
+    dataMomentsDirty = true;
+}
+
 void ParameterIntraspecificVarianceGibbs::refreshDataMoments(void){
     if(dataMomentsDirty == false)
         return;
+    if(nObs == 0){
+        dataMean.setZero();
+        centeredScatter.setZero();
+        dataMomentsDirty = false;
+        return;
+    }
     dataMean = tipData->colwise().mean();
     centered = tipData->rowwise() - dataMean.transpose();
     scratchMat.setZero();

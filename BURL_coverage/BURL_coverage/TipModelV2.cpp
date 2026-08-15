@@ -12,7 +12,7 @@
 #include <iostream>
 #include <limits>
 
-TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : PhylogeneticModel(),
+TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : TipModelInterface(),
     tipDataIncomplete(d),
     model(m),
     taxonMean(nullptr),
