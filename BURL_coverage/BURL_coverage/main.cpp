@@ -24,6 +24,8 @@ int main(int argc, const char* argv[]) {
     std::string readDatType = settings.getReadDataType();
     settings.writeLog();
     
+    Eigen::setNbThreads(settings.getNumThreads());
+    
     int numChains = settings.getNumChains();
     unsigned long numCycles = settings.getChainLength();
     int pf = settings.getPrintFrequency();

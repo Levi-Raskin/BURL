@@ -57,23 +57,23 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-c 100000"
+            argument = "-c 20000"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-ntips 4"
+            argument = "-ntips 8"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-nreps 20"
+            argument = "-nreps 1"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-ntraits 5"
+            argument = "-ntraits 100"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-nimp 10"
+            argument = "-nimp 0"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument

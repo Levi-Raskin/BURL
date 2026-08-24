@@ -26,7 +26,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     chainLength     = 2000000;
     numChains       = 1;
     numThreads      = 10;
-    printFrequency  = 10000;
+    printFrequency  = 1000;
     sampleFrequency = 100;
     logTransformData = false;
     meansUseGibbs = false;
@@ -154,12 +154,12 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         numThreads = maxNumThreads - 1;
     }
 
-    if (numThreads > numChains) {
-        Msg::warning("Threads (" + std::to_string(numThreads) +
-                     ") cannot exceed chains (" + std::to_string(numChains) +
-                     "); reducing threads to match.");
-        numThreads = numChains;
-    }
+//    if (numThreads > numChains) {
+//        Msg::warning("Threads (" + std::to_string(numThreads) +
+//                     ") cannot exceed chains (" + std::to_string(numChains) +
+//                     "); reducing threads to match.");
+//        numThreads = numChains;
+//    }
 
     if (numThreads < 1) {
         Msg::warning("Threads must be >= 1; resetting to 1.");
