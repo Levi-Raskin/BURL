@@ -66,6 +66,8 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
         fixedTree.dropTip(name);
     }
 
+    fixedTree.initializeDownPassSequence();
+    fixedTree.forceBinary();
     fixedTree.reindexNodes();
     fixedTree.initializeDownPassSequence();
 
@@ -339,6 +341,15 @@ void BURL::buildPhylogeneticPrecision(void){
     for(int k : updatableTipNodeIdxs)
         if(phyloPrecision(k, k) <= 0.0)
             Msg::error("nonpositive conditional precision for a tip mean; the tree is degenerate");
+            
+    if(numContrasts != numberOfTips - 1)
+        Msg::error("expected numberOfTips - 1 contrasts; the fixed tree root is not binary");
+
+    Eigen::MatrixXd viaQ = MultivariateBrownianMotionV2::tipData.transpose() * phyloPrecision * MultivariateBrownianMotionV2::tipData;
+    Eigen::MatrixXd viaContrasts = contrasts.leftCols(numContrasts) * contrasts.leftCols(numContrasts).transpose();
+    const double scale = std::max(1.0, viaQ.cwiseAbs().maxCoeff());
+    if((viaQ - viaContrasts).cwiseAbs().maxCoeff() > 1e-8 * scale)
+        Msg::error("phylogenetic precision and the independent contrasts disagree");
 }
 
 double BURL::jointMeanSweep(void){

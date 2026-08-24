@@ -172,7 +172,6 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     if (outputFile.empty())
         Msg::warning("No output file specified (-o). Use -help for usage.");
-
 }
 
 void UserSettings::print(void) {
