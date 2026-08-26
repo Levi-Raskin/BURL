@@ -61,7 +61,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-o /Users/levir/Documents/GitHub/PerikymataPhylogenetics/results/out0.tsv"
+            argument = "-o /Users/levir/Documents/GitHub/BURL/test_res"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
@@ -77,11 +77,15 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-c 10"
+            argument = "-c 1"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
             argument = "-nt 10"
+            isEnabled = "YES">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "-gibbs_means"
             isEnabled = "YES">
          </CommandLineArgument>
       </CommandLineArguments>

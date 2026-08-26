@@ -1,7 +1,7 @@
+#include "BURL.hpp"
 #include "Mcmc.hpp"
 #include "Msg.hpp"
 #include "MetropolisCoupledMcmc.hpp"
-#include "PerikymataHSPv4.hpp"
 #include "ReadTSV.hpp"
 #include "ReadCSV.hpp"
 #include "Tree.hpp"
@@ -59,18 +59,18 @@ int main(int argc, const char* argv[]) {
     if(numChains > 1){
         std::cout << "Running Metropolis-coupled MCMC with " << numChains << " chains parallelized across " << settings.getNumThreads() << " threads \n";
         std::cout << "-----------------------------------------------------------------------" << std::endl;
-        std::vector<PhylogeneticModel*> perikymataModels;
-        perikymataModels.resize(numChains);
+        std::vector<PhylogeneticModel*> chains;
+        chains.resize(numChains);
         for(int i = 0; i < numChains; i++)
-            perikymataModels[i] = new PerikymataHSPv4(&tree, rawReadDatNames, &readDat);
+            chains[i] = new BURL(&tree, rawReadDatNames, &readDat);
 
-        MetropolisCoupledMcmc mcmc(numCycles, pf, sf, perikymataModels);
+        MetropolisCoupledMcmc mcmc(numCycles, pf, sf, chains);
         mcmc.run();
     }else if (numChains == 1){
         std::cout << "Running standard MCMC \n";
         std::cout << "-----------------------------------------------------------------------" << std::endl;
-        PhylogeneticModel* perikymataModel = new PerikymataHSPv4(&tree, rawReadDatNames, &readDat);
-        Mcmc mcmc(numCycles, pf, sf, perikymataModel);
+        PhylogeneticModel* model = new BURL(&tree, rawReadDatNames, &readDat);
+        Mcmc mcmc(numCycles, pf, sf, model);
         mcmc.run();
     }
     settings.endTiming();

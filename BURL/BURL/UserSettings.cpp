@@ -31,6 +31,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     printFrequency  = 1;
     sampleFrequency = 1;
     logTransformData = false;
+    meansUseGibbs = false;
 
     std::vector<std::string> arguments;
     for (int i = 0; i < argc; i++)
@@ -40,7 +41,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log", "-help", "-h"
+        "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log", "-gibbs_means", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log"
@@ -60,6 +61,10 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         if (arg == "-help" || arg == "-h") {
             printHelp();
             return;
+        }
+        
+        if (arg == "-gibbs_means"){
+            meansUseGibbs = true;
         }
 
         // All remaining flags require a value — check it exists

@@ -1,18 +1,23 @@
 #ifndef TipModelV2_hpp
 #define TipModelV2_hpp
 
-#include "PhylogeneticModel.hpp"
+#include "TipModelInterface.hpp"
 #include "Eigen/Dense"
+#include <map>
+#include <string>
+#include <vector>
 
+class BURL;
 class Parameter;
 class ParameterIntraspecificMean;
-class ParameterIntraspecificVariance;
 class ParameterIntraspecificVarianceGibbs;
 class ParameterDouble;
+class RandomVariable;
 
-class TipModelV2 : public PhylogeneticModel{
+class TipModelV2 : public TipModelInterface {
+
     public:
-                                                                            TipModelV2(std::string tn, Eigen::MatrixXd d, PerikymataHSPv4* m);
+                                                                            TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m);
                                                                            ~TipModelV2(void);
         const Eigen::VectorXd&                                              getTipMean(void);
         std::vector<std::string>                                            getParameterNames(void);
@@ -23,33 +28,54 @@ class TipModelV2 : public PhylogeneticModel{
         double                                                              update(void);
         void                                                                updateForAcceptance(void);
         void                                                                updateForRejection(void);
-        
+
+        // ---- interface used by BURL ------------------------------------
+        bool                                                                hasIntraspecificParameters(void) const { return numRows > 1; }
+        bool                                                                lastMoveChangedTipMean(void) const { return meanMoved; }
+        void                                                                disableVarianceMove(void);
+        bool                                                                hasWithinTipMoves(void) const { return numRows > 1 && (hasMissingData == true || updatableParameters.empty() == false); }
+
+        // ---- joint mean Gibbs sweep -------------------------------------
+        void                                                                setMean(const Eigen::VectorXd& m);
+        void                                                                commitMeanDraw(void);
+        void                                                                revertMeanDraw(void);
+        void                                                                disableMeanMove(void);
+        int                                                                 getNumObservations(void) const { return numRows; }
+        const Eigen::VectorXd&                                              getDataMean(void);
+        const Eigen::MatrixXd&                                              getVarianceCholeskyLower(void);
+
+        // ---- joint (optionally parallel) VCV sweep ----------------------
+        void                                                                drawVarianceBartlett(RandomVariable* rng);
+        void                                                                completeVarianceDraw(void);
+        void                                                                commitVarianceDraw(void);
+        void                                                                revertVarianceDraw(void);
+
     private:
+        //functions
         double                                                              computeLnLikelihood(void);
         double                                                              computeLnPriorProbability(void);
+        void                                                                refreshLikelihoodCaches(void);
+        void                                                                refreshPatternCaches(void);
+        void                                                                rebuildUpdatableParameters(void);
         void                                                                updateTipDataComplete(void);
         void                                                                updatePkGibbs(void);
-        Eigen::LLT<Eigen::MatrixXd>                                         sigmaChol;
-        Eigen::LLT<Eigen::MatrixXd>                                         sigma22Solver;
-        Eigen::MatrixXd                                                     tipDataIncomplete; //raw data; stays pristene
-        Eigen::MatrixXd                                                     tipDataComplete; //used to calc. likelihood of intraspecific parms
+        //objects ordered by memory footprint
+        Eigen::MatrixXd                                                     tipDataIncomplete; //raw data; stays pristine
+        Eigen::MatrixXd                                                     tipDataComplete;   //used to calc. likelihood of intraspecific parms
+        std::vector<Eigen::MatrixXd>                                        patternObsData;    //observed columns per pattern; never changes
+        std::vector<Eigen::MatrixXd>                                        patternGain;       //Sigma12 Sigma22^-1 per pattern
+        std::vector<Eigen::MatrixXd>                                        patternCondChol;   //chol of the conditional VCV per pattern
+        Eigen::MatrixXd                                                     scratchMat;
         Eigen::MatrixXd                                                     sigma11;
         Eigen::MatrixXd                                                     sigma12;
-        Eigen::MatrixXd                                                     sigma21;
         Eigen::MatrixXd                                                     sigma22;
-        Eigen::MatrixXd                                                     sigma22Inv_sigma21;
         Eigen::MatrixXd                                                     sigmaCond;
-        Eigen::MatrixXd                                                     sigma;
-        Eigen::MatrixXd                                                     L;
-        Eigen::MatrixXd                                                     scratchMat;
         Eigen::VectorXd                                                     u1;
         Eigen::VectorXd                                                     u2;
-        Eigen::VectorXd                                                     x2;
-        Eigen::VectorXd                                                     xDiff;
-        Eigen::VectorXd                                                     x2_minus_u2;
-        Eigen::VectorXd                                                     sigma22Inv_diff;
+        Eigen::VectorXd                                                     x2MinusU2;
         Eigen::VectorXd                                                     uCond;
         Eigen::VectorXd                                                     newVals;
+        Eigen::VectorXd                                                     xDiff;
         Eigen::VectorXd                                                     mu;
         Eigen::VectorXd                                                     scratchVec;
         std::map<std::pair<int, int>, ParameterDouble*>                     missingPkVals;
@@ -59,21 +85,33 @@ class TipModelV2 : public PhylogeneticModel{
         std::vector<std::vector<int>>                                       patternObsIdx;
         std::vector<std::vector<int>>                                       patternRows;
         std::vector<ParameterDouble*>                                       updatedImpPkDoubles;
-        std::vector<Parameter*>                                              updatableParameters; // parameters with nonzero proposal probability
+        std::vector<std::pair<int,int>>                                     updatedImpPkIdx;
+        std::vector<Parameter*>                                             updatableParameters; // parameters with nonzero proposal probability
         PhylogeneticModel*                                                  model;
         ParameterIntraspecificMean*                                         taxonMean;
         ParameterIntraspecificVarianceGibbs*                                taxonVariance;
         std::string                                                         tipName;
+        unsigned long                                                       dataVersion;
+        unsigned long                                                       lnLCacheVcvVersion;
+        unsigned long                                                       lnLCacheDataVersion;
+        unsigned long                                                       patternCacheVcvVersion;
+        double                                                              traceTerm;    // trace(Sigma^-1 * centred scatter)
         double                                                              sigmaLogDet;
         double                                                              cachedLnL;
         double                                                              cachedLnP;
+        double                                                              acceptedLnL;
+        double                                                              acceptedLnP;
         double                                                              log2pi;
         double                                                              numCnumR;
         double                                                              term1;
         bool                                                                lnLDirty;
         bool                                                                lnPDirty;
+        bool                                                                lnLCacheValid;
+        bool                                                                patternCacheValid;
         bool                                                                hasMissingData;
         bool                                                                gibbsPkUpdate;
+        bool                                                                meanMoved;
+        bool                                                                printFull;
         int                                                                 numCols;
         int                                                                 numRows;
         int                                                                 numImputationRejections;

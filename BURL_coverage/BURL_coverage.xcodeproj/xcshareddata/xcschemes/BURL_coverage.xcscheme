@@ -69,7 +69,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-ntraits 50"
+            argument = "-ntraits 300"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument

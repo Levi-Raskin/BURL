@@ -4,8 +4,8 @@
 #include <set>
 #include <string>
 #include <vector>
-
 class RandomVariable;
+
 
 class Node {
 

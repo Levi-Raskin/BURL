@@ -6,6 +6,7 @@
 #include "PhylogeneticModel.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
+#include "UserSettings.hpp"
 
 #include <iostream>
 
@@ -92,6 +93,14 @@ std::vector<double> MultivariateBrownianMotionV2::getParameterString(void){
 }
 
 double MultivariateBrownianMotionV2::lnLikelihood(void){
+//    Eigen::MatrixXd SigmaInv = varianceCovarianceMatrix.inverse();
+//    double logDetSigma = std::log(varianceCovarianceMatrix.determinant());
+//    
+//    cachedLnL = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + logDetSigma);
+//    for(const Eigen::VectorXd& c : contrasts)
+//        cachedLnL -= 0.5 * c.dot(SigmaInv * c);
+//
+//    return cachedLnL;
     Eigen::LLT<Eigen::MatrixXd> llt(varianceCovarianceMatrix);
 
     double logDetSigma = 2.0 * llt.matrixLLT().diagonal().array().log().sum();
@@ -102,6 +111,7 @@ double MultivariateBrownianMotionV2::lnLikelihood(void){
 
     cachedLnL = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + logDetSigma) - 0.5 * traceSum;
     return cachedLnL;
+
 }
 
 void MultivariateBrownianMotionV2::instantiateIndependentContrasts(void){

@@ -19,6 +19,7 @@ class UserSettings {
         std::string                 getInputFile(void) { checkSettings(); return inputFile; }
         std::string                 getInputTree(void) { checkSettings(); return inputTree; }
         bool                        getLogTransformData(void) { checkSettings(); return logTransformData; }
+        bool                        getMeansUseGibbs(void) { checkSettings(); return meansUseGibbs; }
         int                         getNumChains(void) { return numChains; }
         int                         getNumThreads(void) { return numThreads; }
         std::string                 getOutputFile(void) { checkSettings(); return outputFile; }
@@ -48,8 +49,9 @@ class UserSettings {
         int                         numThreads;
         int                         printFrequency;
         int                         sampleFrequency;
-        bool                        settingsInitialized;
         bool                        logTransformData;
+        bool                        meansUseGibbs;
+        bool                        settingsInitialized;
 };
 
 #endif
