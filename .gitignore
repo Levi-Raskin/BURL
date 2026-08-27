@@ -1,1 +1,15 @@
 /BURL_coverage/cov_runk
+BURL_coverage/BURL_coverage/.DS_Store
+# macOS
+.DS_Store
+
+# Xcode user state
+*.xcuserstate
+xcuserdata/
+BURL/.DS_Store
+BURL/BURL.xcodeproj/project.xcworkspace/xcuserdata/levir.xcuserdatad/UserInterfaceState.xcuserstate
+BURL/BURL/.DS_Store
+BURL_coverage/.DS_Store
+BURL_coverage/BURL_coverage.xcodeproj/project.xcworkspace/xcuserdata/levir.xcuserdatad/UserInterfaceState.xcuserstate
+BURL_coverage/BURL_coverage/.DS_Store
+.DS_Store
