@@ -65,7 +65,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-n 1000000"
+            argument = "-n 100000000"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
@@ -86,6 +86,14 @@
          </CommandLineArgument>
          <CommandLineArgument
             argument = "-gibbs_means"
+            isEnabled = "YES">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "-citation"
+            isEnabled = "NO">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "-help"
             isEnabled = "YES">
          </CommandLineArgument>
       </CommandLineArguments>

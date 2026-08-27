@@ -41,7 +41,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log", "-gibbs_means", "-help", "-h"
+        "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log", "-citation", "-gibbs_means", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log"
@@ -65,6 +65,13 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         
         if (arg == "-gibbs_means"){
             meansUseGibbs = true;
+        }
+        
+        if (arg == "-citation"){
+            std::cout << "Cite BURL as: \n";
+            std::cout << "Raskin, L. Y.; Šešelj, M.; Huelsenbeck, J.; Lim, W.; Li, J. K.; Guatelli-Steinberg, D.; O’Hara, M. C.; & Bitarello, B. D. (2026). A hierarchical Bayesian framework accommodates intraspecific and interspecific variation in multivariate traits. bioRxiv. https://doi.org/10.64898/2026.05.28.728593 \n";
+            std::cout << "BURL CLI version 0.1.0. \n";
+            return;
         }
 
         // All remaining flags require a value — check it exists
@@ -207,6 +214,9 @@ void UserSettings::printHelp(void){
     std::cout << "  -c  <int>     Number of chains  (1 for MCMC, 2+ for Metropolis-coupled MCMC)\n";
     std::cout << "  -nt <int>     Number of threads\n";
     std::cout << "  -log <T/F>    Log-transform data (T/true or F/false)\n";
+
+    std::cout << "-----------------------------------------------------------------------\n";
+    std::cout << "  -citation     Print citation and version information for this command line interface\n";
 }
 
 void UserSettings::writeLog(void){
