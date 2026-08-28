@@ -25,8 +25,7 @@ ParameterIntraspecificVarianceGibbs::ParameterIntraspecificVarianceGibbs(double 
     dof  = numtraits + 2; //such that the mean is the scale matrix
     dofN = dof + nObs;    //degrees of freedom of the full conditional; constant
 
-    psi = Eigen::MatrixXd::Constant(numtraits, numtraits, 1e-6);
-    psi.diagonal().array() = 1.0;
+    psi = Eigen::MatrixXd::Identity(numtraits, numtraits);
 
     // Constant pieces of the IW prior, computed once instead of once per call
     psiCholLower  = psi.llt().matrixL();
