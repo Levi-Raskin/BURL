@@ -16,3 +16,5 @@ BURL_coverage/BURL_coverage/.DS_Store
 BURL/BURL.xcodeproj/xcshareddata/xcschemes/BURL.xcscheme
 BURL/BURL.xcodeproj/project.xcworkspace/xcuserdata/levir.xcuserdatad/UserInterfaceState.xcuserstate
 .DS_Store
+test_res_Outfile.tsv
+testLog.txt
