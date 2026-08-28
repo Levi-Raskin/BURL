@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL -I/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Eigen
+CXX_INCLUDES = -I/Users/levir/Documents/GitHub/BURL/BURL/BURL -I/Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen
 
 CXX_FLAGSarm64 = -std=gnu++20 -arch arm64 -O3 -Wall -Wextra
 

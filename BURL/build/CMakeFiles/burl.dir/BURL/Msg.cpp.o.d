@@ -1,5 +1,5 @@
 CMakeFiles/burl.dir/BURL/Msg.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Msg.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Msg.cpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cstdlib \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assert \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assertion_handler \
@@ -956,4 +956,4 @@ CMakeFiles/burl.dir/BURL/Msg.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__format/formatter_tuple.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/print \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/unistd.h \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Msg.hpp
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Msg.hpp

@@ -1,5 +1,5 @@
 CMakeFiles/burl.dir/BURL/UserSettings.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/UserSettings.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/UserSettings.cpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assert \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assertion_handler \
@@ -990,8 +990,8 @@ CMakeFiles/burl.dir/BURL/UserSettings.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/thread.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/this_thread.h \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Msg.hpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/UserSettings.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Msg.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/UserSettings.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/chrono \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/calendar.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/convert_to_tm.h \

@@ -1,6 +1,6 @@
 CMakeFiles/burl.dir/BURL/Parameter.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Parameter.cpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Parameter.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameter.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameter.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/max.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/comp.h \

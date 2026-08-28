@@ -1,6 +1,6 @@
 CMakeFiles/burl.dir/BURL/Node.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Node.cpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Node.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Node.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Node.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/set \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/equal.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/comp.h \
@@ -930,4 +930,4 @@ CMakeFiles/burl.dir/BURL/Node.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/pointer_to_binary_function.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/pointer_to_unary_function.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/unary_negate.h \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/RandomVariable.hpp
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/RandomVariable.hpp

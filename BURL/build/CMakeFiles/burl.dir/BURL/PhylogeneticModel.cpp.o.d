@@ -1,5 +1,5 @@
 CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/PhylogeneticModel.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/PhylogeneticModel.cpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iomanip \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assert \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assertion_handler \
@@ -957,13 +957,13 @@ CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/print \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/unistd.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Msg.hpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Node.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Msg.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Node.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/set \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__tree \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/ParameterTree.hpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Parameter.hpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/Tree.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterTree.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameter.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Tree.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/map \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/PhylogeneticModel.hpp
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/PhylogeneticModel.hpp

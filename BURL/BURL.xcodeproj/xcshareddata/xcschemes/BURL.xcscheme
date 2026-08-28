@@ -53,11 +53,11 @@
       </BuildableProductRunnable>
       <CommandLineArguments>
          <CommandLineArgument
-            argument = "-i /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/LCdec3_10.csv"
+            argument = "-i /Users/levir/Documents/GitHub/BURL/justLandmarks.csv"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-it /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/tree.txt"
+            argument = "-it /Users/levir/Documents/GitHub/BURL/guenon_tree.txt"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
@@ -65,11 +65,11 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-n 100000000"
+            argument = "-n 10000"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-p 1000"
+            argument = "-p 10"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
@@ -85,7 +85,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-gibbs_means"
+            argument = "-mh_means"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
@@ -94,7 +94,7 @@
          </CommandLineArgument>
          <CommandLineArgument
             argument = "-help"
-            isEnabled = "YES">
+            isEnabled = "NO">
          </CommandLineArgument>
       </CommandLineArguments>
    </LaunchAction>

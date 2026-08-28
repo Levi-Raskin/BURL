@@ -65,6 +65,7 @@ void MultivariateBrownianMotionV2::addData(std::vector<std::string> rn, Eigen::M
 
     // ── Finalize ─────────────────────────────────────────────────────────────
     normalizeProposalProbability();
+    instantiateIndependentContrasts();
     updateVarianceCovarianceMatrix();
 }
 

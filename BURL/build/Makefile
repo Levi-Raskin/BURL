@@ -57,10 +57,10 @@ RM = /opt/homebrew/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL
+CMAKE_SOURCE_DIR = /Users/levir/Documents/GitHub/BURL/BURL
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/build
+CMAKE_BINARY_DIR = /Users/levir/Documents/GitHub/BURL/BURL/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/build/CMakeFiles /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles /Users/levir/Documents/GitHub/BURL/BURL/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -128,6 +128,30 @@ burl: cmake_check_build_system
 burl/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/build
 .PHONY : burl/fast
+
+BURL/BURL.o: BURL/BURL.cpp.o
+.PHONY : BURL/BURL.o
+
+# target to build an object file
+BURL/BURL.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/BURL.cpp.o
+.PHONY : BURL/BURL.cpp.o
+
+BURL/BURL.i: BURL/BURL.cpp.i
+.PHONY : BURL/BURL.i
+
+# target to preprocess a source file
+BURL/BURL.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/BURL.cpp.i
+.PHONY : BURL/BURL.cpp.i
+
+BURL/BURL.s: BURL/BURL.cpp.s
+.PHONY : BURL/BURL.s
+
+# target to generate assembly for a file
+BURL/BURL.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/BURL.cpp.s
+.PHONY : BURL/BURL.cpp.s
 
 BURL/Mcmc.o: BURL/Mcmc.cpp.o
 .PHONY : BURL/Mcmc.o
@@ -392,30 +416,6 @@ BURL/ParameterTree.s: BURL/ParameterTree.cpp.s
 BURL/ParameterTree.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterTree.cpp.s
 .PHONY : BURL/ParameterTree.cpp.s
-
-BURL/PerikymataHSPv4.o: BURL/PerikymataHSPv4.cpp.o
-.PHONY : BURL/PerikymataHSPv4.o
-
-# target to build an object file
-BURL/PerikymataHSPv4.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/PerikymataHSPv4.cpp.o
-.PHONY : BURL/PerikymataHSPv4.cpp.o
-
-BURL/PerikymataHSPv4.i: BURL/PerikymataHSPv4.cpp.i
-.PHONY : BURL/PerikymataHSPv4.i
-
-# target to preprocess a source file
-BURL/PerikymataHSPv4.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/PerikymataHSPv4.cpp.i
-.PHONY : BURL/PerikymataHSPv4.cpp.i
-
-BURL/PerikymataHSPv4.s: BURL/PerikymataHSPv4.cpp.s
-.PHONY : BURL/PerikymataHSPv4.s
-
-# target to generate assembly for a file
-BURL/PerikymataHSPv4.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/PerikymataHSPv4.cpp.s
-.PHONY : BURL/PerikymataHSPv4.cpp.s
 
 BURL/PhylogeneticModel.o: BURL/PhylogeneticModel.cpp.o
 .PHONY : BURL/PhylogeneticModel.o
@@ -690,6 +690,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... burl"
+	@echo "... BURL/BURL.o"
+	@echo "... BURL/BURL.i"
+	@echo "... BURL/BURL.s"
 	@echo "... BURL/Mcmc.o"
 	@echo "... BURL/Mcmc.i"
 	@echo "... BURL/Mcmc.s"
@@ -723,9 +726,6 @@ help:
 	@echo "... BURL/ParameterTree.o"
 	@echo "... BURL/ParameterTree.i"
 	@echo "... BURL/ParameterTree.s"
-	@echo "... BURL/PerikymataHSPv4.o"
-	@echo "... BURL/PerikymataHSPv4.i"
-	@echo "... BURL/PerikymataHSPv4.s"
 	@echo "... BURL/PhylogeneticModel.o"
 	@echo "... BURL/PhylogeneticModel.i"
 	@echo "... BURL/PhylogeneticModel.s"

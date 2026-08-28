@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/burl.dir/BURL/BURL.cpp.o"
+  "CMakeFiles/burl.dir/BURL/BURL.cpp.o.d"
   "CMakeFiles/burl.dir/BURL/Mcmc.cpp.o"
   "CMakeFiles/burl.dir/BURL/Mcmc.cpp.o.d"
   "CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o"
@@ -21,8 +23,6 @@ file(REMOVE_RECURSE
   "CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o.d"
   "CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o"
   "CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o.d"
-  "CMakeFiles/burl.dir/BURL/PerikymataHSPv4.cpp.o"
-  "CMakeFiles/burl.dir/BURL/PerikymataHSPv4.cpp.o.d"
   "CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o"
   "CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o.d"
   "CMakeFiles/burl.dir/BURL/Probability.cpp.o"

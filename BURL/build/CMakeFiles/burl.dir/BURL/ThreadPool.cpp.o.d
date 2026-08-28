@@ -1,6 +1,6 @@
 CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o: \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/ThreadPool.cpp \
-  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/BURL/ThreadPool.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/ThreadPool.cpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/ThreadPool.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/condition_variable \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assert \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__assertion_handler \

@@ -18,3 +18,5 @@ BURL/BURL.xcodeproj/project.xcworkspace/xcuserdata/levir.xcuserdatad/UserInterfa
 .DS_Store
 test_res_Outfile.tsv
 testLog.txt
+*.tsv
+*.txt

@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"/Users/levir/Documents/GitHub/PerikymataPhylogenetics/scripts/BURL/build/cmake_install.cmake"
+		"/Users/levir/Documents/GitHub/BURL/BURL/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

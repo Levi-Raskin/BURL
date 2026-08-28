@@ -31,7 +31,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     printFrequency  = 1;
     sampleFrequency = 1;
     logTransformData = false;
-    meansUseGibbs = false;
+    meansUseGibbs = true;
 
     std::vector<std::string> arguments;
     for (int i = 0; i < argc; i++)
@@ -41,7 +41,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log", "-citation", "-gibbs_means", "-help", "-h"
+        "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log", "-citation", "-mh_means", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log"
@@ -63,8 +63,8 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
             return;
         }
         
-        if (arg == "-gibbs_means"){
-            meansUseGibbs = true;
+        if (arg == "-mh_means"){
+            meansUseGibbs = false;
         }
         
         if (arg == "-citation"){
@@ -214,7 +214,7 @@ void UserSettings::printHelp(void){
     std::cout << "  -c  <int>     Number of chains  (1 for MCMC, 2+ for Metropolis-coupled MCMC)\n";
     std::cout << "  -nt <int>     Number of threads\n";
     std::cout << "  -log <T/F>    Log-transform data (T/true or F/false)\n";
-
+    std::cout << "  -mh_means     Include this flag to use Metropolis-Hastings move on means instead of Gibbs\n";
     std::cout << "-----------------------------------------------------------------------\n";
     std::cout << "  -citation     Print citation and version information for this command line interface\n";
 }
@@ -238,7 +238,7 @@ void UserSettings::writeLog(void){
     log << "Print-to-screen frequency:             " << printFrequency << "\n";
     log << "Chain sampling frequency:              " << sampleFrequency << "\n";
     log << "Log-transform data:                    " << (logTransformData ? "true" : "false") << "\n";
-
+    log << "Gibbs sampler for means:               " << meansUseGibbs <<"\n";
     log.close();
 
 }

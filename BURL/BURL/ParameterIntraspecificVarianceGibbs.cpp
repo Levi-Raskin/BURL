@@ -132,7 +132,8 @@ void ParameterIntraspecificVarianceGibbs::refreshDataMoments(void){
 
 void ParameterIntraspecificVarianceGibbs::refreshFactorization(void){
     lltValue.compute(value[0]);
-    lltValue.info() != Eigen::Success;
+    if(lltValue.info() != Eigen::Success)
+        Msg::error("intraspecific VCV is not positive definite for " + parmName);
     cholLower = lltValue.matrixL();
     logDet    = 2.0 * cholLower.diagonal().array().log().sum();
 }
