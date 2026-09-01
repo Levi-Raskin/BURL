@@ -20,3 +20,4 @@ test_res_Outfile.tsv
 testLog.txt
 *.tsv
 *.txt
+*.xcuserstate
