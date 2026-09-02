@@ -16,6 +16,7 @@ class UserSettings {
         void                        appendOutputFile(std::string s) { outputFile = outputFile + s;}
         void                        initializeSettings(int argc, const char* argv[]);
         unsigned long               getChainLength(void) { checkSettings(); return chainLength; }
+        bool                        getDimorphism(void) { checkSettings(); return dimorphism; }
         std::string                 getInputFile(void) { checkSettings(); return inputFile; }
         std::string                 getInputTree(void) { checkSettings(); return inputTree; }
         bool                        getLogTransformData(void) { checkSettings(); return logTransformData; }
@@ -49,6 +50,7 @@ class UserSettings {
         int                         numThreads;
         int                         printFrequency;
         int                         sampleFrequency;
+        bool                        dimorphism;
         bool                        logTransformData;
         bool                        meansUseGibbs;
         bool                        settingsInitialized;

@@ -42,6 +42,12 @@ int main(int argc, const char* argv[]) {
         rawReadDatNames[i] =trimmed_name;
     }
     
+    if(settings.getDimorphism() == true){
+        std::cout << readDat << "\n";
+        return 0.0;
+    }
+    
+    
     //read in tree file
     std::ifstream file(settings.getInputTree());
     if (!file.is_open())

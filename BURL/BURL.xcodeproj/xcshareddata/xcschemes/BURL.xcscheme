@@ -53,11 +53,11 @@
       </BuildableProductRunnable>
       <CommandLineArguments>
          <CommandLineArgument
-            argument = "-i /Users/levir/Documents/GitHub/BURL/justLandmarks.csv"
+            argument = "-i /Users/levir/Documents/GitHub/BURL/powell_gorilla.csv"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-it /Users/levir/Documents/GitHub/BURL/guenon_tree.txt"
+            argument = "-it /Users/levir/Documents/GitHub/BURL/tree.txt"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
@@ -65,15 +65,15 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-n 10000"
+            argument = "-n 100000"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-p 10"
+            argument = "-p 1000"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-s 1000"
+            argument = "-s 100"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
@@ -85,8 +85,12 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-mh_means"
+            argument = "-dimorphism"
             isEnabled = "YES">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "-mh_means"
+            isEnabled = "NO">
          </CommandLineArgument>
          <CommandLineArgument
             argument = "-citation"
