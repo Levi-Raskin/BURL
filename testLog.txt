@@ -1,14 +1,10 @@
-Output file name:                      /Users/levir/Documents/GitHub/BURL/test
+Input file name:                       /Users/levir/Documents/GitHub/BURL/powell_gorilla.csv
+Input tree file name:                  /Users/levir/Documents/GitHub/BURL/tree.txt
+Output file name:                      /Users/levir/Documents/GitHub/BURL/test_res
 Chain length:                          100000
 Number of chains:                      1
-Number of threads:                     10
+Number of threads:                     1
 Print-to-screen frequency:             1000
 Chain sampling frequency:              100
----------------------------------------
-Number of repetitions:                 20
-Number of tips:                        10
-Number of traits:                      5
-Number of missing observations:        0
-Number of observations per tip:        5
----------------------------------------
-Time elapsed (minutes):                14.4s
+Log-transform data:                    false
+Gibbs sampler for means:               1
