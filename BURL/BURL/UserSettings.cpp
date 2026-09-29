@@ -33,6 +33,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     logTransformData = false;
     meansUseGibbs = true;
     dimorphism = false;
+    coverageCheck = false;
 
     std::vector<std::string> arguments;
     for (int i = 0; i < argc; i++)
@@ -42,10 +43,10 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log", "-citation", "-mh_means", "-dimorphism", "-help", "-h"
+        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-c", "-nt", "-log", "-citation", "-mh_means", "-dimorphism", "-coverage", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
-        "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log"
+        "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk"
     };
 
     for (int i = 1; i < (int)arguments.size(); i++) {
@@ -70,6 +71,10 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         
         if (arg == "-dimorphism"){
             dimorphism = true;
+        }
+        
+        if (arg == "-coverage"){
+            coverageCheck = true;
         }
         
         if (arg == "-citation"){
@@ -114,6 +119,13 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
                 else
                     Msg::error("Flag \"-log\" expects T/true or F/false, but got \"" + val + "\".");
 
+            }else if (arg == "-runk") {
+                if (val == "T" || val == "t" || val == "true")
+                    runk = true;
+                else if (val == "F" || val == "f" || val == "false")
+                    runk = false;
+                else
+                    Msg::error("Flag \"-runk\" expects T/true or F/false, but got \"" + val + "\".");
             } else {
                 // Integer-valued flags
                 // Check all characters are digits (allowing leading minus for negative detection)
@@ -131,6 +143,11 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
                 else if (arg == "-s")   sampleFrequency = intVal;
                 else if (arg == "-c")   numChains       = intVal;
                 else if (arg == "-nt")  numThreads      = intVal;
+                else if (arg == "-ntips")   numTips     = intVal;
+                else if (arg == "-ntraits") numTraits   = intVal;
+                else if (arg == "-nimp")    numImp      = intVal;
+                else if (arg == "-nobs")    numObs      = intVal;
+                else if (arg == "-nreps")    numReps      = intVal;
             }
         }
     }
@@ -257,5 +274,11 @@ void UserSettings::endTiming(void){
     auto endTime = std::chrono::steady_clock::now();
     double elapsedMinutes = std::chrono::duration<double, std::ratio<60>>(endTime - startTime).count();
     log << "Time elapsed (minutes):                " << std::fixed << std::setprecision(4) << elapsedMinutes << "\n";
+    log.close();
+}
+
+void UserSettings::endTiming(std::string s){
+    std::ofstream log(logFile, std::ios::app);
+    log << "Time elapsed (minutes):                " << s << "\n";
     log.close();
 }

@@ -4,6 +4,7 @@
 #include "MetropolisCoupledMcmc.hpp"
 #include "ReadTSV.hpp"
 #include "ReadCSV.hpp"
+#include "SimulateData.hpp"
 #include "Tree.hpp"
 #include "UserSettings.hpp"
 
@@ -11,6 +12,7 @@
 
 
 void printHeader(void);
+std::string formatDuration(double seconds);
 
 int main(int argc, const char* argv[]) {
     printHeader();
@@ -19,66 +21,151 @@ int main(int argc, const char* argv[]) {
     settings.print();
     std::string readDatType = settings.getReadDataType();
     settings.writeLog();
+    
+    if(settings.getCoverageCheck() == true){
+            int numChains = settings.getNumChains();
+            unsigned long numCycles = settings.getChainLength();
+            int pf = settings.getPrintFrequency();
+            int sf = settings.getSampleFrequency();
+            
+            int numReps = settings.getNumReps();
+            
+            SimulateData s = SimulateData();
+            
+            //--------------------------//
 
-    //read in raw data
-    std::vector<std::string> rawReadDatNames;
-    Eigen::MatrixXd readDat;
-    if(readDatType == "csv" || readDatType == "CSV"){
-        ReadCSV r = ReadCSV(settings.getInputFile(), true, true);
-        rawReadDatNames = r.getRownames();
-        readDat = r.getEigenMat();
-        
-    }else if (readDatType == "tsv"|| readDatType == "TSV"){
-        ReadTSV r = ReadTSV(settings.getInputFile(), true, true);
-        rawReadDatNames = r.getRownames();
-        readDat = r.getEigenMat();
+            for(int i = 0; i < numReps; i++){
+                std::cout << "-----------------------------------------------------------------------" << std::endl;
+                std::cout << "On rep " << i + 1 << " of " << numReps << "\n";
+
+                if (i > 0) {
+                    double elapsed = s.getIncrementedElapsed();     // MCMC-only cumulative time
+                    double avgPerRep = elapsed / i;
+                    double eta = avgPerRep * (numReps - i);
+                    std::cout << "MCMC elapsed: " << formatDuration(elapsed)
+                              << "  |  Avg/rep: " << formatDuration(avgPerRep)
+                              << "  |  ETA: " << formatDuration(eta) << "\n";
+                }
+
+                std::cout << "-----------------------------------------------------------------------" << std::endl;
+                
+                // Simulate data
+                s.simulateData();
+                
+                if(numChains > 1){
+                    std::vector<PhylogeneticModel*> perikymataModels;
+                    perikymataModels.resize(numChains);
+                    for(int c = 0; c < numChains; c++)
+                        perikymataModels[c] = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+
+                    MetropolisCoupledMcmc mcmc(numCycles, pf, sf, perikymataModels);
+                    s.startIncrement();
+                    mcmc.run();
+                    s.endIncrement();
+                } else if (numChains == 1){
+                    PhylogeneticModel* perikymataModel = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                    Mcmc mcmc(numCycles, pf, sf, perikymataModel);
+                    s.startIncrement();
+                    mcmc.run();
+                    s.endIncrement();
+                }
+                
+                // Check coverage
+                s.checkCredInt();
+                s.print();
+            }
+
+            {
+                std::cout << "-----------------------------------------------------------------------" << std::endl;
+                std::cout << "All " << numReps << " reps completed | MCMC time: "
+                          << formatDuration(s.getIncrementedElapsed()) << std::endl;
+                std::cout << "-----------------------------------------------------------------------" << std::endl;
+            }
+            
+            s.writeCoverage();
+            settings.endTiming(formatDuration(s.getIncrementedElapsed()));
+
+        return 0;
     }else{
-        Msg::error("Data input file type is " + readDatType + " expecting tsv or csv");
-    }
-    
-    //remove quotation marks if we have them
-    for(int i = 0 ; i < rawReadDatNames.size(); i++){
-        std::string trimmed_name = rawReadDatNames[i];
-        trimmed_name.erase(0, trimmed_name.find_first_not_of('"'));
-        trimmed_name.erase(trimmed_name.find_last_not_of('"') + 1);
-        rawReadDatNames[i] =trimmed_name;
-    }
+        
 
-    //read in tree file
-    std::ifstream file(settings.getInputTree());
-    if (!file.is_open())
-        Msg::error("Error opening tree file: " + settings.getInputFile());
-    std::string treeNewick;
-    std::getline(file, treeNewick);
-    file.close();
-    Tree tree = Tree(treeNewick);
-    tree.print();
-    
-    
-    settings.startTiming();
-    int numChains = settings.getNumChains();
-    unsigned long numCycles = settings.getChainLength();
-    int pf = settings.getPrintFrequency();
-    int sf = settings.getSampleFrequency();
-    if(numChains > 1){
-        std::cout << "Running Metropolis-coupled MCMC with " << numChains << " chains parallelized across " << settings.getNumThreads() << " threads \n";
-        std::cout << "-----------------------------------------------------------------------" << std::endl;
-        std::vector<PhylogeneticModel*> chains;
-        chains.resize(numChains);
-        for(int i = 0; i < numChains; i++)
-            chains[i] = new BURL(&tree, rawReadDatNames, &readDat);
+        //read in raw data
+        std::vector<std::string> rawReadDatNames;
+        Eigen::MatrixXd readDat;
+        if(readDatType == "csv" || readDatType == "CSV"){
+            ReadCSV r = ReadCSV(settings.getInputFile(), true, true);
+            rawReadDatNames = r.getRownames();
+            readDat = r.getEigenMat();
+            
+        }else if (readDatType == "tsv"|| readDatType == "TSV"){
+            ReadTSV r = ReadTSV(settings.getInputFile(), true, true);
+            rawReadDatNames = r.getRownames();
+            readDat = r.getEigenMat();
+        }else{
+            Msg::error("Data input file type is " + readDatType + " expecting tsv or csv");
+        }
+        
+        //remove quotation marks if we have them
+        for(int i = 0 ; i < rawReadDatNames.size(); i++){
+            std::string trimmed_name = rawReadDatNames[i];
+            trimmed_name.erase(0, trimmed_name.find_first_not_of('"'));
+            trimmed_name.erase(trimmed_name.find_last_not_of('"') + 1);
+            rawReadDatNames[i] =trimmed_name;
+        }
 
-        MetropolisCoupledMcmc mcmc(numCycles, pf, sf, chains);
-        mcmc.run();
-    }else if (numChains == 1){
-        std::cout << "Running standard MCMC \n";
-        std::cout << "-----------------------------------------------------------------------" << std::endl;
-        PhylogeneticModel* model = new BURL(&tree, rawReadDatNames, &readDat);
-        Mcmc mcmc(numCycles, pf, sf, model);
-        mcmc.run();
+        //read in tree file
+        std::ifstream file(settings.getInputTree());
+        if (!file.is_open())
+            Msg::error("Error opening tree file: " + settings.getInputFile());
+        std::string treeNewick;
+        std::getline(file, treeNewick);
+        file.close();
+        Tree tree = Tree(treeNewick);
+        tree.print();
+        
+        
+        settings.startTiming();
+        int numChains = settings.getNumChains();
+        unsigned long numCycles = settings.getChainLength();
+        int pf = settings.getPrintFrequency();
+        int sf = settings.getSampleFrequency();
+        if(numChains > 1){
+            std::cout << "Running Metropolis-coupled MCMC with " << numChains << " chains parallelized across " << settings.getNumThreads() << " threads \n";
+            std::cout << "-----------------------------------------------------------------------" << std::endl;
+            std::vector<PhylogeneticModel*> chains;
+            chains.resize(numChains);
+            for(int i = 0; i < numChains; i++)
+                chains[i] = new BURL(&tree, rawReadDatNames, &readDat);
+
+            MetropolisCoupledMcmc mcmc(numCycles, pf, sf, chains);
+            mcmc.run();
+        }else if (numChains == 1){
+            std::cout << "Running standard MCMC \n";
+            std::cout << "-----------------------------------------------------------------------" << std::endl;
+            PhylogeneticModel* model = new BURL(&tree, rawReadDatNames, &readDat);
+            Mcmc mcmc(numCycles, pf, sf, model);
+            mcmc.run();
+        }
+        settings.endTiming();
+        return 0;
     }
-    settings.endTiming();
-    return 0;
+}
+
+std::string formatDuration(double seconds) {
+    std::ostringstream oss;
+    if (seconds < 60.0) {
+        oss << std::fixed << std::setprecision(1) << seconds << "s";
+    } else if (seconds < 3600.0) {
+        int m = static_cast<int>(seconds) / 60;
+        int s = static_cast<int>(seconds) % 60;
+        oss << m << "m " << s << "s";
+    } else {
+        int h = static_cast<int>(seconds) / 3600;
+        int m = (static_cast<int>(seconds) % 3600) / 60;
+        int s = static_cast<int>(seconds) % 60;
+        oss << h << "h " << m << "m " << s << "s";
+    }
+    return oss.str();
 }
 
 void printHeader(void) {
