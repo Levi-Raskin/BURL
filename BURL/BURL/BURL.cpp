@@ -18,6 +18,8 @@
 #include <string>
 #include <vector>
 
+#define development
+
 BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat) : MultivariateBrownianMotionV2(),
     updatedTipModel(nullptr),
     fixedTree(*backbone),
@@ -241,8 +243,10 @@ void BURL::print(void){
 
 // ------- log likelihood ------- //
 double BURL::lnLikelihood(void){
-    double lnl = 0.0;
 
+    #ifdef development
+    double lnl = 0.0;
+    
     if(evoLnLDirty == true){
         evoLnLCached = MultivariateBrownianMotionV2::lnLikelihood();
         evoLnLDirty  = false;
@@ -253,6 +257,21 @@ double BURL::lnLikelihood(void){
     for(TipModelInterface* t : tipModels)
         lnl += t->lnLikelihood();
     return lnl;
+    
+    #else
+    
+    if(evoLnLDirty == true){
+        evoLnLCached = evoLnLikelihood();
+        evoLnLDirty  = false;
+    }
+    
+    lnl += evoLnLCached;
+
+    for(TipModelInterface* t : tipModels)
+        lnl += t->lnLikelihood();
+    return lnl;
+    
+    #endif
 }
 
 double BURL::evoLnLikelihood(void){
