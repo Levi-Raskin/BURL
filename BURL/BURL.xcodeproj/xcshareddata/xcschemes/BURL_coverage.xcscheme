@@ -57,15 +57,23 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-c 100000"
+            argument = "-n 100000"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-p 1000"
+            argument = "-p 100"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
             argument = "-s 100"
+            isEnabled = "YES">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "-c 1"
+            isEnabled = "YES">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "-nt 1"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
