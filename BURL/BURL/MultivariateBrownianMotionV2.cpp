@@ -10,7 +10,7 @@
 
 #include <iostream>
 
-//#define development
+#define development
 
 MultivariateBrownianMotionV2::MultivariateBrownianMotionV2(void) : PhylogeneticModel(),
     fixedTree(false),
@@ -98,14 +98,14 @@ double MultivariateBrownianMotionV2::lnLikelihood(void){
     #ifdef development
     // ------- simplest ------- //
     
-    double simplest = 0;
+    cachedLnL = 0.0;
     for(int i = 0; i < numContrasts; i++){
         Eigen::VectorXd mean = Eigen::VectorXd::Zero(numberOfTraits);
         Eigen::VectorXd contrast = contrasts.col(i);
-        simplest += Probability::MultivariateNormal::lnPdf(&contrast, &mean, &varianceCovarianceMatrix);
+        cachedLnL += Probability::MultivariateNormal::lnPdf(&contrast, &mean, &varianceCovarianceMatrix);
     }
     
-    return simplest;
+    return cachedLnL;
     
     // ------- optimized ------- //
     
