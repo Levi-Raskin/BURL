@@ -10,6 +10,8 @@
 
 #include <iostream>
 
+#define development
+
 MultivariateBrownianMotionV2::MultivariateBrownianMotionV2(void) : PhylogeneticModel(),
     fixedTree(false),
     branchLengthsInstantiated(false),
@@ -93,14 +95,31 @@ std::vector<double> MultivariateBrownianMotionV2::getParameterString(void){
 }
 
 double MultivariateBrownianMotionV2::lnLikelihood(void){
+    #ifdef development
+    // ------- simple ------- //
 //    Eigen::MatrixXd SigmaInv = varianceCovarianceMatrix.inverse();
 //    double logDetSigma = std::log(varianceCovarianceMatrix.determinant());
 //    
-//    cachedLnL = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + logDetSigma);
-//    for(const Eigen::VectorXd& c : contrasts)
-//        cachedLnL -= 0.5 * c.dot(SigmaInv * c);
-//
-//    return cachedLnL;
+//    double simple = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + logDetSigma);
+//    for(int i = 0; i < numContrasts; i++){
+//        Eigen::VectorXd contrast = contrasts.col(i);
+//        simple -= 0.5 * contrast.dot(SigmaInv * contrast);
+//    }
+    
+    // ------- simplest ------- //
+    double simplest = 0;
+    for(int i = 0; i < numContrasts; i++){
+        Eigen::VectorXd mean = Eigen::VectorXd::Zero(numberOfTraits);
+        Eigen::VectorXd contrast = contrasts.col(i);
+        simplest += Probability::MultivariateNormal::lnPdf(&contrast, &mean, &varianceCovarianceMatrix);
+    }
+    
+    return simplest;
+    
+    // ------- optimized ------- //
+    
+    #else
+    cachedLnL = 0.0;
     Eigen::LLT<Eigen::MatrixXd> llt(varianceCovarianceMatrix);
 
     double logDetSigma = 2.0 * llt.matrixLLT().diagonal().array().log().sum();
@@ -110,8 +129,9 @@ double MultivariateBrownianMotionV2::lnLikelihood(void){
     double traceSum = scratch.leftCols(numContrasts).squaredNorm();
 
     cachedLnL = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + logDetSigma) - 0.5 * traceSum;
+    
     return cachedLnL;
-
+    #endif
 }
 
 void MultivariateBrownianMotionV2::instantiateIndependentContrasts(void){

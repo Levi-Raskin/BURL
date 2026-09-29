@@ -12,6 +12,8 @@
 #include <iostream>
 #include <limits>
 
+#define development
+
 TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : TipModelInterface(),
     tipDataIncomplete(d),
     model(m),
@@ -246,11 +248,22 @@ double TipModelV2::lnLikelihood(void){
     return cachedLnL;
 }
 
-
 double TipModelV2::computeLnLikelihood(void){
     if(numRows == 1)
         return 0.0;
 
+    #ifdef development
+    double simplest = 0;
+    Eigen::VectorXd mean = taxonMean->getValue();
+    Eigen::MatrixXd vcv = taxonVariance->getValue();
+    
+    for(int i = 0; i < numRows; i++){
+        Eigen::VectorXd obs = tipDataComplete.row(i);
+        simplest += Probability::MultivariateNormal::lnPdf(&obs, &mean, &vcv);
+    }
+    return simplest;
+    
+    #else
     if(lnLCacheValid == false ||
        lnLCacheVcvVersion  != taxonVariance->getVersion() ||
        lnLCacheDataVersion != dataVersion)
@@ -261,6 +274,7 @@ double TipModelV2::computeLnLikelihood(void){
 
     return term1 - 0.5 * (double)numRows * sigmaLogDet
                  - 0.5 * (traceTerm + (double)numRows * xDiff.squaredNorm());
+    #endif
 }
 
 void TipModelV2::refreshLikelihoodCaches(void){

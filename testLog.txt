@@ -8,4 +8,4 @@ Print-to-screen frequency:             1000
 Chain sampling frequency:              100
 Log-transform data:                    false
 Gibbs sampler for means:               1
-Time elapsed (minutes):                0.2264
+Time elapsed (minutes):                1.6460
