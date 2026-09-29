@@ -212,208 +212,6 @@ BURL::~BURL(void){
         delete t;
 }
 
-double BURL::lnLikelihood(void){
-    double lnl = 0.0;
-
-    if(evoLnLDirty == true){
-        evoLnLCached = evoLnLikelihood();
-        evoLnLDirty  = false;
-    }
-    lnl += evoLnLCached;
-
-    for(TipModelInterface* t : tipModels)
-        lnl += t->lnLikelihood();
-    return lnl;
-}
-
-double BURL::lnPriorProbability(void){
-    if(evoLnPDirty == true){
-        evoLnPCached = evoLnPriorProbability();
-        evoLnPDirty  = false;
-    }
-    double lnp = evoLnPCached;
-
-    for(TipModelInterface* t : tipModels)
-        lnp += t->lnPriorProbability();
-    return lnp;
-}
-
-double BURL::evoLnLikelihood(void){
-    scratch.leftCols(numContrasts) = contrasts.leftCols(numContrasts);
-    evoChol.triangularView<Eigen::Lower>().solveInPlace(scratch.leftCols(numContrasts));
-    const double traceSum = scratch.leftCols(numContrasts).squaredNorm();
-
-    cachedLnL = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + evoLogDet) - 0.5 * traceSum;
-    return cachedLnL;
-}
-
-double BURL::evoLnPriorProbability(void){
-    cachedLnP = treeLnP + Probability::InverseWishart::lnPdfFromCholesky(evoChol, evoLogDet, psiCholLower, dof, lnIWnormConst, lnPScratch);
-    return cachedLnP;
-}
-
-void BURL::refreshEvoFactorization(void){
-    lltEvo.compute(varianceCovarianceMatrix);
-    evoChol   = lltEvo.matrixL();
-    evoLogDet = 2.0 * evoChol.diagonal().array().log().sum();
-}
-
-void BURL::drawEvolutionaryVcv(void){
-    RandomVariable& rng = RandomVariable::randomVariableInstance();
-
-    evoVcvSaved    = varianceCovarianceMatrix;
-    evoCholSaved   = evoChol;
-    evoLogDetSaved = evoLogDet;
-
-    contrastScatterMatrix.setZero();
-    contrastScatterMatrix.selfadjointView<Eigen::Lower>().rankUpdate(contrasts.leftCols(numContrasts));
-    psiN = contrastScatterMatrix.selfadjointView<Eigen::Lower>();
-    psiN += psi;
-
-    lltEvoPsiN.compute(psiN);
-    if(lltEvoPsiN.info() != Eigen::Success)
-        Msg::error("posterior scale matrix for the evolutionary VCV is not positive definite");
-    evoPsiNCholLower = lltEvoPsiN.matrixL();
-
-    Probability::InverseWishart::bartlettFactor(&rng, evoBartlett, dof + numContrasts);
-    Probability::InverseWishart::rvFromBartlett(varianceCovarianceMatrix, evoScratch, evoPsiNCholLower, evoBartlett);
-
-    refreshEvoFactorization();
-}
-
-double BURL::jointVarianceSweep(void){
-    RandomVariable& rng = RandomVariable::randomVariableInstance();
-
-    for(TipModelInterface* t : updatableTips)
-        t->drawVarianceBartlett(&rng);
-    for(TipModelInterface* t : updatableTips)
-        t->completeVarianceDraw();
-        
-    return std::numeric_limits<double>::max();
-}
-
-void BURL::buildPhylogeneticPrecision(void){
-    const int nTips = numberOfTips;
-    if(nTips < 2)
-        Msg::error("need at least two taxa to condition a tip mean on its relatives");
-
-    int maxNodeIndex = 0;
-    for(Node* n : dpseq)
-        maxNodeIndex = std::max(maxNodeIndex, n->getIndex());
-    std::vector<std::vector<int>> descendantTips(maxNodeIndex + 1);
-
-    Eigen::MatrixXd phyloVcv = Eigen::MatrixXd::Zero(nTips, nTips);
-
-    for(Node* n : dpseq){
-        const int nIdx = n->getIndex();
-        if(n->getIsTip() == true){
-            if(nIdx >= nTips)
-                Msg::error("tip node index " + std::to_string(nIdx) + " out of range; tips must be indexed before internal nodes");
-            descendantTips[nIdx].push_back(nIdx);
-        }else{
-            for(Node* d : n->getDescendants()){
-                const std::vector<int>& below = descendantTips[d->getIndex()];
-                descendantTips[nIdx].insert(descendantTips[nIdx].end(), below.begin(), below.end());
-            }
-        }
-
-        if(n != root){
-            const double bl = branchLength[nIdx];
-            for(int a : descendantTips[nIdx])
-                for(int b : descendantTips[nIdx])
-                    phyloVcv(a, b) += bl;
-        }
-    }
-
-    Eigen::LLT<Eigen::MatrixXd> lltC(phyloVcv);
-    if(lltC.info() != Eigen::Success)
-        Msg::error("phylogenetic covariance matrix is not positive definite; are two tips separated by zero-length branches?");
-
-    Eigen::MatrixXd cInv    = lltC.solve(Eigen::MatrixXd::Identity(nTips, nTips));
-    Eigen::VectorXd cInvOne = cInv.rowwise().sum();
-    const double    a       = cInvOne.sum();
-    if(a <= 0.0)
-        Msg::error("degenerate phylogenetic covariance matrix");
-
-    phyloPrecision = cInv;
-    phyloPrecision.noalias() -= (cInvOne * cInvOne.transpose()) / a;
-
-    for(int k : updatableTipNodeIdxs)
-        if(phyloPrecision(k, k) <= 0.0)
-            Msg::error("nonpositive conditional precision for a tip mean; the tree is degenerate");
-            
-    if(numContrasts != numberOfTips - 1)
-        Msg::error("expected numberOfTips - 1 contrasts; the fixed tree root is not binary");
-
-    Eigen::MatrixXd viaQ = MultivariateBrownianMotionV2::tipData.transpose() * phyloPrecision * MultivariateBrownianMotionV2::tipData;
-    Eigen::MatrixXd viaContrasts = contrasts.leftCols(numContrasts) * contrasts.leftCols(numContrasts).transpose();
-    const double scale = std::max(1.0, viaQ.cwiseAbs().maxCoeff());
-    if((viaQ - viaContrasts).cwiseAbs().maxCoeff() > 1e-8 * scale)
-        Msg::error("phylogenetic precision and the independent contrasts disagree");
-}
-
-double BURL::jointMeanSweep(void){
-    RandomVariable& rng = RandomVariable::randomVariableInstance();
-
-    evoVcvInverse.setIdentity();
-    evoChol.triangularView<Eigen::Lower>().solveInPlace(evoVcvInverse);
-    evoChol.transpose().triangularView<Eigen::Upper>().solveInPlace(evoVcvInverse);
-
-    for(int k = 0; k < (int)updatableTips.size(); k++){
-        TipModelInterface* tip = updatableTips[k];
-        const int    nodeIdx = updatableTipNodeIdxs[k];
-        const double nObs    = (double)tip->getNumObservations();
-
-        // ---- data half: n Sigma^-1 and n Sigma^-1 ybar -------------------
-        meanDataPrecision.setIdentity();
-        const Eigen::MatrixXd& L = tip->getVarianceCholeskyLower();
-        L.triangularView<Eigen::Lower>().solveInPlace(meanDataPrecision);
-        L.transpose().triangularView<Eigen::Upper>().solveInPlace(meanDataPrecision);
-        meanDataPrecision *= nObs;
-
-        meanPrecision     = meanDataPrecision;
-        meanRhs.noalias() = meanDataPrecision * tip->getDataMean();
-
-        // ---- Brownian motion half ----------------------------------------
-        const double qii = phyloPrecision(nodeIdx, nodeIdx);
-
-        phyloNeighborSum.setZero();
-        for(int j = 0; j < numberOfTips; j++){
-            if(j == nodeIdx)
-                continue;
-            const double qij = phyloPrecision(nodeIdx, j);
-            if(qij != 0.0)
-                phyloNeighborSum.noalias() += qij * MultivariateBrownianMotionV2::tipData.row(j).transpose();
-        }
-
-        meanPrecision.noalias() += qii * evoVcvInverse;
-        meanRhs.noalias()       -= evoVcvInverse * phyloNeighborSum;
-        
-        // ---- draw ---------------------------------------------------------
-        // With Lambda = L L', mu = L^-T (L^-1 b + z) has mean Lambda^-1 b and
-        // covariance L^-T L^-1 = Lambda^-1. One forward solve, one back solve,
-        // and never an explicit Lambda^-1.
-        lltMeanPrecision.compute(meanPrecision);
-        if(lltMeanPrecision.info() != Eigen::Success)
-            Msg::error("full conditional precision for an intraspecific mean is not positive definite");
-
-        meanDraw = meanRhs;
-        lltMeanPrecision.matrixL().solveInPlace(meanDraw);
-        for(int i = 0; i < numberOfTraits; i++)
-            meanNoise(i) = Probability::Normal::rv(&rng);
-        meanDraw += meanNoise;
-        lltMeanPrecision.matrixU().solveInPlace(meanDraw);
-
-        tip->setMean(meanDraw);
-        MultivariateBrownianMotionV2::tipData.row(nodeIdx) = meanDraw;
-    }
-
-    MultivariateBrownianMotionV2::instantiateIndependentContrasts();
-    evoLnLDirty = true;
-
-    return std::numeric_limits<double>::max();
-}
-
 std::vector<std::string> BURL::getParameterNames(void){
     std::vector<std::string> parmNames = MultivariateBrownianMotionV2::getParameterNames();
     for(TipModelInterface* t : tipModels){
@@ -437,6 +235,55 @@ void BURL::print(void){
         t->print();
     std::cout << "\n";
 }
+
+
+#pragma mark - Probability calculations
+
+// ------- log likelihood ------- //
+double BURL::lnLikelihood(void){
+    double lnl = 0.0;
+
+    if(evoLnLDirty == true){
+        evoLnLCached = MultivariateBrownianMotionV2::lnLikelihood();
+        evoLnLDirty  = false;
+    }
+    
+    lnl += evoLnLCached;
+
+    for(TipModelInterface* t : tipModels)
+        lnl += t->lnLikelihood();
+    return lnl;
+}
+
+double BURL::evoLnLikelihood(void){
+    scratch.leftCols(numContrasts) = contrasts.leftCols(numContrasts);
+    evoChol.triangularView<Eigen::Lower>().solveInPlace(scratch.leftCols(numContrasts));
+    const double traceSum = scratch.leftCols(numContrasts).squaredNorm();
+
+    cachedLnL = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + evoLogDet) - 0.5 * traceSum;
+    return cachedLnL;
+}
+
+// ------- log prior ------- //
+
+double BURL::lnPriorProbability(void){
+    if(evoLnPDirty == true){
+        evoLnPCached = evoLnPriorProbability();
+        evoLnPDirty  = false;
+    }
+    double lnp = evoLnPCached;
+
+    for(TipModelInterface* t : tipModels)
+        lnp += t->lnPriorProbability();
+    return lnp;
+}
+
+double BURL::evoLnPriorProbability(void){
+    cachedLnP = treeLnP + Probability::InverseWishart::lnPdfFromCholesky(evoChol, evoLogDet, psiCholLower, dof, lnIWnormConst, lnPScratch);
+    return cachedLnP;
+}
+
+#pragma mark - Proposal mechanisms
 
 double BURL::update(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
@@ -543,4 +390,174 @@ void BURL::updateForRejection(void){
             evoLnPDirty  = false;
             break;
     }
+}
+
+// ------- Phylogeny ------- //
+
+void BURL::buildPhylogeneticPrecision(void){
+    const int nTips = numberOfTips;
+    if(nTips < 2)
+        Msg::error("need at least two taxa to condition a tip mean on its relatives");
+
+    int maxNodeIndex = 0;
+    for(Node* n : dpseq)
+        maxNodeIndex = std::max(maxNodeIndex, n->getIndex());
+    std::vector<std::vector<int>> descendantTips(maxNodeIndex + 1);
+
+    Eigen::MatrixXd phyloVcv = Eigen::MatrixXd::Zero(nTips, nTips);
+
+    for(Node* n : dpseq){
+        const int nIdx = n->getIndex();
+        if(n->getIsTip() == true){
+            if(nIdx >= nTips)
+                Msg::error("tip node index " + std::to_string(nIdx) + " out of range; tips must be indexed before internal nodes");
+            descendantTips[nIdx].push_back(nIdx);
+        }else{
+            for(Node* d : n->getDescendants()){
+                const std::vector<int>& below = descendantTips[d->getIndex()];
+                descendantTips[nIdx].insert(descendantTips[nIdx].end(), below.begin(), below.end());
+            }
+        }
+
+        if(n != root){
+            const double bl = branchLength[nIdx];
+            for(int a : descendantTips[nIdx])
+                for(int b : descendantTips[nIdx])
+                    phyloVcv(a, b) += bl;
+        }
+    }
+
+    Eigen::LLT<Eigen::MatrixXd> lltC(phyloVcv);
+    if(lltC.info() != Eigen::Success)
+        Msg::error("phylogenetic covariance matrix is not positive definite; are two tips separated by zero-length branches?");
+
+    Eigen::MatrixXd cInv    = lltC.solve(Eigen::MatrixXd::Identity(nTips, nTips));
+    Eigen::VectorXd cInvOne = cInv.rowwise().sum();
+    const double    a       = cInvOne.sum();
+    if(a <= 0.0)
+        Msg::error("degenerate phylogenetic covariance matrix");
+
+    phyloPrecision = cInv;
+    phyloPrecision.noalias() -= (cInvOne * cInvOne.transpose()) / a;
+
+    for(int k : updatableTipNodeIdxs)
+        if(phyloPrecision(k, k) <= 0.0)
+            Msg::error("nonpositive conditional precision for a tip mean; the tree is degenerate");
+            
+    if(numContrasts != numberOfTips - 1)
+        Msg::error("expected numberOfTips - 1 contrasts; the fixed tree root is not binary");
+
+    Eigen::MatrixXd viaQ = MultivariateBrownianMotionV2::tipData.transpose() * phyloPrecision * MultivariateBrownianMotionV2::tipData;
+    Eigen::MatrixXd viaContrasts = contrasts.leftCols(numContrasts) * contrasts.leftCols(numContrasts).transpose();
+    const double scale = std::max(1.0, viaQ.cwiseAbs().maxCoeff());
+    if((viaQ - viaContrasts).cwiseAbs().maxCoeff() > 1e-8 * scale)
+        Msg::error("phylogenetic precision and the independent contrasts disagree");
+}
+
+// ------- evolutionary VCV ------- //
+
+void BURL::drawEvolutionaryVcv(void){
+    RandomVariable& rng = RandomVariable::randomVariableInstance();
+
+    evoVcvSaved    = varianceCovarianceMatrix;
+    evoCholSaved   = evoChol;
+    evoLogDetSaved = evoLogDet;
+
+    contrastScatterMatrix.setZero();
+    contrastScatterMatrix.selfadjointView<Eigen::Lower>().rankUpdate(contrasts.leftCols(numContrasts));
+    psiN = contrastScatterMatrix.selfadjointView<Eigen::Lower>();
+    psiN += psi;
+
+    lltEvoPsiN.compute(psiN);
+    if(lltEvoPsiN.info() != Eigen::Success)
+        Msg::error("posterior scale matrix for the evolutionary VCV is not positive definite");
+    evoPsiNCholLower = lltEvoPsiN.matrixL();
+
+    Probability::InverseWishart::bartlettFactor(&rng, evoBartlett, dof + numContrasts);
+    Probability::InverseWishart::rvFromBartlett(varianceCovarianceMatrix, evoScratch, evoPsiNCholLower, evoBartlett);
+
+    refreshEvoFactorization();
+}
+
+void BURL::refreshEvoFactorization(void){
+    lltEvo.compute(varianceCovarianceMatrix);
+    evoChol   = lltEvo.matrixL();
+    evoLogDet = 2.0 * evoChol.diagonal().array().log().sum();
+}
+
+// ------- intraspecific VCVs ------- //
+
+double BURL::jointVarianceSweep(void){
+    RandomVariable& rng = RandomVariable::randomVariableInstance();
+
+    for(TipModelInterface* t : updatableTips)
+        t->drawVarianceBartlett(&rng);
+    for(TipModelInterface* t : updatableTips)
+        t->completeVarianceDraw();
+        
+    return std::numeric_limits<double>::max();
+}
+
+// ------- intraspecific means ------- //
+
+double BURL::jointMeanSweep(void){
+    RandomVariable& rng = RandomVariable::randomVariableInstance();
+
+    evoVcvInverse.setIdentity();
+    evoChol.triangularView<Eigen::Lower>().solveInPlace(evoVcvInverse);
+    evoChol.transpose().triangularView<Eigen::Upper>().solveInPlace(evoVcvInverse);
+
+    for(int k = 0; k < (int)updatableTips.size(); k++){
+        TipModelInterface* tip = updatableTips[k];
+        const int    nodeIdx = updatableTipNodeIdxs[k];
+        const double nObs    = (double)tip->getNumObservations();
+
+        // ---- data half: n Sigma^-1 and n Sigma^-1 ybar -------------------
+        meanDataPrecision.setIdentity();
+        const Eigen::MatrixXd& L = tip->getVarianceCholeskyLower();
+        L.triangularView<Eigen::Lower>().solveInPlace(meanDataPrecision);
+        L.transpose().triangularView<Eigen::Upper>().solveInPlace(meanDataPrecision);
+        meanDataPrecision *= nObs;
+
+        meanPrecision     = meanDataPrecision;
+        meanRhs.noalias() = meanDataPrecision * tip->getDataMean();
+
+        // ---- Brownian motion half ----------------------------------------
+        const double qii = phyloPrecision(nodeIdx, nodeIdx);
+
+        phyloNeighborSum.setZero();
+        for(int j = 0; j < numberOfTips; j++){
+            if(j == nodeIdx)
+                continue;
+            const double qij = phyloPrecision(nodeIdx, j);
+            if(qij != 0.0)
+                phyloNeighborSum.noalias() += qij * MultivariateBrownianMotionV2::tipData.row(j).transpose();
+        }
+
+        meanPrecision.noalias() += qii * evoVcvInverse;
+        meanRhs.noalias()       -= evoVcvInverse * phyloNeighborSum;
+        
+        // ---- draw ---------------------------------------------------------
+        // With Lambda = L L', mu = L^-T (L^-1 b + z) has mean Lambda^-1 b and
+        // covariance L^-T L^-1 = Lambda^-1. One forward solve, one back solve,
+        // and never an explicit Lambda^-1.
+        lltMeanPrecision.compute(meanPrecision);
+        if(lltMeanPrecision.info() != Eigen::Success)
+            Msg::error("full conditional precision for an intraspecific mean is not positive definite");
+
+        meanDraw = meanRhs;
+        lltMeanPrecision.matrixL().solveInPlace(meanDraw);
+        for(int i = 0; i < numberOfTraits; i++)
+            meanNoise(i) = Probability::Normal::rv(&rng);
+        meanDraw += meanNoise;
+        lltMeanPrecision.matrixU().solveInPlace(meanDraw);
+
+        tip->setMean(meanDraw);
+        MultivariateBrownianMotionV2::tipData.row(nodeIdx) = meanDraw;
+    }
+
+    MultivariateBrownianMotionV2::instantiateIndependentContrasts();
+    evoLnLDirty = true;
+
+    return std::numeric_limits<double>::max();
 }

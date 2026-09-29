@@ -26,6 +26,7 @@ int main(int argc, const char* argv[]) {
         ReadCSV r = ReadCSV(settings.getInputFile(), true, true);
         rawReadDatNames = r.getRownames();
         readDat = r.getEigenMat();
+        
     }else if (readDatType == "tsv"|| readDatType == "TSV"){
         ReadTSV r = ReadTSV(settings.getInputFile(), true, true);
         rawReadDatNames = r.getRownames();
@@ -41,13 +42,7 @@ int main(int argc, const char* argv[]) {
         trimmed_name.erase(trimmed_name.find_last_not_of('"') + 1);
         rawReadDatNames[i] =trimmed_name;
     }
-    
-    if(settings.getDimorphism() == true){
-        std::cout << readDat << "\n";
-        return 0.0;
-    }
-    
-    
+
     //read in tree file
     std::ifstream file(settings.getInputTree());
     if (!file.is_open())
@@ -56,6 +51,8 @@ int main(int argc, const char* argv[]) {
     std::getline(file, treeNewick);
     file.close();
     Tree tree = Tree(treeNewick);
+    tree.print();
+    
     
     settings.startTiming();
     int numChains = settings.getNumChains();

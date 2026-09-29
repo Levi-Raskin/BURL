@@ -222,6 +222,31 @@ std::vector<double> TipModelV2::getParameterString(void){
     return parmValues;
 }
 
+void TipModelV2::print(void){
+    if(numRows > 1 && printFull == true){
+        std::cout << " -- ";
+        for(Parameter* p : parameters)
+            if(p->getParmPrintConsole() == true)
+                std::cout << p->getName() << " a/r: " << p->getAcceptanceRatio() << " " << p->getAdaptiveProposalActive() << "\n";
+    }else if (numRows > 1 && printFull == false){
+        for(Parameter* p : parameters)
+            if(p->getParmPrintConsole() == true)
+                std::cout << p->getName() << " a/r: " << p->getAcceptanceRatio() << " " << p->getAdaptiveProposalActive();
+    }
+}
+
+#pragma mark - Probability calculations
+
+// ------- log likelihood ------- //
+double TipModelV2::lnLikelihood(void){
+    if(lnLDirty){
+        cachedLnL = computeLnLikelihood();
+        lnLDirty  = false;
+    }
+    return cachedLnL;
+}
+
+
 double TipModelV2::computeLnLikelihood(void){
     if(numRows == 1)
         return 0.0;
@@ -250,19 +275,7 @@ void TipModelV2::refreshLikelihoodCaches(void){
     lnLCacheValid       = true;
 }
 
-double TipModelV2::computeLnPriorProbability(void){
-    if(numRows == 1)
-        return 0.0;
-    return taxonVariance->lnProbability();
-}
-
-double TipModelV2::lnLikelihood(void){
-    if(lnLDirty){
-        cachedLnL = computeLnLikelihood();
-        lnLDirty  = false;
-    }
-    return cachedLnL;
-}
+// ------- log prior ------- //
 
 double TipModelV2::lnPriorProbability(void){
     if(lnPDirty){
@@ -272,18 +285,13 @@ double TipModelV2::lnPriorProbability(void){
     return cachedLnP;
 }
 
-void TipModelV2::print(void){
-    if(numRows > 1 && printFull == true){
-        std::cout << " -- ";
-        for(Parameter* p : parameters)
-            if(p->getParmPrintConsole() == true)
-                std::cout << p->getName() << " a/r: " << p->getAcceptanceRatio() << " " << p->getAdaptiveProposalActive() << "\n";
-    }else if (numRows > 1 && printFull == false){
-        for(Parameter* p : parameters)
-            if(p->getParmPrintConsole() == true)
-                std::cout << p->getName() << " a/r: " << p->getAcceptanceRatio() << " " << p->getAdaptiveProposalActive();
-    }
+double TipModelV2::computeLnPriorProbability(void){
+    if(numRows == 1)
+        return 0.0;
+    return taxonVariance->lnProbability();
 }
+
+#pragma mark - Proposal mechanisms
 
 void TipModelV2::rebuildUpdatableParameters(void){
     double sum = 0.0;
@@ -312,50 +320,6 @@ void TipModelV2::disableMeanMove(void){
     taxonMean->setProposalProbability(0.0);
     taxonMean->setParmPrintConsole(false);
     rebuildUpdatableParameters();
-}
-
-// ---------------------------------------------------------------------
-//  joint mean sweep
-// ---------------------------------------------------------------------
-
-void TipModelV2::setMean(const Eigen::VectorXd& m){
-    if(numRows == 1)
-        Msg::error("tried to set the mean of " + tipName + ", whose species mean is fixed without error");
-    if((int)m.size() != numCols)
-        Msg::error("mean of the wrong dimension handed to " + tipName);
-    taxonMean->setValue(m);
-    lnLDirty = true;
-    lnPDirty = false;   // the IW prior on Sigma is untouched by the mean
-}
-
-void TipModelV2::commitMeanDraw(void){
-    if(numRows == 1)
-        return;
-    taxonMean->updateForAcceptance();   // mean[1] = mean[0]
-    acceptedLnL = lnLikelihood();       // already computed by BURL's lnLikelihood()
-    acceptedLnP = lnPriorProbability();
-}
-
-void TipModelV2::revertMeanDraw(void){
-    if(numRows == 1)
-        return;
-    taxonMean->updateForRejection();    // mean[0] = mean[1]
-    cachedLnL = acceptedLnL;
-    cachedLnP = acceptedLnP;
-    lnLDirty  = false;
-    lnPDirty  = false;
-}
-
-const Eigen::VectorXd& TipModelV2::getDataMean(void){
-    if(numRows == 1)
-        Msg::error("no intraspecific data moments for " + tipName);
-    return taxonVariance->getDataMean();        // refreshes if imputation moved the data
-}
-
-const Eigen::MatrixXd& TipModelV2::getVarianceCholeskyLower(void){
-    if(numRows == 1)
-        Msg::error("no intraspecific VCV for " + tipName);
-    return taxonVariance->getCholeskyLower();
 }
 
 double TipModelV2::update(void){
@@ -433,6 +397,87 @@ void TipModelV2::updateForRejection(void){
         lnPDirty  = false;
     }
 }
+
+// ------- Mean ------- //
+
+void TipModelV2::setMean(const Eigen::VectorXd& m){
+    if(numRows == 1)
+        Msg::error("tried to set the mean of " + tipName + ", whose species mean is fixed without error");
+    if((int)m.size() != numCols)
+        Msg::error("mean of the wrong dimension handed to " + tipName);
+    taxonMean->setValue(m);
+    lnLDirty = true;
+    lnPDirty = false;
+}
+
+void TipModelV2::commitMeanDraw(void){
+    if(numRows == 1)
+        return;
+    taxonMean->updateForAcceptance();   // mean[1] = mean[0]
+    acceptedLnL = lnLikelihood();       // already computed by BURL's lnLikelihood()
+    acceptedLnP = lnPriorProbability();
+}
+
+void TipModelV2::revertMeanDraw(void){
+    if(numRows == 1)
+        return;
+    taxonMean->updateForRejection();    // mean[0] = mean[1]
+    cachedLnL = acceptedLnL;
+    cachedLnP = acceptedLnP;
+    lnLDirty  = false;
+    lnPDirty  = false;
+}
+
+const Eigen::VectorXd& TipModelV2::getDataMean(void){
+    if(numRows == 1)
+        Msg::error("no intraspecific data moments for " + tipName);
+    return taxonVariance->getDataMean();
+}
+
+// ------- VCV ------- //
+
+const Eigen::MatrixXd& TipModelV2::getVarianceCholeskyLower(void){
+    if(numRows == 1)
+        Msg::error("no intraspecific VCV for " + tipName);
+    return taxonVariance->getCholeskyLower();
+}
+
+void TipModelV2::drawVarianceBartlett(RandomVariable* rng){
+    if(numRows == 1)
+        return;
+    taxonVariance->drawBartlettFactor(rng);
+}
+
+void TipModelV2::completeVarianceDraw(void){
+    if(numRows == 1)
+        return;
+    taxonVariance->completeGibbsDraw();
+    cachedLnL = computeLnLikelihood();
+    cachedLnP = computeLnPriorProbability();
+    lnLDirty  = false;
+    lnPDirty  = false;
+}
+
+void TipModelV2::commitVarianceDraw(void){
+    if(numRows == 1)
+        return;
+    taxonVariance->updateForAcceptance();
+    acceptedLnL = cachedLnL;
+    acceptedLnP = cachedLnP;
+}
+
+void TipModelV2::revertVarianceDraw(void){
+    if(numRows == 1)
+        return;
+    taxonVariance->updateForRejection();
+    cachedLnL = acceptedLnL;
+    cachedLnP = acceptedLnP;
+    lnLDirty  = false;
+    lnPDirty  = false;
+}
+
+
+// ------- Missing data ------- //
 
 void TipModelV2::updateTipDataComplete(void){
     tipDataComplete = tipDataIncomplete; //populated tip data (replaces NAN with associated parameter double value
@@ -555,42 +600,4 @@ void TipModelV2::updatePkGibbs(void){
 
     dataVersion++;
     taxonVariance->markDataDirty();
-}
-
-// ---------------------------------------------------------------------
-//  joint / parallel VCV sweep
-// ---------------------------------------------------------------------
-
-void TipModelV2::drawVarianceBartlett(RandomVariable* rng){
-    if(numRows == 1)
-        return;
-    taxonVariance->drawBartlettFactor(rng);
-}
-
-void TipModelV2::completeVarianceDraw(void){
-    if(numRows == 1)
-        return;
-    taxonVariance->completeGibbsDraw();
-    cachedLnL = computeLnLikelihood();
-    cachedLnP = computeLnPriorProbability();
-    lnLDirty  = false;
-    lnPDirty  = false;
-}
-
-void TipModelV2::commitVarianceDraw(void){
-    if(numRows == 1)
-        return;
-    taxonVariance->updateForAcceptance();
-    acceptedLnL = cachedLnL;
-    acceptedLnP = cachedLnP;
-}
-
-void TipModelV2::revertVarianceDraw(void){
-    if(numRows == 1)
-        return;
-    taxonVariance->updateForRejection();
-    cachedLnL = acceptedLnL;
-    cachedLnP = acceptedLnP;
-    lnLDirty  = false;
-    lnPDirty  = false;
 }
