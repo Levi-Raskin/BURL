@@ -10,7 +10,7 @@
 
 #include <iostream>
 
-#define development
+//#define development
 
 MultivariateBrownianMotionV2::MultivariateBrownianMotionV2(void) : PhylogeneticModel(),
     fixedTree(false),
@@ -96,17 +96,8 @@ std::vector<double> MultivariateBrownianMotionV2::getParameterString(void){
 
 double MultivariateBrownianMotionV2::lnLikelihood(void){
     #ifdef development
-    // ------- simple ------- //
-//    Eigen::MatrixXd SigmaInv = varianceCovarianceMatrix.inverse();
-//    double logDetSigma = std::log(varianceCovarianceMatrix.determinant());
-//    
-//    double simple = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + logDetSigma);
-//    for(int i = 0; i < numContrasts; i++){
-//        Eigen::VectorXd contrast = contrasts.col(i);
-//        simple -= 0.5 * contrast.dot(SigmaInv * contrast);
-//    }
-    
     // ------- simplest ------- //
+    
     double simplest = 0;
     for(int i = 0; i < numContrasts; i++){
         Eigen::VectorXd mean = Eigen::VectorXd::Zero(numberOfTraits);
