@@ -22,6 +22,8 @@ MultivariateBrownianMotionV2::MultivariateBrownianMotionV2(void) : Model(),
 }
 
 void MultivariateBrownianMotionV2::addData(std::vector<std::string> rn, Eigen::MatrixXd* data){
+    RandomVariable& rng = RandomVariable::randomVariableInstance();
+    
     originalData = data;
     originalDataRownames = rn;
         
@@ -59,7 +61,8 @@ void MultivariateBrownianMotionV2::addData(std::vector<std::string> rn, Eigen::M
     
     // ── IW prior / posterior ─────────────────────────────────────────────────
     dof = numberOfTraits + 2; //such that the mean is the scale matrix
-    psi = Eigen::MatrixXd::Identity(numberOfTraits, numberOfTraits);
+    omega = Probability::Gamma::rv(&rng, 1.0, 1.0); // hyper-prior on psi
+    psi = omega * Eigen::MatrixXd::Identity(numberOfTraits, numberOfTraits);
     varianceCovarianceMatrix = Eigen::MatrixXd::Identity(numberOfTraits, numberOfTraits);
     mu0 = Eigen::VectorXd::Zero(numberOfTraits);
     dofN = dof + numberOfInternalNodes;
@@ -269,6 +272,15 @@ void MultivariateBrownianMotionV2::updateForRejection(void){
         updatedParameter->updateForRejection();
 }
 
+
+void MultivariateBrownianMotionV2::updateOmega(void){
+    RandomVariable& rng = RandomVariable::randomVariableInstance();
+    static double shape = 1 + (dof * numberOfTraits) / 2;
+    double scale = 1 + 0.5 * varianceCovarianceMatrix.inverse().trace();
+    omega = Probability::Gamma::rv(&rng, shape, scale);
+}
+
+
 void MultivariateBrownianMotionV2::updateVarianceCovarianceMatrix(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
     
@@ -276,7 +288,7 @@ void MultivariateBrownianMotionV2::updateVarianceCovarianceMatrix(void){
     contrastScatterMatrix.selfadjointView<Eigen::Lower>().rankUpdate(contrasts.leftCols(numContrasts));
     
     psiN = contrastScatterMatrix.selfadjointView<Eigen::Lower>();
-    psiN += psi;
+    psiN += omega * psi;
     Eigen::MatrixXd psiNInvLower = psiN.inverse().llt().matrixL();
     
     const double dofNlocal = dof + numContrasts;

@@ -12,7 +12,6 @@
 #include "Eigen/Dense"
 #include "Trees/Node.hpp"
 #include "Models/Model.hpp"
-#include "Models/MultivariateNormalPartition.hpp"
 #include "Trees/Tree.hpp"
 
 #include <map>
@@ -45,6 +44,7 @@ class MultivariateBrownianMotionV2 : public Model{
         void                                                                instantiateIndependentContrasts(void);
         void                                                                normalizeProposalProbability(void);
         void                                                                populateObservedData();
+        void                                                                updateOmega(void); // draw from the posterior distribution for Psi scale
         void                                                                updateVarianceCovarianceMatrix(void);
         
         // Tip data
@@ -64,8 +64,6 @@ class MultivariateBrownianMotionV2 : public Model{
         Eigen::MatrixXd                                                     psiN;
         Eigen::MatrixXd                                                     scratch;
         Eigen::VectorXd                                                     mu0;
-        
-        MultivariateNormalPartition*                                        contrastsPartition; // holds contrasts/calculates likelihood
         Eigen::MatrixXd*                                                    originalData;
         ParameterTree*                                                      treeParam;
         Node*                                                               root;
@@ -78,6 +76,7 @@ class MultivariateBrownianMotionV2 : public Model{
         double                                                              lambda;
         double                                                              lambdaN;
         double                                                              log2Pi;
+        double                                                              omega; // hyperprior on VCV scale 
         int                                                                 numberOfInternalNodes;
         int                                                                 numberOfNodes;
         int                                                                 numberOfTips;
