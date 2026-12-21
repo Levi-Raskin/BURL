@@ -1,6 +1,6 @@
 CMakeFiles/burl.dir/BURL/main.cpp.o: \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/main.cpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/BURL.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/BURL.hpp \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/Dense \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/Core \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Core/util/DisableStupidWarnings.h \
@@ -971,10 +971,6 @@ CMakeFiles/burl.dir/BURL/main.cpp.o: \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Core/util/Constants.h \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Core/util/Meta.h \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Core/util/Assert.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cassert \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_assert.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_static_assert.h \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Core/util/ForwardDeclarations.h \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Core/util/StaticAssert.h \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Core/util/XprHelper.h \
@@ -1180,12 +1176,12 @@ CMakeFiles/burl.dir/BURL/main.cpp.o: \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Eigenvalues/GeneralizedEigenSolver.h \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Eigenvalues/./RealQZ.h \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Eigenvalues/MatrixBaseEigenvalues.h \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/MultivariateBrownianMotionV2.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Node.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/MultivariateBrownianMotionV2.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Node.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/set \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__tree \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/PhylogeneticModel.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Tree.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/Model.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Tree.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/map \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/condition_variable \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/stop_callback.h \
@@ -1194,8 +1190,8 @@ CMakeFiles/burl.dir/BURL/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/atomic_unique_lock.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/intrusive_list_view.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/stop_token.h \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Mcmc.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/WriteTSV.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/Mcmc.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/WriteTSV.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/fstream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/filesystem \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/copy_options.h \
@@ -1216,9 +1212,9 @@ CMakeFiles/burl.dir/BURL/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/path_iterator.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/recursive_directory_iterator.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/u8path.h \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Msg.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/MetropolisCoupledMcmc.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/ThreadPool.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Msg.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/MetropolisCoupledMcmc.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ThreadPool.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/thread \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/formatter.h \
@@ -1226,9 +1222,9 @@ CMakeFiles/burl.dir/BURL/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__stop_token/stop_source.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/thread.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/this_thread.h \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadTSV.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadCSV.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/UserSettings.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadTSV.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadCSV.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/SimulateData.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/chrono \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/calendar.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/convert_to_tm.h \
@@ -1251,4 +1247,5 @@ CMakeFiles/burl.dir/BURL/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/charconv \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__charconv/from_chars_integral.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__charconv/from_chars_result.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__charconv/to_chars.h
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__charconv/to_chars.h \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/UserSettings.hpp

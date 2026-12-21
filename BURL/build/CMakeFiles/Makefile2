@@ -85,12 +85,12 @@ clean: CMakeFiles/burl.dir/clean
 CMakeFiles/burl.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24 "Built target burl"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26 "Built target burl"
 .PHONY : CMakeFiles/burl.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/burl.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles 24
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles 26
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/burl.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles 0
 .PHONY : CMakeFiles/burl.dir/rule
@@ -102,7 +102,7 @@ burl: CMakeFiles/burl.dir/rule
 # codegen rule for target.
 CMakeFiles/burl.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24 "Finished codegen for target burl"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26 "Finished codegen for target burl"
 .PHONY : CMakeFiles/burl.dir/codegen
 
 # clean rule for target.
@@ -117,6 +117,7 @@ CMakeFiles/burl.dir/clean:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
+	$(CMAKE_COMMAND) -P /Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

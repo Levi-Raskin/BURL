@@ -23,6 +23,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -37,6 +40,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -44,6 +48,9 @@ events:
       - "/Users/levir/miniforge3/bin/uname"
       - "/Users/levir/miniforge3/condabin/uname"
       - "/Users/levir/.juliaup/bin/uname"
+      - "/Users/levir/.local/bin/uname"
+      - "/opt/local/bin/uname"
+      - "/opt/local/sbin/uname"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/uname"
       - "/opt/homebrew/bin/uname"
       - "/opt/homebrew/sbin/uname"
@@ -55,6 +62,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -69,6 +79,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -103,6 +114,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -117,6 +131,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -124,6 +139,9 @@ events:
       - "/Users/levir/miniforge3/bin/gmake"
       - "/Users/levir/miniforge3/condabin/gmake"
       - "/Users/levir/.juliaup/bin/gmake"
+      - "/Users/levir/.local/bin/gmake"
+      - "/opt/local/bin/gmake"
+      - "/opt/local/sbin/gmake"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/gmake"
       - "/opt/homebrew/bin/gmake"
       - "/opt/homebrew/sbin/gmake"
@@ -138,12 +156,16 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/gmake"
       - "/opt/X11/bin/gmake"
       - "/Library/Apple/usr/bin/gmake"
+      - "/Library/TeX/texbin/gmake"
       - "/Applications/VMware Fusion.app/Contents/Public/gmake"
       - "/Applications/quarto/bin/gmake"
       - "/Users/levir/.cargo/bin/gmake"
       - "/Users/levir/miniforge3/bin/make"
       - "/Users/levir/miniforge3/condabin/make"
       - "/Users/levir/.juliaup/bin/make"
+      - "/Users/levir/.local/bin/make"
+      - "/opt/local/bin/make"
+      - "/opt/local/sbin/make"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/make"
       - "/opt/homebrew/bin/make"
       - "/opt/homebrew/sbin/make"
@@ -155,6 +177,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -169,6 +194,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -201,6 +227,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -215,6 +244,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -222,6 +252,9 @@ events:
       - "/Users/levir/miniforge3/bin/c++"
       - "/Users/levir/miniforge3/condabin/c++"
       - "/Users/levir/.juliaup/bin/c++"
+      - "/Users/levir/.local/bin/c++"
+      - "/opt/local/bin/c++"
+      - "/opt/local/sbin/c++"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/c++"
       - "/opt/homebrew/bin/c++"
       - "/opt/homebrew/sbin/c++"
@@ -233,6 +266,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -247,6 +283,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -280,6 +317,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -294,6 +334,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -376,6 +417,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -389,6 +433,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -398,6 +443,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -412,6 +460,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -439,6 +488,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -452,6 +504,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -461,6 +514,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -475,6 +531,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -502,6 +559,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -515,6 +575,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -524,6 +585,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -538,6 +602,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -565,6 +630,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -578,6 +646,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -587,6 +656,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -601,6 +673,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -628,6 +701,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -641,6 +717,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -650,6 +727,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -664,6 +744,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -691,6 +772,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -704,6 +788,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -713,6 +798,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -727,6 +815,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -754,6 +843,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -767,6 +859,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -775,6 +868,9 @@ events:
       - "/Users/levir/miniforge3/bin/objcopy"
       - "/Users/levir/miniforge3/condabin/objcopy"
       - "/Users/levir/.juliaup/bin/objcopy"
+      - "/Users/levir/.local/bin/objcopy"
+      - "/opt/local/bin/objcopy"
+      - "/opt/local/sbin/objcopy"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/objcopy"
       - "/opt/homebrew/bin/objcopy"
       - "/opt/homebrew/sbin/objcopy"
@@ -788,6 +884,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/objcopy"
       - "/opt/X11/bin/objcopy"
       - "/Library/Apple/usr/bin/objcopy"
+      - "/Library/TeX/texbin/objcopy"
       - "/Applications/VMware Fusion.app/Contents/Public/objcopy"
       - "/Applications/quarto/bin/objcopy"
       - "/Users/levir/.cargo/bin/objcopy"
@@ -797,6 +894,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -811,6 +911,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -838,6 +939,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -851,6 +955,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -859,6 +964,9 @@ events:
       - "/Users/levir/miniforge3/bin/readelf"
       - "/Users/levir/miniforge3/condabin/readelf"
       - "/Users/levir/.juliaup/bin/readelf"
+      - "/Users/levir/.local/bin/readelf"
+      - "/opt/local/bin/readelf"
+      - "/opt/local/sbin/readelf"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/readelf"
       - "/opt/homebrew/bin/readelf"
       - "/opt/homebrew/sbin/readelf"
@@ -872,6 +980,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/readelf"
       - "/opt/X11/bin/readelf"
       - "/Library/Apple/usr/bin/readelf"
+      - "/Library/TeX/texbin/readelf"
       - "/Applications/VMware Fusion.app/Contents/Public/readelf"
       - "/Applications/quarto/bin/readelf"
       - "/Users/levir/.cargo/bin/readelf"
@@ -881,6 +990,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -895,6 +1007,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -922,6 +1035,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -935,6 +1051,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -943,6 +1060,9 @@ events:
       - "/Users/levir/miniforge3/bin/dlltool"
       - "/Users/levir/miniforge3/condabin/dlltool"
       - "/Users/levir/.juliaup/bin/dlltool"
+      - "/Users/levir/.local/bin/dlltool"
+      - "/opt/local/bin/dlltool"
+      - "/opt/local/sbin/dlltool"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/dlltool"
       - "/opt/homebrew/bin/dlltool"
       - "/opt/homebrew/sbin/dlltool"
@@ -956,6 +1076,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/dlltool"
       - "/opt/X11/bin/dlltool"
       - "/Library/Apple/usr/bin/dlltool"
+      - "/Library/TeX/texbin/dlltool"
       - "/Applications/VMware Fusion.app/Contents/Public/dlltool"
       - "/Applications/quarto/bin/dlltool"
       - "/Users/levir/.cargo/bin/dlltool"
@@ -965,6 +1086,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -979,6 +1103,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -1006,6 +1131,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -1019,6 +1147,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -1027,6 +1156,9 @@ events:
       - "/Users/levir/miniforge3/bin/addr2line"
       - "/Users/levir/miniforge3/condabin/addr2line"
       - "/Users/levir/.juliaup/bin/addr2line"
+      - "/Users/levir/.local/bin/addr2line"
+      - "/opt/local/bin/addr2line"
+      - "/opt/local/sbin/addr2line"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/addr2line"
       - "/opt/homebrew/bin/addr2line"
       - "/opt/homebrew/sbin/addr2line"
@@ -1040,6 +1172,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/addr2line"
       - "/opt/X11/bin/addr2line"
       - "/Library/Apple/usr/bin/addr2line"
+      - "/Library/TeX/texbin/addr2line"
       - "/Applications/VMware Fusion.app/Contents/Public/addr2line"
       - "/Applications/quarto/bin/addr2line"
       - "/Users/levir/.cargo/bin/addr2line"
@@ -1049,6 +1182,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -1063,6 +1199,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -1090,6 +1227,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -1103,6 +1243,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -1111,6 +1252,9 @@ events:
       - "/Users/levir/miniforge3/bin/tapi"
       - "/Users/levir/miniforge3/condabin/tapi"
       - "/Users/levir/.juliaup/bin/tapi"
+      - "/Users/levir/.local/bin/tapi"
+      - "/opt/local/bin/tapi"
+      - "/opt/local/sbin/tapi"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/tapi"
       - "/opt/homebrew/bin/tapi"
       - "/opt/homebrew/sbin/tapi"
@@ -1124,6 +1268,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/tapi"
       - "/opt/X11/bin/tapi"
       - "/Library/Apple/usr/bin/tapi"
+      - "/Library/TeX/texbin/tapi"
       - "/Applications/VMware Fusion.app/Contents/Public/tapi"
       - "/Applications/quarto/bin/tapi"
       - "/Users/levir/.cargo/bin/tapi"
@@ -1133,6 +1278,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -1147,6 +1295,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -1173,6 +1322,9 @@ events:
       - "/Users/levir/miniforge3/bin/"
       - "/Users/levir/miniforge3/condabin/"
       - "/Users/levir/.juliaup/bin/"
+      - "/Users/levir/.local/bin/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/sbin/"
@@ -1187,6 +1339,7 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
       - "/opt/X11/bin/"
       - "/Library/Apple/usr/bin/"
+      - "/Library/TeX/texbin/"
       - "/Applications/VMware Fusion.app/Contents/Public/"
       - "/Applications/quarto/bin/"
       - "/Users/levir/.cargo/bin/"
@@ -1194,6 +1347,9 @@ events:
       - "/Users/levir/miniforge3/bin/install_name_tool"
       - "/Users/levir/miniforge3/condabin/install_name_tool"
       - "/Users/levir/.juliaup/bin/install_name_tool"
+      - "/Users/levir/.local/bin/install_name_tool"
+      - "/opt/local/bin/install_name_tool"
+      - "/opt/local/sbin/install_name_tool"
       - "/Library/Frameworks/Python.framework/Versions/3.13/bin/install_name_tool"
       - "/opt/homebrew/bin/install_name_tool"
       - "/opt/homebrew/sbin/install_name_tool"
@@ -1205,6 +1361,9 @@ events:
         - "/Users/levir/miniforge3/bin"
         - "/Users/levir/miniforge3/condabin"
         - "/Users/levir/.juliaup/bin"
+        - "/Users/levir/.local/bin"
+        - "/opt/local/bin"
+        - "/opt/local/sbin"
         - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
         - "/opt/homebrew/bin"
         - "/opt/homebrew/sbin"
@@ -1219,6 +1378,7 @@ events:
         - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
         - "/opt/X11/bin"
         - "/Library/Apple/usr/bin"
+        - "/Library/TeX/texbin"
         - "/Applications/VMware Fusion.app/Contents/Public"
         - "/Applications/quarto/bin"
         - "/Users/levir/.cargo/bin"
@@ -1232,8 +1392,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-Plx7cW"
-      binary: "/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-Plx7cW"
+      source: "/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-tRcdfJ"
+      binary: "/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-tRcdfJ"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1246,19 +1406,19 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-Plx7cW'
+        Change Dir: '/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-tRcdfJ'
         
-        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_3594b/fast
-        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_3594b.dir/build.make CMakeFiles/cmTC_3594b.dir/build
-        Building CXX object CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/c++   -arch arm64   -v -Wl,-v -MD -MT CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_2b89b/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_2b89b.dir/build.make CMakeFiles/cmTC_2b89b.dir/build
+        Building CXX object CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/c++   -arch arm64   -v -Wl,-v -MD -MT CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
         Apple clang version 16.0.0 (clang-1600.0.26.6)
         Target: arm64-apple-darwin24.2.0
         Thread model: posix
         InstalledDir: /Library/Developer/CommandLineTools/usr/bin
         clang++: warning: -Wl,-v: 'linker' input unused [-Wunused-command-line-argument]
         ignoring nonexistent directory "/Library/Developer/CommandLineTools/usr/bin/../include/c++/v1"
-         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx15.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=15.2 -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +lse -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sha2 -target-feature +sha3 -target-feature +neon -target-feature +zcm -target-feature +zcz -target-feature +fullfp16 -target-abi darwinpcs -debugger-tuning=lldb -target-linker-version 1115.7.3 -v -fcoverage-compilation-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-Plx7cW -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/16 -dependency-file CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/16/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -Wno-reserved-identifier -Wno-gnu-folding-constant -fdeprecated-macro -fdebug-compilation-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-Plx7cW -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx15.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=15.2 -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +lse -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sha2 -target-feature +sha3 -target-feature +neon -target-feature +zcm -target-feature +zcz -target-feature +fullfp16 -target-abi darwinpcs -debugger-tuning=lldb -target-linker-version 1115.7.3 -v -fcoverage-compilation-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-tRcdfJ -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/16 -dependency-file CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/16/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -Wno-reserved-identifier -Wno-gnu-folding-constant -fdeprecated-macro -fdebug-compilation-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-tRcdfJ -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
         clang -cc1 version 16.0.0 (clang-1600.0.26.6) default target arm64-apple-darwin24.2.0
         ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"
         ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
@@ -1271,13 +1431,13 @@ events:
          /Library/Developer/CommandLineTools/usr/include
          /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)
         End of search list.
-        Linking CXX executable cmTC_3594b
-        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3594b.dir/link.txt --verbose=1
+        Linking CXX executable cmTC_2b89b
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2b89b.dir/link.txt --verbose=1
         Apple clang version 16.0.0 (clang-1600.0.26.6)
         Target: arm64-apple-darwin24.2.0
         Thread model: posix
         InstalledDir: /Library/Developer/CommandLineTools/usr/bin
-         "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 15.0.0 15.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_3594b -L/usr/local/lib -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/16/lib/darwin/libclang_rt.osx.a
+         "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 15.0.0 15.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_2b89b -L/usr/local/lib -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/16/lib/darwin/libclang_rt.osx.a
         @(#)PROGRAM:ld PROJECT:ld-1115.7.3
         BUILD 23:52:02 Dec  5 2024
         configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em
@@ -1290,7 +1450,7 @@ events:
         	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift
         Framework search paths:
         	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks
-        /usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  -v -Wl,-v CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_3594b
+        /usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  -v -Wl,-v CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_2b89b
         
       exitCode: 0
   -
@@ -1336,19 +1496,19 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-Plx7cW']
+        ignore line: [Change Dir: '/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-tRcdfJ']
         ignore line: []
-        ignore line: [Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_3594b/fast]
-        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_3594b.dir/build.make CMakeFiles/cmTC_3594b.dir/build]
-        ignore line: [Building CXX object CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/c++   -arch arm64   -v -Wl -v -MD -MT CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_2b89b/fast]
+        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_2b89b.dir/build.make CMakeFiles/cmTC_2b89b.dir/build]
+        ignore line: [Building CXX object CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/c++   -arch arm64   -v -Wl -v -MD -MT CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Apple clang version 16.0.0 (clang-1600.0.26.6)]
         ignore line: [Target: arm64-apple-darwin24.2.0]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
         ignore line: [clang++: warning: -Wl -v: 'linker' input unused [-Wunused-command-line-argument]]
         ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/usr/bin/../include/c++/v1"]
-        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx15.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=15.2 -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +lse -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sha2 -target-feature +sha3 -target-feature +neon -target-feature +zcm -target-feature +zcz -target-feature +fullfp16 -target-abi darwinpcs -debugger-tuning=lldb -target-linker-version 1115.7.3 -v -fcoverage-compilation-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-Plx7cW -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/16 -dependency-file CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/16/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -Wno-reserved-identifier -Wno-gnu-folding-constant -fdeprecated-macro -fdebug-compilation-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-Plx7cW -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx15.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=15.2 -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +lse -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sha2 -target-feature +sha3 -target-feature +neon -target-feature +zcm -target-feature +zcz -target-feature +fullfp16 -target-abi darwinpcs -debugger-tuning=lldb -target-linker-version 1115.7.3 -v -fcoverage-compilation-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-tRcdfJ -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/16 -dependency-file CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/16/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -Wno-reserved-identifier -Wno-gnu-folding-constant -fdeprecated-macro -fdebug-compilation-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-tRcdfJ -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [clang -cc1 version 16.0.0 (clang-1600.0.26.6) default target arm64-apple-darwin24.2.0]
         ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"]
         ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"]
@@ -1361,13 +1521,13 @@ events:
         ignore line: [ /Library/Developer/CommandLineTools/usr/include]
         ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)]
         ignore line: [End of search list.]
-        ignore line: [Linking CXX executable cmTC_3594b]
-        ignore line: [/opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3594b.dir/link.txt --verbose=1]
+        ignore line: [Linking CXX executable cmTC_2b89b]
+        ignore line: [/opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2b89b.dir/link.txt --verbose=1]
         ignore line: [Apple clang version 16.0.0 (clang-1600.0.26.6)]
         ignore line: [Target: arm64-apple-darwin24.2.0]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
-        link line: [ "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 15.0.0 15.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_3594b -L/usr/local/lib -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/16/lib/darwin/libclang_rt.osx.a]
+        link line: [ "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 15.0.0 15.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_2b89b -L/usr/local/lib -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/16/lib/darwin/libclang_rt.osx.a]
           arg [/Library/Developer/CommandLineTools/usr/bin/ld] ==> ignore
           arg [-demangle] ==> ignore
           arg [-lto_library] ==> ignore, skip following value
@@ -1384,12 +1544,12 @@ events:
           arg [-mllvm] ==> ignore
           arg [-enable-linkonceodr-outlining] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_3594b] ==> ignore
+          arg [cmTC_2b89b] ==> ignore
           arg [-L/usr/local/lib] ==> dir [/usr/local/lib]
           arg [-search_paths_first] ==> ignore
           arg [-headerpad_max_install_names] ==> ignore
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_3594b.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_2b89b.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lc++] ==> lib [c++]
           arg [-lSystem] ==> lib [System]
           arg [/Library/Developer/CommandLineTools/usr/lib/clang/16/lib/darwin/libclang_rt.osx.a] ==> lib [/Library/Developer/CommandLineTools/usr/lib/clang/16/lib/darwin/libclang_rt.osx.a]
@@ -1424,4 +1584,39 @@ events:
       will use ld-classic for: armv6 armv7 armv7s i386 armv6m armv7k armv7m armv7em
       LTO support using: LLVM version 16.0.0 (static support for 29, runtime is 29)
       TAPI support using: Apple TAPI version 16.0.0 (tapi-1600.0.11.9)
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/FindThreads.cmake:162 (check_cxx_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/FindThreads.cmake:226 (_threads_check_libc)"
+      - "CMakeLists.txt:34 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-W2549f"
+      binary: "/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-W2549f"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: ""
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-W2549f'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_21774/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_21774.dir/build.make CMakeFiles/cmTC_21774.dir/build
+        Building CXX object CMakeFiles/cmTC_21774.dir/src.cxx.o
+        /usr/bin/c++ -DCMAKE_HAVE_LIBC_PTHREAD  -std=gnu++20 -arch arm64 -MD -MT CMakeFiles/cmTC_21774.dir/src.cxx.o -MF CMakeFiles/cmTC_21774.dir/src.cxx.o.d -o CMakeFiles/cmTC_21774.dir/src.cxx.o -c /Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/CMakeScratch/TryCompile-W2549f/src.cxx
+        Linking CXX executable cmTC_21774
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_21774.dir/link.txt --verbose=1
+        /usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_21774.dir/src.cxx.o -o cmTC_21774
+        
+      exitCode: 0
 ...

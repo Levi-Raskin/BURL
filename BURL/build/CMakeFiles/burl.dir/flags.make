@@ -4,9 +4,9 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/Users/levir/Documents/GitHub/BURL/BURL/BURL -I/Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen
+CXX_INCLUDES = -I/Users/levir/Documents/GitHub/BURL/BURL/BURL -I/Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen -I/Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference -I/Users/levir/Documents/GitHub/BURL/BURL/BURL/Models -I/Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters -I/Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees -I/Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils
 
-CXX_FLAGSarm64 = -std=gnu++20 -arch arm64 -O3 -Wall -Wextra
+CXX_FLAGSarm64 = -O3 -DNDEBUG -std=gnu++20 -arch arm64 -Wall -Wextra -march=native
 
-CXX_FLAGS = -std=gnu++20 -arch arm64 -O3 -Wall -Wextra
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++20 -arch arm64 -Wall -Wextra -march=native
 

@@ -72,318 +72,346 @@ include CMakeFiles/burl.dir/flags.make
 CMakeFiles/burl.dir/codegen:
 .PHONY : CMakeFiles/burl.dir/codegen
 
-CMakeFiles/burl.dir/BURL/BURL.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/BURL.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/BURL.cpp
-CMakeFiles/burl.dir/BURL/BURL.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/burl.dir/BURL/BURL.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/BURL.cpp.o -MF CMakeFiles/burl.dir/BURL/BURL.cpp.o.d -o CMakeFiles/burl.dir/BURL/BURL.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/BURL.cpp
-
-CMakeFiles/burl.dir/BURL/BURL.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/BURL.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/BURL.cpp > CMakeFiles/burl.dir/BURL/BURL.cpp.i
-
-CMakeFiles/burl.dir/BURL/BURL.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/BURL.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/BURL.cpp -o CMakeFiles/burl.dir/BURL/BURL.cpp.s
-
-CMakeFiles/burl.dir/BURL/Mcmc.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/Mcmc.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Mcmc.cpp
-CMakeFiles/burl.dir/BURL/Mcmc.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/burl.dir/BURL/Mcmc.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Mcmc.cpp.o -MF CMakeFiles/burl.dir/BURL/Mcmc.cpp.o.d -o CMakeFiles/burl.dir/BURL/Mcmc.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Mcmc.cpp
-
-CMakeFiles/burl.dir/BURL/Mcmc.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Mcmc.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Mcmc.cpp > CMakeFiles/burl.dir/BURL/Mcmc.cpp.i
-
-CMakeFiles/burl.dir/BURL/Mcmc.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Mcmc.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Mcmc.cpp -o CMakeFiles/burl.dir/BURL/Mcmc.cpp.s
-
-CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/MetropolisCoupledMcmc.cpp
-CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o -MF CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o.d -o CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/MetropolisCoupledMcmc.cpp
-
-CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/MetropolisCoupledMcmc.cpp > CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.i
-
-CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/MetropolisCoupledMcmc.cpp -o CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.s
-
-CMakeFiles/burl.dir/BURL/Msg.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/Msg.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Msg.cpp
-CMakeFiles/burl.dir/BURL/Msg.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/burl.dir/BURL/Msg.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Msg.cpp.o -MF CMakeFiles/burl.dir/BURL/Msg.cpp.o.d -o CMakeFiles/burl.dir/BURL/Msg.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Msg.cpp
-
-CMakeFiles/burl.dir/BURL/Msg.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Msg.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Msg.cpp > CMakeFiles/burl.dir/BURL/Msg.cpp.i
-
-CMakeFiles/burl.dir/BURL/Msg.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Msg.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Msg.cpp -o CMakeFiles/burl.dir/BURL/Msg.cpp.s
-
-CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/MultivariateBrownianMotionV2.cpp
-CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o -MF CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o.d -o CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/MultivariateBrownianMotionV2.cpp
-
-CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/MultivariateBrownianMotionV2.cpp > CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.i
-
-CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/MultivariateBrownianMotionV2.cpp -o CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.s
-
-CMakeFiles/burl.dir/BURL/Node.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/Node.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Node.cpp
-CMakeFiles/burl.dir/BURL/Node.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/burl.dir/BURL/Node.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Node.cpp.o -MF CMakeFiles/burl.dir/BURL/Node.cpp.o.d -o CMakeFiles/burl.dir/BURL/Node.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Node.cpp
-
-CMakeFiles/burl.dir/BURL/Node.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Node.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Node.cpp > CMakeFiles/burl.dir/BURL/Node.cpp.i
-
-CMakeFiles/burl.dir/BURL/Node.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Node.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Node.cpp -o CMakeFiles/burl.dir/BURL/Node.cpp.s
-
-CMakeFiles/burl.dir/BURL/Parameter.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/Parameter.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameter.cpp
-CMakeFiles/burl.dir/BURL/Parameter.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/burl.dir/BURL/Parameter.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Parameter.cpp.o -MF CMakeFiles/burl.dir/BURL/Parameter.cpp.o.d -o CMakeFiles/burl.dir/BURL/Parameter.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameter.cpp
-
-CMakeFiles/burl.dir/BURL/Parameter.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Parameter.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameter.cpp > CMakeFiles/burl.dir/BURL/Parameter.cpp.i
-
-CMakeFiles/burl.dir/BURL/Parameter.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Parameter.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameter.cpp -o CMakeFiles/burl.dir/BURL/Parameter.cpp.s
-
-CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterDouble.cpp
-CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o -MF CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o.d -o CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterDouble.cpp
-
-CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterDouble.cpp > CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.i
-
-CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterDouble.cpp -o CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.s
-
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterIntraspecificMean.cpp
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o -MF CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o.d -o CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterIntraspecificMean.cpp
-
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterIntraspecificMean.cpp > CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.i
-
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterIntraspecificMean.cpp -o CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.s
-
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterIntraspecificVarianceGibbs.cpp
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o -MF CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o.d -o CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterIntraspecificVarianceGibbs.cpp
-
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterIntraspecificVarianceGibbs.cpp > CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.i
-
-CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterIntraspecificVarianceGibbs.cpp -o CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.s
-
-CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterMatrix.cpp
-CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o -MF CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o.d -o CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterMatrix.cpp
-
-CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterMatrix.cpp > CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.i
-
-CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterMatrix.cpp -o CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.s
-
-CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterTree.cpp
-CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o -MF CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o.d -o CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterTree.cpp
-
-CMakeFiles/burl.dir/BURL/ParameterTree.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/ParameterTree.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterTree.cpp > CMakeFiles/burl.dir/BURL/ParameterTree.cpp.i
-
-CMakeFiles/burl.dir/BURL/ParameterTree.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/ParameterTree.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/ParameterTree.cpp -o CMakeFiles/burl.dir/BURL/ParameterTree.cpp.s
-
-CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/PhylogeneticModel.cpp
-CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o -MF CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o.d -o CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/PhylogeneticModel.cpp
-
-CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/PhylogeneticModel.cpp > CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.i
-
-CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/PhylogeneticModel.cpp -o CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.s
-
-CMakeFiles/burl.dir/BURL/Probability.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/Probability.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Probability.cpp
-CMakeFiles/burl.dir/BURL/Probability.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/burl.dir/BURL/Probability.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Probability.cpp.o -MF CMakeFiles/burl.dir/BURL/Probability.cpp.o.d -o CMakeFiles/burl.dir/BURL/Probability.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Probability.cpp
-
-CMakeFiles/burl.dir/BURL/Probability.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Probability.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Probability.cpp > CMakeFiles/burl.dir/BURL/Probability.cpp.i
-
-CMakeFiles/burl.dir/BURL/Probability.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Probability.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Probability.cpp -o CMakeFiles/burl.dir/BURL/Probability.cpp.s
-
-CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/RandomVariable.cpp
-CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o -MF CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o.d -o CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/RandomVariable.cpp
-
-CMakeFiles/burl.dir/BURL/RandomVariable.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/RandomVariable.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/RandomVariable.cpp > CMakeFiles/burl.dir/BURL/RandomVariable.cpp.i
-
-CMakeFiles/burl.dir/BURL/RandomVariable.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/RandomVariable.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/RandomVariable.cpp -o CMakeFiles/burl.dir/BURL/RandomVariable.cpp.s
-
-CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadCSV.cpp
-CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o -MF CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o.d -o CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadCSV.cpp
-
-CMakeFiles/burl.dir/BURL/ReadCSV.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/ReadCSV.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadCSV.cpp > CMakeFiles/burl.dir/BURL/ReadCSV.cpp.i
-
-CMakeFiles/burl.dir/BURL/ReadCSV.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/ReadCSV.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadCSV.cpp -o CMakeFiles/burl.dir/BURL/ReadCSV.cpp.s
-
-CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadTSV.cpp
-CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o -MF CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o.d -o CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadTSV.cpp
-
-CMakeFiles/burl.dir/BURL/ReadTSV.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/ReadTSV.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadTSV.cpp > CMakeFiles/burl.dir/BURL/ReadTSV.cpp.i
-
-CMakeFiles/burl.dir/BURL/ReadTSV.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/ReadTSV.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/ReadTSV.cpp -o CMakeFiles/burl.dir/BURL/ReadTSV.cpp.s
-
-CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/ThreadPool.cpp
-CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o -MF CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o.d -o CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/ThreadPool.cpp
-
-CMakeFiles/burl.dir/BURL/ThreadPool.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/ThreadPool.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/ThreadPool.cpp > CMakeFiles/burl.dir/BURL/ThreadPool.cpp.i
-
-CMakeFiles/burl.dir/BURL/ThreadPool.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/ThreadPool.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/ThreadPool.cpp -o CMakeFiles/burl.dir/BURL/ThreadPool.cpp.s
-
-CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/TipModelV2.cpp
-CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o -MF CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o.d -o CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/TipModelV2.cpp
-
-CMakeFiles/burl.dir/BURL/TipModelV2.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/TipModelV2.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/TipModelV2.cpp > CMakeFiles/burl.dir/BURL/TipModelV2.cpp.i
-
-CMakeFiles/burl.dir/BURL/TipModelV2.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/TipModelV2.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/TipModelV2.cpp -o CMakeFiles/burl.dir/BURL/TipModelV2.cpp.s
-
-CMakeFiles/burl.dir/BURL/Tree.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/Tree.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Tree.cpp
-CMakeFiles/burl.dir/BURL/Tree.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/burl.dir/BURL/Tree.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Tree.cpp.o -MF CMakeFiles/burl.dir/BURL/Tree.cpp.o.d -o CMakeFiles/burl.dir/BURL/Tree.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Tree.cpp
-
-CMakeFiles/burl.dir/BURL/Tree.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Tree.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Tree.cpp > CMakeFiles/burl.dir/BURL/Tree.cpp.i
-
-CMakeFiles/burl.dir/BURL/Tree.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Tree.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Tree.cpp -o CMakeFiles/burl.dir/BURL/Tree.cpp.s
-
-CMakeFiles/burl.dir/BURL/UserSettings.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/UserSettings.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/UserSettings.cpp
-CMakeFiles/burl.dir/BURL/UserSettings.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/burl.dir/BURL/UserSettings.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/UserSettings.cpp.o -MF CMakeFiles/burl.dir/BURL/UserSettings.cpp.o.d -o CMakeFiles/burl.dir/BURL/UserSettings.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/UserSettings.cpp
-
-CMakeFiles/burl.dir/BURL/UserSettings.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/UserSettings.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/UserSettings.cpp > CMakeFiles/burl.dir/BURL/UserSettings.cpp.i
-
-CMakeFiles/burl.dir/BURL/UserSettings.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/UserSettings.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/UserSettings.cpp -o CMakeFiles/burl.dir/BURL/UserSettings.cpp.s
-
-CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o: CMakeFiles/burl.dir/flags.make
-CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/WriteTSV.cpp
-CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o -MF CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o.d -o CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/WriteTSV.cpp
-
-CMakeFiles/burl.dir/BURL/WriteTSV.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/WriteTSV.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/WriteTSV.cpp > CMakeFiles/burl.dir/BURL/WriteTSV.cpp.i
-
-CMakeFiles/burl.dir/BURL/WriteTSV.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/WriteTSV.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/WriteTSV.cpp -o CMakeFiles/burl.dir/BURL/WriteTSV.cpp.s
+CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/Mcmc.cpp
+CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o -MF CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o.d -o CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/Mcmc.cpp
+
+CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/Mcmc.cpp > CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.i
+
+CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/Mcmc.cpp -o CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.s
+
+CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/MetropolisCoupledMcmc.cpp
+CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o -MF CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o.d -o CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/MetropolisCoupledMcmc.cpp
+
+CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/MetropolisCoupledMcmc.cpp > CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.i
+
+CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Inference/MetropolisCoupledMcmc.cpp -o CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.s
+
+CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/BURL.cpp
+CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o -MF CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o.d -o CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/BURL.cpp
+
+CMakeFiles/burl.dir/BURL/Models/BURL.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Models/BURL.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/BURL.cpp > CMakeFiles/burl.dir/BURL/Models/BURL.cpp.i
+
+CMakeFiles/burl.dir/BURL/Models/BURL.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Models/BURL.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/BURL.cpp -o CMakeFiles/burl.dir/BURL/Models/BURL.cpp.s
+
+CMakeFiles/burl.dir/BURL/Models/Model.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Models/Model.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/Model.cpp
+CMakeFiles/burl.dir/BURL/Models/Model.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/burl.dir/BURL/Models/Model.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Models/Model.cpp.o -MF CMakeFiles/burl.dir/BURL/Models/Model.cpp.o.d -o CMakeFiles/burl.dir/BURL/Models/Model.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/Model.cpp
+
+CMakeFiles/burl.dir/BURL/Models/Model.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Models/Model.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/Model.cpp > CMakeFiles/burl.dir/BURL/Models/Model.cpp.i
+
+CMakeFiles/burl.dir/BURL/Models/Model.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Models/Model.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/Model.cpp -o CMakeFiles/burl.dir/BURL/Models/Model.cpp.s
+
+CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/MultivariateBrownianMotionV2.cpp
+CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o -MF CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o.d -o CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/MultivariateBrownianMotionV2.cpp
+
+CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/MultivariateBrownianMotionV2.cpp > CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.i
+
+CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/MultivariateBrownianMotionV2.cpp -o CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.s
+
+CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/SimulateData.cpp
+CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o -MF CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o.d -o CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/SimulateData.cpp
+
+CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/SimulateData.cpp > CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.i
+
+CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/SimulateData.cpp -o CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.s
+
+CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/TipModelV2.cpp
+CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o -MF CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o.d -o CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/TipModelV2.cpp
+
+CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/TipModelV2.cpp > CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.i
+
+CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/TipModelV2.cpp -o CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.s
+
+CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/Parameter.cpp
+CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o -MF CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o.d -o CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/Parameter.cpp
+
+CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/Parameter.cpp > CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.i
+
+CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/Parameter.cpp -o CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.s
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterDouble.cpp
+CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o -MF CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o.d -o CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterDouble.cpp
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterDouble.cpp > CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.i
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterDouble.cpp -o CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.s
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterIntraspecificMean.cpp
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o -MF CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o.d -o CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterIntraspecificMean.cpp
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterIntraspecificMean.cpp > CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.i
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterIntraspecificMean.cpp -o CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.s
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o -MF CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o.d -o CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp > CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.i
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp -o CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.s
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterMatrix.cpp
+CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o -MF CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o.d -o CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterMatrix.cpp
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterMatrix.cpp > CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.i
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterMatrix.cpp -o CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.s
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterTree.cpp
+CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o -MF CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o.d -o CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterTree.cpp
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterTree.cpp > CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.i
+
+CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterTree.cpp -o CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.s
+
+CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Node.cpp
+CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o -MF CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o.d -o CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Node.cpp
+
+CMakeFiles/burl.dir/BURL/Trees/Node.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Trees/Node.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Node.cpp > CMakeFiles/burl.dir/BURL/Trees/Node.cpp.i
+
+CMakeFiles/burl.dir/BURL/Trees/Node.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Trees/Node.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Node.cpp -o CMakeFiles/burl.dir/BURL/Trees/Node.cpp.s
+
+CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Tree.cpp
+CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o -MF CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o.d -o CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Tree.cpp
+
+CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Tree.cpp > CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.i
+
+CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Trees/Tree.cpp -o CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.s
+
+CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Msg.cpp
+CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o -MF CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o.d -o CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Msg.cpp
+
+CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Msg.cpp > CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.i
+
+CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Msg.cpp -o CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.s
+
+CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Probability.cpp
+CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o -MF CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o.d -o CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Probability.cpp
+
+CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Probability.cpp > CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.i
+
+CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Probability.cpp -o CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.s
+
+CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/RandomVariable.cpp
+CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o -MF CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o.d -o CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/RandomVariable.cpp
+
+CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/RandomVariable.cpp > CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.i
+
+CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/RandomVariable.cpp -o CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.s
+
+CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadCSV.cpp
+CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o -MF CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o.d -o CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadCSV.cpp
+
+CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadCSV.cpp > CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.i
+
+CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadCSV.cpp -o CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.s
+
+CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadTSV.cpp
+CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o -MF CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o.d -o CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadTSV.cpp
+
+CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadTSV.cpp > CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.i
+
+CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ReadTSV.cpp -o CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.s
+
+CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ThreadPool.cpp
+CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o -MF CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o.d -o CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ThreadPool.cpp
+
+CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ThreadPool.cpp > CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.i
+
+CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/ThreadPool.cpp -o CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.s
+
+CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/UserSettings.cpp
+CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o -MF CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o.d -o CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/UserSettings.cpp
+
+CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/UserSettings.cpp > CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.i
+
+CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/UserSettings.cpp -o CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.s
+
+CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Utility.cpp
+CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o -MF CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o.d -o CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Utility.cpp
+
+CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Utility.cpp > CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.i
+
+CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Utility.cpp -o CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.s
+
+CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o: CMakeFiles/burl.dir/flags.make
+CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/WriteTSV.cpp
+CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o -MF CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o.d -o CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/WriteTSV.cpp
+
+CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/WriteTSV.cpp > CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.i
+
+CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/WriteTSV.cpp -o CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.s
 
 CMakeFiles/burl.dir/BURL/main.cpp.o: CMakeFiles/burl.dir/flags.make
 CMakeFiles/burl.dir/BURL/main.cpp.o: /Users/levir/Documents/GitHub/BURL/BURL/BURL/main.cpp
 CMakeFiles/burl.dir/BURL/main.cpp.o: CMakeFiles/burl.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/burl.dir/BURL/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/burl.dir/BURL/main.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/burl.dir/BURL/main.cpp.o -MF CMakeFiles/burl.dir/BURL/main.cpp.o.d -o CMakeFiles/burl.dir/BURL/main.cpp.o -c /Users/levir/Documents/GitHub/BURL/BURL/BURL/main.cpp
 
 CMakeFiles/burl.dir/BURL/main.cpp.i: cmake_force
@@ -396,59 +424,63 @@ CMakeFiles/burl.dir/BURL/main.cpp.s: cmake_force
 
 # Object files for target burl
 burl_OBJECTS = \
-"CMakeFiles/burl.dir/BURL/BURL.cpp.o" \
-"CMakeFiles/burl.dir/BURL/Mcmc.cpp.o" \
-"CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o" \
-"CMakeFiles/burl.dir/BURL/Msg.cpp.o" \
-"CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o" \
-"CMakeFiles/burl.dir/BURL/Node.cpp.o" \
-"CMakeFiles/burl.dir/BURL/Parameter.cpp.o" \
-"CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o" \
-"CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o" \
-"CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o" \
-"CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o" \
-"CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o" \
-"CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o" \
-"CMakeFiles/burl.dir/BURL/Probability.cpp.o" \
-"CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o" \
-"CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o" \
-"CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o" \
-"CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o" \
-"CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o" \
-"CMakeFiles/burl.dir/BURL/Tree.cpp.o" \
-"CMakeFiles/burl.dir/BURL/UserSettings.cpp.o" \
-"CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Models/Model.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o" \
+"CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o" \
 "CMakeFiles/burl.dir/BURL/main.cpp.o"
 
 # External object files for target burl
 burl_EXTERNAL_OBJECTS =
 
-burl: CMakeFiles/burl.dir/BURL/BURL.cpp.o
-burl: CMakeFiles/burl.dir/BURL/Mcmc.cpp.o
-burl: CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o
-burl: CMakeFiles/burl.dir/BURL/Msg.cpp.o
-burl: CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o
-burl: CMakeFiles/burl.dir/BURL/Node.cpp.o
-burl: CMakeFiles/burl.dir/BURL/Parameter.cpp.o
-burl: CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o
-burl: CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o
-burl: CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o
-burl: CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o
-burl: CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o
-burl: CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o
-burl: CMakeFiles/burl.dir/BURL/Probability.cpp.o
-burl: CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o
-burl: CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o
-burl: CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o
-burl: CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o
-burl: CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o
-burl: CMakeFiles/burl.dir/BURL/Tree.cpp.o
-burl: CMakeFiles/burl.dir/BURL/UserSettings.cpp.o
-burl: CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Models/Model.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o
+burl: CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o
 burl: CMakeFiles/burl.dir/BURL/main.cpp.o
 burl: CMakeFiles/burl.dir/build.make
 burl: CMakeFiles/burl.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Linking CXX executable burl"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Linking CXX executable burl"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/burl.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

@@ -113,6 +113,7 @@ preinstall/fast:
 
 # clear depends
 depend:
+	$(CMAKE_COMMAND) -P /Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
@@ -129,533 +130,581 @@ burl/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/build
 .PHONY : burl/fast
 
-BURL/BURL.o: BURL/BURL.cpp.o
-.PHONY : BURL/BURL.o
+BURL/Inference/Mcmc.o: BURL/Inference/Mcmc.cpp.o
+.PHONY : BURL/Inference/Mcmc.o
 
 # target to build an object file
-BURL/BURL.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/BURL.cpp.o
-.PHONY : BURL/BURL.cpp.o
+BURL/Inference/Mcmc.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.o
+.PHONY : BURL/Inference/Mcmc.cpp.o
 
-BURL/BURL.i: BURL/BURL.cpp.i
-.PHONY : BURL/BURL.i
+BURL/Inference/Mcmc.i: BURL/Inference/Mcmc.cpp.i
+.PHONY : BURL/Inference/Mcmc.i
 
 # target to preprocess a source file
-BURL/BURL.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/BURL.cpp.i
-.PHONY : BURL/BURL.cpp.i
+BURL/Inference/Mcmc.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.i
+.PHONY : BURL/Inference/Mcmc.cpp.i
 
-BURL/BURL.s: BURL/BURL.cpp.s
-.PHONY : BURL/BURL.s
+BURL/Inference/Mcmc.s: BURL/Inference/Mcmc.cpp.s
+.PHONY : BURL/Inference/Mcmc.s
 
 # target to generate assembly for a file
-BURL/BURL.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/BURL.cpp.s
-.PHONY : BURL/BURL.cpp.s
+BURL/Inference/Mcmc.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Inference/Mcmc.cpp.s
+.PHONY : BURL/Inference/Mcmc.cpp.s
 
-BURL/Mcmc.o: BURL/Mcmc.cpp.o
-.PHONY : BURL/Mcmc.o
+BURL/Inference/MetropolisCoupledMcmc.o: BURL/Inference/MetropolisCoupledMcmc.cpp.o
+.PHONY : BURL/Inference/MetropolisCoupledMcmc.o
 
 # target to build an object file
-BURL/Mcmc.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Mcmc.cpp.o
-.PHONY : BURL/Mcmc.cpp.o
+BURL/Inference/MetropolisCoupledMcmc.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.o
+.PHONY : BURL/Inference/MetropolisCoupledMcmc.cpp.o
 
-BURL/Mcmc.i: BURL/Mcmc.cpp.i
-.PHONY : BURL/Mcmc.i
+BURL/Inference/MetropolisCoupledMcmc.i: BURL/Inference/MetropolisCoupledMcmc.cpp.i
+.PHONY : BURL/Inference/MetropolisCoupledMcmc.i
 
 # target to preprocess a source file
-BURL/Mcmc.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Mcmc.cpp.i
-.PHONY : BURL/Mcmc.cpp.i
+BURL/Inference/MetropolisCoupledMcmc.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.i
+.PHONY : BURL/Inference/MetropolisCoupledMcmc.cpp.i
 
-BURL/Mcmc.s: BURL/Mcmc.cpp.s
-.PHONY : BURL/Mcmc.s
+BURL/Inference/MetropolisCoupledMcmc.s: BURL/Inference/MetropolisCoupledMcmc.cpp.s
+.PHONY : BURL/Inference/MetropolisCoupledMcmc.s
 
 # target to generate assembly for a file
-BURL/Mcmc.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Mcmc.cpp.s
-.PHONY : BURL/Mcmc.cpp.s
+BURL/Inference/MetropolisCoupledMcmc.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Inference/MetropolisCoupledMcmc.cpp.s
+.PHONY : BURL/Inference/MetropolisCoupledMcmc.cpp.s
 
-BURL/MetropolisCoupledMcmc.o: BURL/MetropolisCoupledMcmc.cpp.o
-.PHONY : BURL/MetropolisCoupledMcmc.o
+BURL/Models/BURL.o: BURL/Models/BURL.cpp.o
+.PHONY : BURL/Models/BURL.o
 
 # target to build an object file
-BURL/MetropolisCoupledMcmc.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.o
-.PHONY : BURL/MetropolisCoupledMcmc.cpp.o
+BURL/Models/BURL.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/BURL.cpp.o
+.PHONY : BURL/Models/BURL.cpp.o
 
-BURL/MetropolisCoupledMcmc.i: BURL/MetropolisCoupledMcmc.cpp.i
-.PHONY : BURL/MetropolisCoupledMcmc.i
+BURL/Models/BURL.i: BURL/Models/BURL.cpp.i
+.PHONY : BURL/Models/BURL.i
 
 # target to preprocess a source file
-BURL/MetropolisCoupledMcmc.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.i
-.PHONY : BURL/MetropolisCoupledMcmc.cpp.i
+BURL/Models/BURL.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/BURL.cpp.i
+.PHONY : BURL/Models/BURL.cpp.i
 
-BURL/MetropolisCoupledMcmc.s: BURL/MetropolisCoupledMcmc.cpp.s
-.PHONY : BURL/MetropolisCoupledMcmc.s
+BURL/Models/BURL.s: BURL/Models/BURL.cpp.s
+.PHONY : BURL/Models/BURL.s
 
 # target to generate assembly for a file
-BURL/MetropolisCoupledMcmc.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/MetropolisCoupledMcmc.cpp.s
-.PHONY : BURL/MetropolisCoupledMcmc.cpp.s
+BURL/Models/BURL.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/BURL.cpp.s
+.PHONY : BURL/Models/BURL.cpp.s
 
-BURL/Msg.o: BURL/Msg.cpp.o
-.PHONY : BURL/Msg.o
+BURL/Models/Model.o: BURL/Models/Model.cpp.o
+.PHONY : BURL/Models/Model.o
 
 # target to build an object file
-BURL/Msg.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Msg.cpp.o
-.PHONY : BURL/Msg.cpp.o
+BURL/Models/Model.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/Model.cpp.o
+.PHONY : BURL/Models/Model.cpp.o
 
-BURL/Msg.i: BURL/Msg.cpp.i
-.PHONY : BURL/Msg.i
+BURL/Models/Model.i: BURL/Models/Model.cpp.i
+.PHONY : BURL/Models/Model.i
 
 # target to preprocess a source file
-BURL/Msg.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Msg.cpp.i
-.PHONY : BURL/Msg.cpp.i
+BURL/Models/Model.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/Model.cpp.i
+.PHONY : BURL/Models/Model.cpp.i
 
-BURL/Msg.s: BURL/Msg.cpp.s
-.PHONY : BURL/Msg.s
+BURL/Models/Model.s: BURL/Models/Model.cpp.s
+.PHONY : BURL/Models/Model.s
 
 # target to generate assembly for a file
-BURL/Msg.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Msg.cpp.s
-.PHONY : BURL/Msg.cpp.s
+BURL/Models/Model.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/Model.cpp.s
+.PHONY : BURL/Models/Model.cpp.s
 
-BURL/MultivariateBrownianMotionV2.o: BURL/MultivariateBrownianMotionV2.cpp.o
-.PHONY : BURL/MultivariateBrownianMotionV2.o
+BURL/Models/MultivariateBrownianMotionV2.o: BURL/Models/MultivariateBrownianMotionV2.cpp.o
+.PHONY : BURL/Models/MultivariateBrownianMotionV2.o
 
 # target to build an object file
-BURL/MultivariateBrownianMotionV2.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.o
-.PHONY : BURL/MultivariateBrownianMotionV2.cpp.o
+BURL/Models/MultivariateBrownianMotionV2.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.o
+.PHONY : BURL/Models/MultivariateBrownianMotionV2.cpp.o
 
-BURL/MultivariateBrownianMotionV2.i: BURL/MultivariateBrownianMotionV2.cpp.i
-.PHONY : BURL/MultivariateBrownianMotionV2.i
+BURL/Models/MultivariateBrownianMotionV2.i: BURL/Models/MultivariateBrownianMotionV2.cpp.i
+.PHONY : BURL/Models/MultivariateBrownianMotionV2.i
 
 # target to preprocess a source file
-BURL/MultivariateBrownianMotionV2.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.i
-.PHONY : BURL/MultivariateBrownianMotionV2.cpp.i
+BURL/Models/MultivariateBrownianMotionV2.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.i
+.PHONY : BURL/Models/MultivariateBrownianMotionV2.cpp.i
 
-BURL/MultivariateBrownianMotionV2.s: BURL/MultivariateBrownianMotionV2.cpp.s
-.PHONY : BURL/MultivariateBrownianMotionV2.s
+BURL/Models/MultivariateBrownianMotionV2.s: BURL/Models/MultivariateBrownianMotionV2.cpp.s
+.PHONY : BURL/Models/MultivariateBrownianMotionV2.s
 
 # target to generate assembly for a file
-BURL/MultivariateBrownianMotionV2.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/MultivariateBrownianMotionV2.cpp.s
-.PHONY : BURL/MultivariateBrownianMotionV2.cpp.s
+BURL/Models/MultivariateBrownianMotionV2.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/MultivariateBrownianMotionV2.cpp.s
+.PHONY : BURL/Models/MultivariateBrownianMotionV2.cpp.s
 
-BURL/Node.o: BURL/Node.cpp.o
-.PHONY : BURL/Node.o
+BURL/Models/SimulateData.o: BURL/Models/SimulateData.cpp.o
+.PHONY : BURL/Models/SimulateData.o
 
 # target to build an object file
-BURL/Node.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Node.cpp.o
-.PHONY : BURL/Node.cpp.o
+BURL/Models/SimulateData.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.o
+.PHONY : BURL/Models/SimulateData.cpp.o
 
-BURL/Node.i: BURL/Node.cpp.i
-.PHONY : BURL/Node.i
+BURL/Models/SimulateData.i: BURL/Models/SimulateData.cpp.i
+.PHONY : BURL/Models/SimulateData.i
 
 # target to preprocess a source file
-BURL/Node.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Node.cpp.i
-.PHONY : BURL/Node.cpp.i
+BURL/Models/SimulateData.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.i
+.PHONY : BURL/Models/SimulateData.cpp.i
 
-BURL/Node.s: BURL/Node.cpp.s
-.PHONY : BURL/Node.s
+BURL/Models/SimulateData.s: BURL/Models/SimulateData.cpp.s
+.PHONY : BURL/Models/SimulateData.s
 
 # target to generate assembly for a file
-BURL/Node.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Node.cpp.s
-.PHONY : BURL/Node.cpp.s
+BURL/Models/SimulateData.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/SimulateData.cpp.s
+.PHONY : BURL/Models/SimulateData.cpp.s
 
-BURL/Parameter.o: BURL/Parameter.cpp.o
-.PHONY : BURL/Parameter.o
+BURL/Models/TipModelV2.o: BURL/Models/TipModelV2.cpp.o
+.PHONY : BURL/Models/TipModelV2.o
 
 # target to build an object file
-BURL/Parameter.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameter.cpp.o
-.PHONY : BURL/Parameter.cpp.o
+BURL/Models/TipModelV2.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.o
+.PHONY : BURL/Models/TipModelV2.cpp.o
 
-BURL/Parameter.i: BURL/Parameter.cpp.i
-.PHONY : BURL/Parameter.i
+BURL/Models/TipModelV2.i: BURL/Models/TipModelV2.cpp.i
+.PHONY : BURL/Models/TipModelV2.i
 
 # target to preprocess a source file
-BURL/Parameter.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameter.cpp.i
-.PHONY : BURL/Parameter.cpp.i
+BURL/Models/TipModelV2.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.i
+.PHONY : BURL/Models/TipModelV2.cpp.i
 
-BURL/Parameter.s: BURL/Parameter.cpp.s
-.PHONY : BURL/Parameter.s
+BURL/Models/TipModelV2.s: BURL/Models/TipModelV2.cpp.s
+.PHONY : BURL/Models/TipModelV2.s
 
 # target to generate assembly for a file
-BURL/Parameter.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameter.cpp.s
-.PHONY : BURL/Parameter.cpp.s
+BURL/Models/TipModelV2.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Models/TipModelV2.cpp.s
+.PHONY : BURL/Models/TipModelV2.cpp.s
 
-BURL/ParameterDouble.o: BURL/ParameterDouble.cpp.o
-.PHONY : BURL/ParameterDouble.o
+BURL/Parameters/Parameter.o: BURL/Parameters/Parameter.cpp.o
+.PHONY : BURL/Parameters/Parameter.o
 
 # target to build an object file
-BURL/ParameterDouble.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.o
-.PHONY : BURL/ParameterDouble.cpp.o
+BURL/Parameters/Parameter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.o
+.PHONY : BURL/Parameters/Parameter.cpp.o
 
-BURL/ParameterDouble.i: BURL/ParameterDouble.cpp.i
-.PHONY : BURL/ParameterDouble.i
+BURL/Parameters/Parameter.i: BURL/Parameters/Parameter.cpp.i
+.PHONY : BURL/Parameters/Parameter.i
 
 # target to preprocess a source file
-BURL/ParameterDouble.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.i
-.PHONY : BURL/ParameterDouble.cpp.i
+BURL/Parameters/Parameter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.i
+.PHONY : BURL/Parameters/Parameter.cpp.i
 
-BURL/ParameterDouble.s: BURL/ParameterDouble.cpp.s
-.PHONY : BURL/ParameterDouble.s
+BURL/Parameters/Parameter.s: BURL/Parameters/Parameter.cpp.s
+.PHONY : BURL/Parameters/Parameter.s
 
 # target to generate assembly for a file
-BURL/ParameterDouble.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterDouble.cpp.s
-.PHONY : BURL/ParameterDouble.cpp.s
+BURL/Parameters/Parameter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/Parameter.cpp.s
+.PHONY : BURL/Parameters/Parameter.cpp.s
 
-BURL/ParameterIntraspecificMean.o: BURL/ParameterIntraspecificMean.cpp.o
-.PHONY : BURL/ParameterIntraspecificMean.o
+BURL/Parameters/ParameterDouble.o: BURL/Parameters/ParameterDouble.cpp.o
+.PHONY : BURL/Parameters/ParameterDouble.o
 
 # target to build an object file
-BURL/ParameterIntraspecificMean.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.o
-.PHONY : BURL/ParameterIntraspecificMean.cpp.o
+BURL/Parameters/ParameterDouble.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.o
+.PHONY : BURL/Parameters/ParameterDouble.cpp.o
 
-BURL/ParameterIntraspecificMean.i: BURL/ParameterIntraspecificMean.cpp.i
-.PHONY : BURL/ParameterIntraspecificMean.i
+BURL/Parameters/ParameterDouble.i: BURL/Parameters/ParameterDouble.cpp.i
+.PHONY : BURL/Parameters/ParameterDouble.i
 
 # target to preprocess a source file
-BURL/ParameterIntraspecificMean.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.i
-.PHONY : BURL/ParameterIntraspecificMean.cpp.i
+BURL/Parameters/ParameterDouble.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.i
+.PHONY : BURL/Parameters/ParameterDouble.cpp.i
 
-BURL/ParameterIntraspecificMean.s: BURL/ParameterIntraspecificMean.cpp.s
-.PHONY : BURL/ParameterIntraspecificMean.s
+BURL/Parameters/ParameterDouble.s: BURL/Parameters/ParameterDouble.cpp.s
+.PHONY : BURL/Parameters/ParameterDouble.s
 
 # target to generate assembly for a file
-BURL/ParameterIntraspecificMean.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterIntraspecificMean.cpp.s
-.PHONY : BURL/ParameterIntraspecificMean.cpp.s
+BURL/Parameters/ParameterDouble.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterDouble.cpp.s
+.PHONY : BURL/Parameters/ParameterDouble.cpp.s
 
-BURL/ParameterIntraspecificVarianceGibbs.o: BURL/ParameterIntraspecificVarianceGibbs.cpp.o
-.PHONY : BURL/ParameterIntraspecificVarianceGibbs.o
+BURL/Parameters/ParameterIntraspecificMean.o: BURL/Parameters/ParameterIntraspecificMean.cpp.o
+.PHONY : BURL/Parameters/ParameterIntraspecificMean.o
 
 # target to build an object file
-BURL/ParameterIntraspecificVarianceGibbs.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.o
-.PHONY : BURL/ParameterIntraspecificVarianceGibbs.cpp.o
+BURL/Parameters/ParameterIntraspecificMean.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o
+.PHONY : BURL/Parameters/ParameterIntraspecificMean.cpp.o
 
-BURL/ParameterIntraspecificVarianceGibbs.i: BURL/ParameterIntraspecificVarianceGibbs.cpp.i
-.PHONY : BURL/ParameterIntraspecificVarianceGibbs.i
+BURL/Parameters/ParameterIntraspecificMean.i: BURL/Parameters/ParameterIntraspecificMean.cpp.i
+.PHONY : BURL/Parameters/ParameterIntraspecificMean.i
 
 # target to preprocess a source file
-BURL/ParameterIntraspecificVarianceGibbs.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.i
-.PHONY : BURL/ParameterIntraspecificVarianceGibbs.cpp.i
+BURL/Parameters/ParameterIntraspecificMean.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.i
+.PHONY : BURL/Parameters/ParameterIntraspecificMean.cpp.i
 
-BURL/ParameterIntraspecificVarianceGibbs.s: BURL/ParameterIntraspecificVarianceGibbs.cpp.s
-.PHONY : BURL/ParameterIntraspecificVarianceGibbs.s
+BURL/Parameters/ParameterIntraspecificMean.s: BURL/Parameters/ParameterIntraspecificMean.cpp.s
+.PHONY : BURL/Parameters/ParameterIntraspecificMean.s
 
 # target to generate assembly for a file
-BURL/ParameterIntraspecificVarianceGibbs.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterIntraspecificVarianceGibbs.cpp.s
-.PHONY : BURL/ParameterIntraspecificVarianceGibbs.cpp.s
+BURL/Parameters/ParameterIntraspecificMean.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.s
+.PHONY : BURL/Parameters/ParameterIntraspecificMean.cpp.s
 
-BURL/ParameterMatrix.o: BURL/ParameterMatrix.cpp.o
-.PHONY : BURL/ParameterMatrix.o
+BURL/Parameters/ParameterIntraspecificVarianceGibbs.o: BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o
+.PHONY : BURL/Parameters/ParameterIntraspecificVarianceGibbs.o
 
 # target to build an object file
-BURL/ParameterMatrix.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.o
-.PHONY : BURL/ParameterMatrix.cpp.o
+BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o
+.PHONY : BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.o
 
-BURL/ParameterMatrix.i: BURL/ParameterMatrix.cpp.i
-.PHONY : BURL/ParameterMatrix.i
+BURL/Parameters/ParameterIntraspecificVarianceGibbs.i: BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.i
+.PHONY : BURL/Parameters/ParameterIntraspecificVarianceGibbs.i
 
 # target to preprocess a source file
-BURL/ParameterMatrix.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.i
-.PHONY : BURL/ParameterMatrix.cpp.i
+BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.i
+.PHONY : BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.i
 
-BURL/ParameterMatrix.s: BURL/ParameterMatrix.cpp.s
-.PHONY : BURL/ParameterMatrix.s
+BURL/Parameters/ParameterIntraspecificVarianceGibbs.s: BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.s
+.PHONY : BURL/Parameters/ParameterIntraspecificVarianceGibbs.s
 
 # target to generate assembly for a file
-BURL/ParameterMatrix.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterMatrix.cpp.s
-.PHONY : BURL/ParameterMatrix.cpp.s
+BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.s
+.PHONY : BURL/Parameters/ParameterIntraspecificVarianceGibbs.cpp.s
 
-BURL/ParameterTree.o: BURL/ParameterTree.cpp.o
-.PHONY : BURL/ParameterTree.o
+BURL/Parameters/ParameterMatrix.o: BURL/Parameters/ParameterMatrix.cpp.o
+.PHONY : BURL/Parameters/ParameterMatrix.o
 
 # target to build an object file
-BURL/ParameterTree.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterTree.cpp.o
-.PHONY : BURL/ParameterTree.cpp.o
+BURL/Parameters/ParameterMatrix.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.o
+.PHONY : BURL/Parameters/ParameterMatrix.cpp.o
 
-BURL/ParameterTree.i: BURL/ParameterTree.cpp.i
-.PHONY : BURL/ParameterTree.i
+BURL/Parameters/ParameterMatrix.i: BURL/Parameters/ParameterMatrix.cpp.i
+.PHONY : BURL/Parameters/ParameterMatrix.i
 
 # target to preprocess a source file
-BURL/ParameterTree.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterTree.cpp.i
-.PHONY : BURL/ParameterTree.cpp.i
+BURL/Parameters/ParameterMatrix.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.i
+.PHONY : BURL/Parameters/ParameterMatrix.cpp.i
 
-BURL/ParameterTree.s: BURL/ParameterTree.cpp.s
-.PHONY : BURL/ParameterTree.s
+BURL/Parameters/ParameterMatrix.s: BURL/Parameters/ParameterMatrix.cpp.s
+.PHONY : BURL/Parameters/ParameterMatrix.s
 
 # target to generate assembly for a file
-BURL/ParameterTree.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ParameterTree.cpp.s
-.PHONY : BURL/ParameterTree.cpp.s
+BURL/Parameters/ParameterMatrix.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterMatrix.cpp.s
+.PHONY : BURL/Parameters/ParameterMatrix.cpp.s
 
-BURL/PhylogeneticModel.o: BURL/PhylogeneticModel.cpp.o
-.PHONY : BURL/PhylogeneticModel.o
+BURL/Parameters/ParameterTree.o: BURL/Parameters/ParameterTree.cpp.o
+.PHONY : BURL/Parameters/ParameterTree.o
 
 # target to build an object file
-BURL/PhylogeneticModel.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.o
-.PHONY : BURL/PhylogeneticModel.cpp.o
+BURL/Parameters/ParameterTree.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.o
+.PHONY : BURL/Parameters/ParameterTree.cpp.o
 
-BURL/PhylogeneticModel.i: BURL/PhylogeneticModel.cpp.i
-.PHONY : BURL/PhylogeneticModel.i
+BURL/Parameters/ParameterTree.i: BURL/Parameters/ParameterTree.cpp.i
+.PHONY : BURL/Parameters/ParameterTree.i
 
 # target to preprocess a source file
-BURL/PhylogeneticModel.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.i
-.PHONY : BURL/PhylogeneticModel.cpp.i
+BURL/Parameters/ParameterTree.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.i
+.PHONY : BURL/Parameters/ParameterTree.cpp.i
 
-BURL/PhylogeneticModel.s: BURL/PhylogeneticModel.cpp.s
-.PHONY : BURL/PhylogeneticModel.s
+BURL/Parameters/ParameterTree.s: BURL/Parameters/ParameterTree.cpp.s
+.PHONY : BURL/Parameters/ParameterTree.s
 
 # target to generate assembly for a file
-BURL/PhylogeneticModel.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/PhylogeneticModel.cpp.s
-.PHONY : BURL/PhylogeneticModel.cpp.s
+BURL/Parameters/ParameterTree.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Parameters/ParameterTree.cpp.s
+.PHONY : BURL/Parameters/ParameterTree.cpp.s
 
-BURL/Probability.o: BURL/Probability.cpp.o
-.PHONY : BURL/Probability.o
+BURL/Trees/Node.o: BURL/Trees/Node.cpp.o
+.PHONY : BURL/Trees/Node.o
 
 # target to build an object file
-BURL/Probability.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Probability.cpp.o
-.PHONY : BURL/Probability.cpp.o
+BURL/Trees/Node.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Trees/Node.cpp.o
+.PHONY : BURL/Trees/Node.cpp.o
 
-BURL/Probability.i: BURL/Probability.cpp.i
-.PHONY : BURL/Probability.i
+BURL/Trees/Node.i: BURL/Trees/Node.cpp.i
+.PHONY : BURL/Trees/Node.i
 
 # target to preprocess a source file
-BURL/Probability.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Probability.cpp.i
-.PHONY : BURL/Probability.cpp.i
+BURL/Trees/Node.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Trees/Node.cpp.i
+.PHONY : BURL/Trees/Node.cpp.i
 
-BURL/Probability.s: BURL/Probability.cpp.s
-.PHONY : BURL/Probability.s
+BURL/Trees/Node.s: BURL/Trees/Node.cpp.s
+.PHONY : BURL/Trees/Node.s
 
 # target to generate assembly for a file
-BURL/Probability.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Probability.cpp.s
-.PHONY : BURL/Probability.cpp.s
+BURL/Trees/Node.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Trees/Node.cpp.s
+.PHONY : BURL/Trees/Node.cpp.s
 
-BURL/RandomVariable.o: BURL/RandomVariable.cpp.o
-.PHONY : BURL/RandomVariable.o
+BURL/Trees/Tree.o: BURL/Trees/Tree.cpp.o
+.PHONY : BURL/Trees/Tree.o
 
 # target to build an object file
-BURL/RandomVariable.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/RandomVariable.cpp.o
-.PHONY : BURL/RandomVariable.cpp.o
+BURL/Trees/Tree.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.o
+.PHONY : BURL/Trees/Tree.cpp.o
 
-BURL/RandomVariable.i: BURL/RandomVariable.cpp.i
-.PHONY : BURL/RandomVariable.i
+BURL/Trees/Tree.i: BURL/Trees/Tree.cpp.i
+.PHONY : BURL/Trees/Tree.i
 
 # target to preprocess a source file
-BURL/RandomVariable.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/RandomVariable.cpp.i
-.PHONY : BURL/RandomVariable.cpp.i
+BURL/Trees/Tree.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.i
+.PHONY : BURL/Trees/Tree.cpp.i
 
-BURL/RandomVariable.s: BURL/RandomVariable.cpp.s
-.PHONY : BURL/RandomVariable.s
+BURL/Trees/Tree.s: BURL/Trees/Tree.cpp.s
+.PHONY : BURL/Trees/Tree.s
 
 # target to generate assembly for a file
-BURL/RandomVariable.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/RandomVariable.cpp.s
-.PHONY : BURL/RandomVariable.cpp.s
+BURL/Trees/Tree.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Trees/Tree.cpp.s
+.PHONY : BURL/Trees/Tree.cpp.s
 
-BURL/ReadCSV.o: BURL/ReadCSV.cpp.o
-.PHONY : BURL/ReadCSV.o
+BURL/Utils/Msg.o: BURL/Utils/Msg.cpp.o
+.PHONY : BURL/Utils/Msg.o
 
 # target to build an object file
-BURL/ReadCSV.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ReadCSV.cpp.o
-.PHONY : BURL/ReadCSV.cpp.o
+BURL/Utils/Msg.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.o
+.PHONY : BURL/Utils/Msg.cpp.o
 
-BURL/ReadCSV.i: BURL/ReadCSV.cpp.i
-.PHONY : BURL/ReadCSV.i
+BURL/Utils/Msg.i: BURL/Utils/Msg.cpp.i
+.PHONY : BURL/Utils/Msg.i
 
 # target to preprocess a source file
-BURL/ReadCSV.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ReadCSV.cpp.i
-.PHONY : BURL/ReadCSV.cpp.i
+BURL/Utils/Msg.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.i
+.PHONY : BURL/Utils/Msg.cpp.i
 
-BURL/ReadCSV.s: BURL/ReadCSV.cpp.s
-.PHONY : BURL/ReadCSV.s
+BURL/Utils/Msg.s: BURL/Utils/Msg.cpp.s
+.PHONY : BURL/Utils/Msg.s
 
 # target to generate assembly for a file
-BURL/ReadCSV.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ReadCSV.cpp.s
-.PHONY : BURL/ReadCSV.cpp.s
+BURL/Utils/Msg.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/Msg.cpp.s
+.PHONY : BURL/Utils/Msg.cpp.s
 
-BURL/ReadTSV.o: BURL/ReadTSV.cpp.o
-.PHONY : BURL/ReadTSV.o
+BURL/Utils/Probability.o: BURL/Utils/Probability.cpp.o
+.PHONY : BURL/Utils/Probability.o
 
 # target to build an object file
-BURL/ReadTSV.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ReadTSV.cpp.o
-.PHONY : BURL/ReadTSV.cpp.o
+BURL/Utils/Probability.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.o
+.PHONY : BURL/Utils/Probability.cpp.o
 
-BURL/ReadTSV.i: BURL/ReadTSV.cpp.i
-.PHONY : BURL/ReadTSV.i
+BURL/Utils/Probability.i: BURL/Utils/Probability.cpp.i
+.PHONY : BURL/Utils/Probability.i
 
 # target to preprocess a source file
-BURL/ReadTSV.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ReadTSV.cpp.i
-.PHONY : BURL/ReadTSV.cpp.i
+BURL/Utils/Probability.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.i
+.PHONY : BURL/Utils/Probability.cpp.i
 
-BURL/ReadTSV.s: BURL/ReadTSV.cpp.s
-.PHONY : BURL/ReadTSV.s
+BURL/Utils/Probability.s: BURL/Utils/Probability.cpp.s
+.PHONY : BURL/Utils/Probability.s
 
 # target to generate assembly for a file
-BURL/ReadTSV.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ReadTSV.cpp.s
-.PHONY : BURL/ReadTSV.cpp.s
+BURL/Utils/Probability.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/Probability.cpp.s
+.PHONY : BURL/Utils/Probability.cpp.s
 
-BURL/ThreadPool.o: BURL/ThreadPool.cpp.o
-.PHONY : BURL/ThreadPool.o
+BURL/Utils/RandomVariable.o: BURL/Utils/RandomVariable.cpp.o
+.PHONY : BURL/Utils/RandomVariable.o
 
 # target to build an object file
-BURL/ThreadPool.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ThreadPool.cpp.o
-.PHONY : BURL/ThreadPool.cpp.o
+BURL/Utils/RandomVariable.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.o
+.PHONY : BURL/Utils/RandomVariable.cpp.o
 
-BURL/ThreadPool.i: BURL/ThreadPool.cpp.i
-.PHONY : BURL/ThreadPool.i
+BURL/Utils/RandomVariable.i: BURL/Utils/RandomVariable.cpp.i
+.PHONY : BURL/Utils/RandomVariable.i
 
 # target to preprocess a source file
-BURL/ThreadPool.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ThreadPool.cpp.i
-.PHONY : BURL/ThreadPool.cpp.i
+BURL/Utils/RandomVariable.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.i
+.PHONY : BURL/Utils/RandomVariable.cpp.i
 
-BURL/ThreadPool.s: BURL/ThreadPool.cpp.s
-.PHONY : BURL/ThreadPool.s
+BURL/Utils/RandomVariable.s: BURL/Utils/RandomVariable.cpp.s
+.PHONY : BURL/Utils/RandomVariable.s
 
 # target to generate assembly for a file
-BURL/ThreadPool.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/ThreadPool.cpp.s
-.PHONY : BURL/ThreadPool.cpp.s
+BURL/Utils/RandomVariable.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/RandomVariable.cpp.s
+.PHONY : BURL/Utils/RandomVariable.cpp.s
 
-BURL/TipModelV2.o: BURL/TipModelV2.cpp.o
-.PHONY : BURL/TipModelV2.o
+BURL/Utils/ReadCSV.o: BURL/Utils/ReadCSV.cpp.o
+.PHONY : BURL/Utils/ReadCSV.o
 
 # target to build an object file
-BURL/TipModelV2.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/TipModelV2.cpp.o
-.PHONY : BURL/TipModelV2.cpp.o
+BURL/Utils/ReadCSV.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.o
+.PHONY : BURL/Utils/ReadCSV.cpp.o
 
-BURL/TipModelV2.i: BURL/TipModelV2.cpp.i
-.PHONY : BURL/TipModelV2.i
+BURL/Utils/ReadCSV.i: BURL/Utils/ReadCSV.cpp.i
+.PHONY : BURL/Utils/ReadCSV.i
 
 # target to preprocess a source file
-BURL/TipModelV2.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/TipModelV2.cpp.i
-.PHONY : BURL/TipModelV2.cpp.i
+BURL/Utils/ReadCSV.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.i
+.PHONY : BURL/Utils/ReadCSV.cpp.i
 
-BURL/TipModelV2.s: BURL/TipModelV2.cpp.s
-.PHONY : BURL/TipModelV2.s
+BURL/Utils/ReadCSV.s: BURL/Utils/ReadCSV.cpp.s
+.PHONY : BURL/Utils/ReadCSV.s
 
 # target to generate assembly for a file
-BURL/TipModelV2.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/TipModelV2.cpp.s
-.PHONY : BURL/TipModelV2.cpp.s
+BURL/Utils/ReadCSV.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/ReadCSV.cpp.s
+.PHONY : BURL/Utils/ReadCSV.cpp.s
 
-BURL/Tree.o: BURL/Tree.cpp.o
-.PHONY : BURL/Tree.o
+BURL/Utils/ReadTSV.o: BURL/Utils/ReadTSV.cpp.o
+.PHONY : BURL/Utils/ReadTSV.o
 
 # target to build an object file
-BURL/Tree.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Tree.cpp.o
-.PHONY : BURL/Tree.cpp.o
+BURL/Utils/ReadTSV.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.o
+.PHONY : BURL/Utils/ReadTSV.cpp.o
 
-BURL/Tree.i: BURL/Tree.cpp.i
-.PHONY : BURL/Tree.i
+BURL/Utils/ReadTSV.i: BURL/Utils/ReadTSV.cpp.i
+.PHONY : BURL/Utils/ReadTSV.i
 
 # target to preprocess a source file
-BURL/Tree.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Tree.cpp.i
-.PHONY : BURL/Tree.cpp.i
+BURL/Utils/ReadTSV.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.i
+.PHONY : BURL/Utils/ReadTSV.cpp.i
 
-BURL/Tree.s: BURL/Tree.cpp.s
-.PHONY : BURL/Tree.s
+BURL/Utils/ReadTSV.s: BURL/Utils/ReadTSV.cpp.s
+.PHONY : BURL/Utils/ReadTSV.s
 
 # target to generate assembly for a file
-BURL/Tree.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Tree.cpp.s
-.PHONY : BURL/Tree.cpp.s
+BURL/Utils/ReadTSV.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/ReadTSV.cpp.s
+.PHONY : BURL/Utils/ReadTSV.cpp.s
 
-BURL/UserSettings.o: BURL/UserSettings.cpp.o
-.PHONY : BURL/UserSettings.o
+BURL/Utils/ThreadPool.o: BURL/Utils/ThreadPool.cpp.o
+.PHONY : BURL/Utils/ThreadPool.o
 
 # target to build an object file
-BURL/UserSettings.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/UserSettings.cpp.o
-.PHONY : BURL/UserSettings.cpp.o
+BURL/Utils/ThreadPool.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.o
+.PHONY : BURL/Utils/ThreadPool.cpp.o
 
-BURL/UserSettings.i: BURL/UserSettings.cpp.i
-.PHONY : BURL/UserSettings.i
+BURL/Utils/ThreadPool.i: BURL/Utils/ThreadPool.cpp.i
+.PHONY : BURL/Utils/ThreadPool.i
 
 # target to preprocess a source file
-BURL/UserSettings.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/UserSettings.cpp.i
-.PHONY : BURL/UserSettings.cpp.i
+BURL/Utils/ThreadPool.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.i
+.PHONY : BURL/Utils/ThreadPool.cpp.i
 
-BURL/UserSettings.s: BURL/UserSettings.cpp.s
-.PHONY : BURL/UserSettings.s
+BURL/Utils/ThreadPool.s: BURL/Utils/ThreadPool.cpp.s
+.PHONY : BURL/Utils/ThreadPool.s
 
 # target to generate assembly for a file
-BURL/UserSettings.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/UserSettings.cpp.s
-.PHONY : BURL/UserSettings.cpp.s
+BURL/Utils/ThreadPool.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/ThreadPool.cpp.s
+.PHONY : BURL/Utils/ThreadPool.cpp.s
 
-BURL/WriteTSV.o: BURL/WriteTSV.cpp.o
-.PHONY : BURL/WriteTSV.o
+BURL/Utils/UserSettings.o: BURL/Utils/UserSettings.cpp.o
+.PHONY : BURL/Utils/UserSettings.o
 
 # target to build an object file
-BURL/WriteTSV.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/WriteTSV.cpp.o
-.PHONY : BURL/WriteTSV.cpp.o
+BURL/Utils/UserSettings.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.o
+.PHONY : BURL/Utils/UserSettings.cpp.o
 
-BURL/WriteTSV.i: BURL/WriteTSV.cpp.i
-.PHONY : BURL/WriteTSV.i
+BURL/Utils/UserSettings.i: BURL/Utils/UserSettings.cpp.i
+.PHONY : BURL/Utils/UserSettings.i
 
 # target to preprocess a source file
-BURL/WriteTSV.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/WriteTSV.cpp.i
-.PHONY : BURL/WriteTSV.cpp.i
+BURL/Utils/UserSettings.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.i
+.PHONY : BURL/Utils/UserSettings.cpp.i
 
-BURL/WriteTSV.s: BURL/WriteTSV.cpp.s
-.PHONY : BURL/WriteTSV.s
+BURL/Utils/UserSettings.s: BURL/Utils/UserSettings.cpp.s
+.PHONY : BURL/Utils/UserSettings.s
 
 # target to generate assembly for a file
-BURL/WriteTSV.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/WriteTSV.cpp.s
-.PHONY : BURL/WriteTSV.cpp.s
+BURL/Utils/UserSettings.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/UserSettings.cpp.s
+.PHONY : BURL/Utils/UserSettings.cpp.s
+
+BURL/Utils/Utility.o: BURL/Utils/Utility.cpp.o
+.PHONY : BURL/Utils/Utility.o
+
+# target to build an object file
+BURL/Utils/Utility.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.o
+.PHONY : BURL/Utils/Utility.cpp.o
+
+BURL/Utils/Utility.i: BURL/Utils/Utility.cpp.i
+.PHONY : BURL/Utils/Utility.i
+
+# target to preprocess a source file
+BURL/Utils/Utility.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.i
+.PHONY : BURL/Utils/Utility.cpp.i
+
+BURL/Utils/Utility.s: BURL/Utils/Utility.cpp.s
+.PHONY : BURL/Utils/Utility.s
+
+# target to generate assembly for a file
+BURL/Utils/Utility.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/Utility.cpp.s
+.PHONY : BURL/Utils/Utility.cpp.s
+
+BURL/Utils/WriteTSV.o: BURL/Utils/WriteTSV.cpp.o
+.PHONY : BURL/Utils/WriteTSV.o
+
+# target to build an object file
+BURL/Utils/WriteTSV.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.o
+.PHONY : BURL/Utils/WriteTSV.cpp.o
+
+BURL/Utils/WriteTSV.i: BURL/Utils/WriteTSV.cpp.i
+.PHONY : BURL/Utils/WriteTSV.i
+
+# target to preprocess a source file
+BURL/Utils/WriteTSV.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.i
+.PHONY : BURL/Utils/WriteTSV.cpp.i
+
+BURL/Utils/WriteTSV.s: BURL/Utils/WriteTSV.cpp.s
+.PHONY : BURL/Utils/WriteTSV.s
+
+# target to generate assembly for a file
+BURL/Utils/WriteTSV.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/burl.dir/build.make CMakeFiles/burl.dir/BURL/Utils/WriteTSV.cpp.s
+.PHONY : BURL/Utils/WriteTSV.cpp.s
 
 BURL/main.o: BURL/main.cpp.o
 .PHONY : BURL/main.o
@@ -690,72 +739,78 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... burl"
-	@echo "... BURL/BURL.o"
-	@echo "... BURL/BURL.i"
-	@echo "... BURL/BURL.s"
-	@echo "... BURL/Mcmc.o"
-	@echo "... BURL/Mcmc.i"
-	@echo "... BURL/Mcmc.s"
-	@echo "... BURL/MetropolisCoupledMcmc.o"
-	@echo "... BURL/MetropolisCoupledMcmc.i"
-	@echo "... BURL/MetropolisCoupledMcmc.s"
-	@echo "... BURL/Msg.o"
-	@echo "... BURL/Msg.i"
-	@echo "... BURL/Msg.s"
-	@echo "... BURL/MultivariateBrownianMotionV2.o"
-	@echo "... BURL/MultivariateBrownianMotionV2.i"
-	@echo "... BURL/MultivariateBrownianMotionV2.s"
-	@echo "... BURL/Node.o"
-	@echo "... BURL/Node.i"
-	@echo "... BURL/Node.s"
-	@echo "... BURL/Parameter.o"
-	@echo "... BURL/Parameter.i"
-	@echo "... BURL/Parameter.s"
-	@echo "... BURL/ParameterDouble.o"
-	@echo "... BURL/ParameterDouble.i"
-	@echo "... BURL/ParameterDouble.s"
-	@echo "... BURL/ParameterIntraspecificMean.o"
-	@echo "... BURL/ParameterIntraspecificMean.i"
-	@echo "... BURL/ParameterIntraspecificMean.s"
-	@echo "... BURL/ParameterIntraspecificVarianceGibbs.o"
-	@echo "... BURL/ParameterIntraspecificVarianceGibbs.i"
-	@echo "... BURL/ParameterIntraspecificVarianceGibbs.s"
-	@echo "... BURL/ParameterMatrix.o"
-	@echo "... BURL/ParameterMatrix.i"
-	@echo "... BURL/ParameterMatrix.s"
-	@echo "... BURL/ParameterTree.o"
-	@echo "... BURL/ParameterTree.i"
-	@echo "... BURL/ParameterTree.s"
-	@echo "... BURL/PhylogeneticModel.o"
-	@echo "... BURL/PhylogeneticModel.i"
-	@echo "... BURL/PhylogeneticModel.s"
-	@echo "... BURL/Probability.o"
-	@echo "... BURL/Probability.i"
-	@echo "... BURL/Probability.s"
-	@echo "... BURL/RandomVariable.o"
-	@echo "... BURL/RandomVariable.i"
-	@echo "... BURL/RandomVariable.s"
-	@echo "... BURL/ReadCSV.o"
-	@echo "... BURL/ReadCSV.i"
-	@echo "... BURL/ReadCSV.s"
-	@echo "... BURL/ReadTSV.o"
-	@echo "... BURL/ReadTSV.i"
-	@echo "... BURL/ReadTSV.s"
-	@echo "... BURL/ThreadPool.o"
-	@echo "... BURL/ThreadPool.i"
-	@echo "... BURL/ThreadPool.s"
-	@echo "... BURL/TipModelV2.o"
-	@echo "... BURL/TipModelV2.i"
-	@echo "... BURL/TipModelV2.s"
-	@echo "... BURL/Tree.o"
-	@echo "... BURL/Tree.i"
-	@echo "... BURL/Tree.s"
-	@echo "... BURL/UserSettings.o"
-	@echo "... BURL/UserSettings.i"
-	@echo "... BURL/UserSettings.s"
-	@echo "... BURL/WriteTSV.o"
-	@echo "... BURL/WriteTSV.i"
-	@echo "... BURL/WriteTSV.s"
+	@echo "... BURL/Inference/Mcmc.o"
+	@echo "... BURL/Inference/Mcmc.i"
+	@echo "... BURL/Inference/Mcmc.s"
+	@echo "... BURL/Inference/MetropolisCoupledMcmc.o"
+	@echo "... BURL/Inference/MetropolisCoupledMcmc.i"
+	@echo "... BURL/Inference/MetropolisCoupledMcmc.s"
+	@echo "... BURL/Models/BURL.o"
+	@echo "... BURL/Models/BURL.i"
+	@echo "... BURL/Models/BURL.s"
+	@echo "... BURL/Models/Model.o"
+	@echo "... BURL/Models/Model.i"
+	@echo "... BURL/Models/Model.s"
+	@echo "... BURL/Models/MultivariateBrownianMotionV2.o"
+	@echo "... BURL/Models/MultivariateBrownianMotionV2.i"
+	@echo "... BURL/Models/MultivariateBrownianMotionV2.s"
+	@echo "... BURL/Models/SimulateData.o"
+	@echo "... BURL/Models/SimulateData.i"
+	@echo "... BURL/Models/SimulateData.s"
+	@echo "... BURL/Models/TipModelV2.o"
+	@echo "... BURL/Models/TipModelV2.i"
+	@echo "... BURL/Models/TipModelV2.s"
+	@echo "... BURL/Parameters/Parameter.o"
+	@echo "... BURL/Parameters/Parameter.i"
+	@echo "... BURL/Parameters/Parameter.s"
+	@echo "... BURL/Parameters/ParameterDouble.o"
+	@echo "... BURL/Parameters/ParameterDouble.i"
+	@echo "... BURL/Parameters/ParameterDouble.s"
+	@echo "... BURL/Parameters/ParameterIntraspecificMean.o"
+	@echo "... BURL/Parameters/ParameterIntraspecificMean.i"
+	@echo "... BURL/Parameters/ParameterIntraspecificMean.s"
+	@echo "... BURL/Parameters/ParameterIntraspecificVarianceGibbs.o"
+	@echo "... BURL/Parameters/ParameterIntraspecificVarianceGibbs.i"
+	@echo "... BURL/Parameters/ParameterIntraspecificVarianceGibbs.s"
+	@echo "... BURL/Parameters/ParameterMatrix.o"
+	@echo "... BURL/Parameters/ParameterMatrix.i"
+	@echo "... BURL/Parameters/ParameterMatrix.s"
+	@echo "... BURL/Parameters/ParameterTree.o"
+	@echo "... BURL/Parameters/ParameterTree.i"
+	@echo "... BURL/Parameters/ParameterTree.s"
+	@echo "... BURL/Trees/Node.o"
+	@echo "... BURL/Trees/Node.i"
+	@echo "... BURL/Trees/Node.s"
+	@echo "... BURL/Trees/Tree.o"
+	@echo "... BURL/Trees/Tree.i"
+	@echo "... BURL/Trees/Tree.s"
+	@echo "... BURL/Utils/Msg.o"
+	@echo "... BURL/Utils/Msg.i"
+	@echo "... BURL/Utils/Msg.s"
+	@echo "... BURL/Utils/Probability.o"
+	@echo "... BURL/Utils/Probability.i"
+	@echo "... BURL/Utils/Probability.s"
+	@echo "... BURL/Utils/RandomVariable.o"
+	@echo "... BURL/Utils/RandomVariable.i"
+	@echo "... BURL/Utils/RandomVariable.s"
+	@echo "... BURL/Utils/ReadCSV.o"
+	@echo "... BURL/Utils/ReadCSV.i"
+	@echo "... BURL/Utils/ReadCSV.s"
+	@echo "... BURL/Utils/ReadTSV.o"
+	@echo "... BURL/Utils/ReadTSV.i"
+	@echo "... BURL/Utils/ReadTSV.s"
+	@echo "... BURL/Utils/ThreadPool.o"
+	@echo "... BURL/Utils/ThreadPool.i"
+	@echo "... BURL/Utils/ThreadPool.s"
+	@echo "... BURL/Utils/UserSettings.o"
+	@echo "... BURL/Utils/UserSettings.i"
+	@echo "... BURL/Utils/UserSettings.s"
+	@echo "... BURL/Utils/Utility.o"
+	@echo "... BURL/Utils/Utility.i"
+	@echo "... BURL/Utils/Utility.s"
+	@echo "... BURL/Utils/WriteTSV.o"
+	@echo "... BURL/Utils/WriteTSV.i"
+	@echo "... BURL/Utils/WriteTSV.s"
 	@echo "... BURL/main.o"
 	@echo "... BURL/main.i"
 	@echo "... BURL/main.s"
@@ -770,6 +825,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
+	$(CMAKE_COMMAND) -P /Users/levir/Documents/GitHub/BURL/BURL/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 
