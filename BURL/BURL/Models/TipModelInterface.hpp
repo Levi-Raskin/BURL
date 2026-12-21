@@ -1,12 +1,12 @@
 #ifndef TipModelInterface_hpp
 #define TipModelInterface_hpp
 
-#include "PhylogeneticModel.hpp"
+#include "Model.hpp"
 #include "Eigen/Dense"
 
 class RandomVariable;
 
-class TipModelInterface : public PhylogeneticModel{
+class TipModelInterface : public Model{
 
     public:
         virtual                                                            ~TipModelInterface(void) {}

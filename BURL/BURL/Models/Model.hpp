@@ -1,16 +1,16 @@
-#ifndef PhylogeneticModel_hpp
-#define PhylogeneticModel_hpp
+#ifndef Model_hpp
+#define Model_hpp
 
 #include <string>
 #include <vector>
 class Parameter;
 class Tree;
 
-class PhylogeneticModel {
+class Model {
 
     public:
-                                                PhylogeneticModel(void);
-                                               ~PhylogeneticModel(void);
+                                                Model(void);
+                                               ~Model(void);
         std::vector<std::string>                getHeaderString(void);
         virtual std::vector<std::string>        getParameterNames(void) = 0;
         virtual std::vector<double>             getParameterString(void) = 0;

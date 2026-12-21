@@ -87,7 +87,7 @@ class TipModelV2 : public TipModelInterface {
         std::vector<ParameterDouble*>                                       updatedImpPkDoubles;
         std::vector<std::pair<int,int>>                                     updatedImpPkIdx;
         std::vector<Parameter*>                                             updatableParameters; // parameters with nonzero proposal probability
-        PhylogeneticModel*                                                  model;
+        Model*                                                  model;
         ParameterIntraspecificMean*                                         taxonMean;
         ParameterIntraspecificVarianceGibbs*                                taxonVariance;
         std::string                                                         tipName;

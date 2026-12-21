@@ -2,14 +2,14 @@
 #include "ParameterIntraspecificMean.hpp"
 #include "Eigen/Dense"
 #include "Msg.hpp"
-#include "PhylogeneticModel.hpp"
+#include "Model.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 
 #include <iostream>
 #include <limits>
 
-ParameterIntraspecificVarianceGibbs::ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, PhylogeneticModel* p) : ParameterMatrix(prob, n),
+ParameterIntraspecificVarianceGibbs::ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, Model* p) : ParameterMatrix(prob, n),
     model(p),
     mean(nullptr),
     tipData(data),

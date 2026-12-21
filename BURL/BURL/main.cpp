@@ -53,7 +53,7 @@ int main(int argc, const char* argv[]) {
                 s.simulateData();
                 
                 if(numChains > 1){
-                    std::vector<PhylogeneticModel*> perikymataModels;
+                    std::vector<Model*> perikymataModels;
                     perikymataModels.resize(numChains);
                     for(int c = 0; c < numChains; c++)
                         perikymataModels[c] = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
@@ -63,7 +63,7 @@ int main(int argc, const char* argv[]) {
                     mcmc.run();
                     s.endIncrement();
                 } else if (numChains == 1){
-                    PhylogeneticModel* perikymataModel = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                    Model* perikymataModel = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
                     Mcmc mcmc(numCycles, pf, sf, perikymataModel);
                     s.startIncrement();
                     mcmc.run();
@@ -126,23 +126,24 @@ int main(int argc, const char* argv[]) {
         
         settings.startTiming();
         int numChains = settings.getNumChains();
-        unsigned long numCycles = settings.getChainLength();
+        int numCycles = settings.getChainLength();
         int pf = settings.getPrintFrequency();
         int sf = settings.getSampleFrequency();
         if(numChains > 1){
-            std::cout << "Running Metropolis-coupled MCMC with " << numChains << " chains parallelized across " << settings.getNumThreads() << " threads \n";
-            std::cout << "-----------------------------------------------------------------------" << std::endl;
-            std::vector<PhylogeneticModel*> chains;
-            chains.resize(numChains);
-            for(int i = 0; i < numChains; i++)
-                chains[i] = new BURL(&tree, rawReadDatNames, &readDat);
-
-            MetropolisCoupledMcmc mcmc(numCycles, pf, sf, chains);
-            mcmc.run();
+            Msg::error("Metropolis coupling is not supported");
+//            std::cout << "Running Metropolis-coupled MCMC with " << numChains << " chains parallelized across " << settings.getNumThreads() << " threads \n";
+//            std::cout << "-----------------------------------------------------------------------" << std::endl;
+//            std::vector<Model*> chains;
+//            chains.resize(numChains);
+//            for(int i = 0; i < numChains; i++)
+//                chains[i] = new BURL(&tree, rawReadDatNames, &readDat);
+//
+//            MetropolisCoupledMcmc mcmc(numCycles, pf, sf, chains);
+//            mcmc.run();
         }else if (numChains == 1){
             std::cout << "Running standard MCMC \n";
             std::cout << "-----------------------------------------------------------------------" << std::endl;
-            PhylogeneticModel* model = new BURL(&tree, rawReadDatNames, &readDat);
+            Model* model = new BURL(&tree, rawReadDatNames, &readDat);
             Mcmc mcmc(numCycles, pf, sf, model);
             mcmc.run();
         }

@@ -26,7 +26,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     inputTree       = "";
     outputFile      = "";
     chainLength     = 100;
-    numChains       = 4;
+    numChains       = 1;
     numThreads      = 4;
     printFrequency  = 1;
     sampleFrequency = 1;
@@ -43,7 +43,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-c", "-nt", "-log", "-citation", "-mh_means", "-dimorphism", "-coverage", "-help", "-h"
+        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-nt", "-log", "-citation", "-mh_means", "-dimorphism", "-coverage", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk"
@@ -141,7 +141,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
                 if (arg == "-n")        chainLength     = intVal;
                 else if (arg == "-p")   printFrequency  = intVal;
                 else if (arg == "-s")   sampleFrequency = intVal;
-                else if (arg == "-c")   numChains       = intVal;
+//                else if (arg == "-c")   numChains       = intVal;
                 else if (arg == "-nt")  numThreads      = intVal;
                 else if (arg == "-ntips")   numTips     = intVal;
                 else if (arg == "-ntraits") numTraits   = intVal;
@@ -233,7 +233,6 @@ void UserSettings::printHelp(void){
     std::cout << "  -n  <int>     Chain length\n";
     std::cout << "  -p  <int>     Print frequency\n";
     std::cout << "  -s  <int>     Sample frequency\n";
-    std::cout << "  -c  <int>     Number of chains  (1 for MCMC, 2+ for Metropolis-coupled MCMC)\n";
     std::cout << "  -nt <int>     Number of threads\n";
     std::cout << "  -log <T/F>    Log-transform data (T/true or F/false)\n";
     std::cout << "  -mh_means     Include this flag to use Metropolis-Hastings move on means instead of Gibbs\n";

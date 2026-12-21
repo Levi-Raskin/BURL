@@ -3,17 +3,17 @@
 #include "Msg.hpp"
 #include "Node.hpp"
 #include "ParameterTree.hpp"
-#include "PhylogeneticModel.hpp"
+#include "Model.hpp"
 
 
-PhylogeneticModel::PhylogeneticModel(void) : updatedParameter(nullptr) {
+Model::Model(void) : updatedParameter(nullptr) {
 }
  
-PhylogeneticModel::~PhylogeneticModel(void) {
+Model::~Model(void) {
 
 }
 
-Tree* PhylogeneticModel::getTree(void) {
+Tree* Model::getTree(void) {
     for (Parameter* p : parameters)
         {
         ParameterTree* pt = dynamic_cast<ParameterTree*>(p);

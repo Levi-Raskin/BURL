@@ -2,17 +2,17 @@
 #define Mcmc_hpp
 
 #include "WriteTSV.hpp"
-class PhylogeneticModel;
+class Model;
 
 class Mcmc {
     public:
                                 Mcmc(void) = delete;
-                                Mcmc(int ng, int pf, int sf, PhylogeneticModel* m);
+                                Mcmc(int ng, int pf, int sf, Model* m);
         void                    run(void);
     
     private:
-        void                    sample(unsigned long n, double lnL);
-        PhylogeneticModel*      model;
+        void                    sample(int n, double lnL);
+        Model*      model;
         WriteTSV                w;
         std::string             tracerFileName;
         int                     numCycles;

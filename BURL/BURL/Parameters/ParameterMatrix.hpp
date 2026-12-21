@@ -5,21 +5,21 @@
 #include "Eigen/Dense"
 #include "Parameter.hpp"
 
-class PhylogeneticModel;
+class Model;
 
 class ParameterMatrix : public Parameter{
     public:
                                         ParameterMatrix(double prob, std::string n);
-        PhylogeneticModel*              getModel(void) { return model; }
+        Model*              getModel(void) { return model; }
         virtual const Eigen::MatrixXd&  getValue(void) = 0;
         virtual double                  lnProbability(void) = 0;
         virtual void                    print(void) = 0;
-        void                            setModel(PhylogeneticModel* p) { model = p; }
+        void                            setModel(Model* p) { model = p; }
         virtual double                  update(void) = 0;
         virtual void                    updateForAcceptance(void) = 0;
         virtual void                    updateForRejection(void) = 0;
     protected:
-        PhylogeneticModel*              model;
+        Model*              model;
 };
 
 #endif

@@ -2,15 +2,15 @@
 #define Parameter_hpp
 
 #include <string>
-class PhylogeneticModel;
-class MultivariateNormalPhylogeneticModel;
+class Model;
+class MultivariateNormalModel;
 
 
 class Parameter {
 
     public:
                             Parameter(void) = delete;
-                            Parameter(double prob, PhylogeneticModel* m, std::string n);
+                            Parameter(double prob, Model* m, std::string n);
                             Parameter(double prob, std::string n);
         virtual double      getAcceptanceRatio(void) = 0;
         virtual bool        getAdaptiveProposalActive(void) = 0;
@@ -27,7 +27,7 @@ class Parameter {
         
     protected:
         std::string         parmName;
-        PhylogeneticModel*  model;
+        Model*  model;
         double              proposalProbability;
         bool                adaptiveProposalActive;
         bool                parmPrintsToConsole;

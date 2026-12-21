@@ -1,13 +1,13 @@
 #include "ParameterIntraspecificMean.hpp"
 #include "ParameterIntraspecificVarianceGibbs.hpp"
-#include "PhylogeneticModel.hpp"
+#include "Model.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 
 #include <cmath>
 #include <iostream>
 
-ParameterIntraspecificMean::ParameterIntraspecificMean(double prob, std::string n, Eigen::MatrixXd* data, PhylogeneticModel* p) : Parameter(prob, n),
+ParameterIntraspecificMean::ParameterIntraspecificMean(double prob, std::string n, Eigen::MatrixXd* data, Model* p) : Parameter(prob, n),
     model(p),
     tipData(data),
     varianceCovariance(nullptr),

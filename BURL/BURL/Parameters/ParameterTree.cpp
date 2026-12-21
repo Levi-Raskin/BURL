@@ -3,7 +3,7 @@
 #include "Msg.hpp"
 #include "Node.hpp"
 #include "ParameterTree.hpp"
-#include "PhylogeneticModel.hpp"
+#include "Model.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 #include "Tree.hpp"

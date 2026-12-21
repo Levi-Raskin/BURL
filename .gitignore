@@ -21,3 +21,5 @@ testLog.txt
 *.tsv
 *.txt
 *.xcuserstate
+.DS_Store
+BURL/.DS_Store

@@ -3,7 +3,7 @@
 #include "MultivariateBrownianMotionV2.hpp"
 #include "Parameter.hpp"
 #include "ParameterTree.hpp"
-#include "PhylogeneticModel.hpp"
+#include "Model.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 #include "UserSettings.hpp"
@@ -12,7 +12,7 @@
 
 #define development
 
-MultivariateBrownianMotionV2::MultivariateBrownianMotionV2(void) : PhylogeneticModel(),
+MultivariateBrownianMotionV2::MultivariateBrownianMotionV2(void) : Model(),
     fixedTree(false),
     branchLengthsInstantiated(false),
     log2Pi(std::log(2.0 * M_PI)),

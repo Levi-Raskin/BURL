@@ -7,12 +7,12 @@
 #include "ThreadPool.hpp"
 #include "WriteTSV.hpp"
 
-class PhylogeneticModel;
+class Model;
 
 class MetropolisCoupledMcmc {
     public:
                                             MetropolisCoupledMcmc(void) = delete;
-                                            MetropolisCoupledMcmc(unsigned long ng, int pf, int sf, std::vector<PhylogeneticModel*> m);
+                                            MetropolisCoupledMcmc(unsigned long ng, int pf, int sf, std::vector<Model*> m);
         void                                run(void);
     
     private:
@@ -22,7 +22,7 @@ class MetropolisCoupledMcmc {
         void                                updateDeltaT(void);
         //objects ordered by memory footprint
         std::deque<bool>                    recentAcceptRej;
-        std::vector<PhylogeneticModel*>     models;
+        std::vector<Model*>     models;
         std::vector<double>                 currLnL;
         std::vector<double>                 newLnL;
         std::vector<double>                 currLnP;

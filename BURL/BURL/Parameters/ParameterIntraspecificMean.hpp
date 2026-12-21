@@ -8,12 +8,12 @@
 #include <vector>
 
 class ParameterIntraspecificVarianceGibbs;
-class PhylogeneticModel;
+class Model;
 
 class ParameterIntraspecificMean : public Parameter {
 
     public:
-                                                        ParameterIntraspecificMean(double prob, std::string n, Eigen::MatrixXd* data, PhylogeneticModel* p);
+                                                        ParameterIntraspecificMean(double prob, std::string n, Eigen::MatrixXd* data, Model* p);
         double                                          getAcceptanceRatio(void) {
                                                             if(recentAcceptRej.empty() == true)
                                                                 return 0.0;
@@ -50,7 +50,7 @@ class ParameterIntraspecificMean : public Parameter {
         std::vector<Eigen::VectorXd>                    mean;
         Eigen::MatrixXd                                 proposalCholLower;
         std::deque<bool>                                recentAcceptRej;
-        PhylogeneticModel*                              model;
+        Model*                              model;
         Eigen::MatrixXd*                                tipData;
         ParameterIntraspecificVarianceGibbs*            varianceCovariance;
         unsigned long                                   cachedVcvVersion;

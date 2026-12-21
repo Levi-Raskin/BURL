@@ -8,13 +8,13 @@
 #include <vector>
 
 class ParameterIntraspecificMean;
-class PhylogeneticModel;
+class Model;
 class RandomVariable;
 
 class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
 
     public:
-                                                        ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, PhylogeneticModel* p);
+                                                        ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, Model* p);
         double                                          getAcceptanceRatio(void) { return ((double)numAcceptances)/((double)(numAcceptances+numRejections)); }
         bool                                            getAdaptiveProposalActive(void);
         const Eigen::MatrixXd&                          getValue(void);
@@ -55,7 +55,7 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         Eigen::LLT<Eigen::MatrixXd>                     lltPsiN;
         Eigen::VectorXd                                 dataMean;
         Eigen::VectorXd                                 meanDiff;
-        PhylogeneticModel*                              model;
+        Model*                              model;
         ParameterIntraspecificMean*                     mean;
         Eigen::MatrixXd*                                tipData;
         unsigned long                                   version;

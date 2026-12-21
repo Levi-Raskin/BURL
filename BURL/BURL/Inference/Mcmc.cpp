@@ -1,6 +1,6 @@
 #include "Mcmc.hpp"
 #include "Msg.hpp"
-#include "PhylogeneticModel.hpp"
+#include "Model.hpp"
 #include "RandomVariable.hpp"
 #include "Tree.hpp"
 #include "UserSettings.hpp"
@@ -10,7 +10,7 @@
 #include <iostream>
 
 
-Mcmc::Mcmc(int ng, int pf, int sf, PhylogeneticModel* m) : numCycles(ng), printFrequency(pf), sampleFrequency(sf), model(m) {
+Mcmc::Mcmc(int ng, int pf, int sf, Model* m) : numCycles(ng), printFrequency(pf), sampleFrequency(sf), model(m) {
     UserSettings& settings = UserSettings::userSettings();
     tracerFileName = settings.getOutputFile() + "_Outfile.tsv";
     WriteTSV w();

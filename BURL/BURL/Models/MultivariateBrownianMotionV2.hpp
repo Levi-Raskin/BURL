@@ -10,9 +10,11 @@
 
 
 #include "Eigen/Dense"
-#include "Node.hpp"
-#include "PhylogeneticModel.hpp"
-#include "Tree.hpp"
+#include "Trees/Node.hpp"
+#include "Models/Model.hpp"
+#include "Models/MultivariateNormalPartition.hpp"
+#include "Trees/Tree.hpp"
+
 #include <map>
 #include <string>
 #include <vector>
@@ -23,7 +25,7 @@ class ParameterDouble;
 class ParameterMatrix;
 class ParameterTree;
 
-class MultivariateBrownianMotionV2 : public PhylogeneticModel{
+class MultivariateBrownianMotionV2 : public Model{
     public:
                                                                             MultivariateBrownianMotionV2();
                                                                            ~MultivariateBrownianMotionV2(void);
@@ -62,6 +64,8 @@ class MultivariateBrownianMotionV2 : public PhylogeneticModel{
         Eigen::MatrixXd                                                     psiN;
         Eigen::MatrixXd                                                     scratch;
         Eigen::VectorXd                                                     mu0;
+        
+        MultivariateNormalPartition*                                        contrastsPartition; // holds contrasts/calculates likelihood
         Eigen::MatrixXd*                                                    originalData;
         ParameterTree*                                                      treeParam;
         Node*                                                               root;

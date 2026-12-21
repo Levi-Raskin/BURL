@@ -1,6 +1,6 @@
 #include "MetropolisCoupledMcmc.hpp"
 #include "Msg.hpp"
-#include "PhylogeneticModel.hpp"
+#include "Model.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 #include "ThreadPool.hpp"
@@ -12,7 +12,7 @@
 #include <iomanip>
 #include <iostream>
 
-MetropolisCoupledMcmc::MetropolisCoupledMcmc(unsigned long ng, int pf, int sf, std::vector<PhylogeneticModel*> m) : numCycles(ng), printFrequency(pf),
+MetropolisCoupledMcmc::MetropolisCoupledMcmc(unsigned long ng, int pf, int sf, std::vector<Model*> m) : numCycles(ng), printFrequency(pf),
     sampleFrequency(sf),
     models(m),
     numModels(models.size()),
@@ -45,7 +45,7 @@ void MetropolisCoupledMcmc::run(void) {
     RandomVariable& rng = RandomVariable::randomVariableInstance();
     
     int idx = 0;
-    for(PhylogeneticModel* m : models){
+    for(Model* m : models){
         currLnL.push_back(m->lnLikelihood());
         currLnP.push_back(m->lnPriorProbability());
         indices.push_back(idx);
