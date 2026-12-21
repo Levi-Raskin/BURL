@@ -10,10 +10,9 @@
 #include <iostream>
 
 
-Mcmc::Mcmc(int ng, int pf, int sf, Model* m) : numCycles(ng), printFrequency(pf), sampleFrequency(sf), model(m) {
+Mcmc::Mcmc(int ng, int pf, int sf, Model* m) : model(m), numCycles(ng), printFrequency(pf), sampleFrequency(sf) {
     UserSettings& settings = UserSettings::userSettings();
     tracerFileName = settings.getOutputFile() + "_Outfile.tsv";
-    WriteTSV w();
 }
 
 void Mcmc::run(void) {
@@ -22,10 +21,7 @@ void Mcmc::run(void) {
     double curLnL = model->lnLikelihood();
     double curLnP = model->lnPriorProbability();
 
-    if(numCycles >= std::numeric_limits<unsigned long>::max())
-        Msg::error("numCycles requested in greater than largest possible value");
-
-    for (unsigned long n=1; n<=numCycles; n++) {
+    for (int n = 1; n <= numCycles; n++) {
         double lnProposalRatio = model->update();
         double newLnL = model->lnLikelihood();
         double lnLikelihoodRatio = newLnL - curLnL;

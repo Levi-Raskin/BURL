@@ -34,6 +34,8 @@ class SimulateData{
         Eigen::MatrixXi                         tipMeanInCredInt;   // ntips   × ntraits
         std::vector<Eigen::MatrixXi>            tipVCVInCredInt;    // ntips   × ntraits × ntraits
         Eigen::VectorXi                         imputedInCredInt;   // nimp
+        int                                     omegaInCredInt;     // replicates whose true omega was in its credible interval
+        int                                     tipOmegaInCredInt;  // (replicate, tip) pairs whose true omega_i was in its credible interval
         
         std::vector<double>                     evoVCVRepCoverage;
         std::vector<double>                     tipVCVRepCoverage;
@@ -43,15 +45,17 @@ class SimulateData{
         
         //prior parameters
         double                                  priorDOF;
-        Eigen::MatrixXd                         psi;
+        Eigen::MatrixXd                         psi;                // base scale matrix; the evolutionary VCV has scale sampledOmega * psi, tip i's VCV has scale omega_i * psi
         
         //simulated parameters
         Eigen::MatrixXd                         data;
         std::vector<std::string>                rownames;
         Eigen::MatrixXd                         sampledEvoVCV;
+        double                                  sampledOmega;       // hyper-prior draw that scaled sampledEvoVCV's prior
         Tree*                                   tree;
         std::map<std::string, Eigen::VectorXd>  trueTipMeans;
         std::map<std::string, Eigen::MatrixXd>  trueTipVCVs;
+        std::map<std::string, double>           trueTipOmegas;      // omega_i, the hyper-prior draw that scaled each tip VCV's prior
         std::map<std::string, int>              tipNameToIndex;
         std::vector<std::string>                tipNames;
         std::map<std::pair<int, int>, double>   trueMissingValues;

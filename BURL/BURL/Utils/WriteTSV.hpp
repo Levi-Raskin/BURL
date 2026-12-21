@@ -12,12 +12,12 @@ class WriteTSV{
                                     WriteTSV(void);
                                     WriteTSV(std::string filepath, bool overwrite);
                                    ~WriteTSV(void);
-        void                        addColumnNamesTSV(std::vector<std::string> cn);
-        void                        addRownamesTSV(std::vector<std::string> rn);
+        void                        addColumnNamesTSV(const std::vector<std::string>& cn);
+        void                        addRownamesTSV(const std::vector<std::string>& rn);
         void                        addFilepath(std::string fp, bool overwrite);
         void                        appendDataTSV(Eigen::MatrixXd x);
-        void                        appendDataTSV(std::vector<double> data);
-        void                        appendDataTSV(std::vector<std::string> data);
+        void                        appendDataTSV(const std::vector<double>& data);
+        void                        appendDataTSV(const std::vector<std::string>& data);
         void                        appendDataTSV(std::string data);
         void                        closeTSV(void);
         void                        setRNFlag(bool b) { rnFlag = b;}
@@ -25,7 +25,8 @@ class WriteTSV{
     private:
         std::fstream                fout;
         int                         numCols;
-        int                         numRows;
+        int                         numRows;     // all lines written (header + data)
+        int                         dataRows;    // data lines only; indexes rownames
         std::string                 filepath;
         std::vector<std::string>    rownames;
         bool                        rnFlag;

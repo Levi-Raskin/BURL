@@ -24,59 +24,73 @@ class ParameterDouble;
 class ParameterMatrix;
 class ParameterTree;
 
+/* Multivariate Brownian motion on a fixed tree, evaluated with independent contrasts.
+ *
+ *   Sigma | omega ~ InverseWishart(omega * psiBase, dof),   dof = numberOfTraits + 2
+ *   omega         ~ Gamma(omegaPriorShape, rate = omegaPriorRate) */
 class MultivariateBrownianMotionV2 : public Model{
     public:
                                                                             MultivariateBrownianMotionV2();
                                                                            ~MultivariateBrownianMotionV2(void);
-        void                                                                addData(std::vector<std::string> rn, Eigen::MatrixXd* data);
-        std::vector<std::string>                                            getParameterNames(void);
-        std::vector<double>                                                 getParameterString(void);
-        double                                                              lnLikelihood(void);
-        double                                                              lnPriorProbability(void);
-        void                                                                print(void);
-        void                                                                setTree(Tree* t);
-        double                                                              update(void);
-        void                                                                updateForAcceptance(void);
-        void                                                                updateForRejection(void);
+        void                                                                addData(const std::vector<std::string>& rn, Eigen::MatrixXd* data, const Tree& tree);
+        std::vector<std::string>                                            getParameterNames(void) override;
+        std::vector<double>                                                 getParameterString(void) override;
+        double                                                              lnLikelihood(void) override;
+        double                                                              lnPriorProbability(void) override;
+        void                                                                print(void) override;
+        double                                                              update(void) override;
+        void                                                                updateForAcceptance(void) override;
+        void                                                                updateForRejection(void) override;
+
+        // Hyper-prior on the inverse Wishart scale: omega ~ Gamma(shape a, rate b)
+        static constexpr double                                             omegaPriorShape = 1.0;
+        static constexpr double                                             omegaPriorRate  = 1.0;
 
     protected:
         //functions
         void                                                                instantiateIndependentContrasts(void);
-        void                                                                normalizeProposalProbability(void);
-        void                                                                populateObservedData();
-        void                                                                updateOmega(void); // draw from the posterior distribution for Psi scale
-        void                                                                updateVarianceCovarianceMatrix(void);
+        void                                                                populateObservedData(void);
+        void                                                                refreshEvoFactorization(void);   // evoChol and evoLogDet from varianceCovarianceMatrix
+        void                                                                setOmega(double w);              // sets omega and everything derived from it
+        void                                                                updateOmega(const Eigen::MatrixXd& sigmaCholLower); // Gibbs draw of omega | Sigma
+        void                                                                updateVarianceCovarianceMatrix(void);               // Gibbs draw of Sigma | omega, contrasts
         
         // Tip data
         // indexed rowise by tip index-- tip 0 corresponds to row 0 etc.
         std::vector<Eigen::VectorXd>                                        nodeVals;
-        Eigen::MatrixXd                                                     contrasts;
-        int                                                                 numContrasts;
         std::vector<std::pair<int, double>>                                 modifiedBranches;
         std::vector<double>                                                 branchLength;
         std::vector<std::string>                                            originalDataRownames;
         std::vector<Node*>                                                  dpseq;
-        std::vector<Node*>                                                  nDesc;
+        Eigen::MatrixXd                                                     contrasts;
         Eigen::MatrixXd                                                     tipData;
         Eigen::MatrixXd                                                     contrastScatterMatrix;
         Eigen::MatrixXd                                                     varianceCovarianceMatrix;
-        Eigen::MatrixXd                                                     psi;
+        Eigen::MatrixXd                                                     evoChol;            // lower Cholesky factor of varianceCovarianceMatrix
+        Eigen::MatrixXd                                                     psiBase;            // constant base scale matrix
+        Eigen::MatrixXd                                                     psiBaseCholLower;
+        Eigen::MatrixXd                                                     psiCholLower;       // lower Cholesky factor of omega * psiBase
         Eigen::MatrixXd                                                     psiN;
+        Eigen::MatrixXd                                                     psiNCholLower;
+        Eigen::MatrixXd                                                     bartlett;
+        Eigen::MatrixXd                                                     sigmaScratch;
+        Eigen::MatrixXd                                                     omegaScratch;
+        Eigen::MatrixXd                                                     lnPScratch;
         Eigen::MatrixXd                                                     scratch;
-        Eigen::VectorXd                                                     mu0;
+        Eigen::LLT<Eigen::MatrixXd>                                         lltEvo;
+        Eigen::LLT<Eigen::MatrixXd>                                         lltPsiN;
         Eigen::MatrixXd*                                                    originalData;
         ParameterTree*                                                      treeParam;
         Node*                                                               root;
         double                                                              cachedLnL;
         double                                                              cachedLnP;
-        bool                                                                branchLengthsInstantiated;
-        bool                                                                fixedTree;
         double                                                              dof;
-        double                                                              dofN;
-        double                                                              lambda;
-        double                                                              lambdaN;
         double                                                              log2Pi;
-        double                                                              omega; // hyperprior on VCV scale 
+        double                                                              omega;
+        double                                                              lnIWnormConstBase;  // normalizing constant for scale psiBase
+        double                                                              lnIWnormConst;      // normalizing constant for scale omega * psiBase
+        double                                                              evoLogDet;
+        int                                                                 numContrasts;
         int                                                                 numberOfInternalNodes;
         int                                                                 numberOfNodes;
         int                                                                 numberOfTips;

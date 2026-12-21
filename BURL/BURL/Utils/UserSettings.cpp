@@ -1,3 +1,6 @@
+#include <algorithm>
+#include <cctype>
+#include <iomanip>
 #include <iostream>
 #include <fstream>
 #include <set>
@@ -34,6 +37,12 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     meansUseGibbs = true;
     dimorphism = false;
     coverageCheck = false;
+    runk = false;
+    numReps = 1;
+    numTips = 0;
+    numTraits = 0;
+    numImp = 0;
+    numObs = 0;
 
     std::vector<std::string> arguments;
     for (int i = 0; i < argc; i++)
@@ -201,10 +210,26 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         numThreads = 1;
     }
 
-    if (inputFile.empty())
-        Msg::warning("No input file specified (-i). Use -help for usage.");
     if (outputFile.empty())
-        Msg::warning("No output file specified (-o). Use -help for usage.");
+        Msg::error("No output file specified (-o). Use -help for usage.");
+
+    if (coverageCheck == true) {
+        if (numTips < 3)
+            Msg::error("Coverage check requires -ntips >= 3. Use -help for usage.");
+        if (numTraits < 1)
+            Msg::error("Coverage check requires -ntraits >= 1. Use -help for usage.");
+        if (numObs < 1)
+            Msg::error("Coverage check requires -nobs >= 1. Use -help for usage.");
+        if (numReps < 1)
+            Msg::error("Coverage check requires -nreps >= 1. Use -help for usage.");
+        if (numImp < 0)
+            Msg::error("Coverage check requires -nimp >= 0. Use -help for usage.");
+    } else {
+        if (inputFile.empty())
+            Msg::error("No input file specified (-i). Use -help for usage.");
+        if (inputTree.empty())
+            Msg::error("No input tree file specified (-it). Use -help for usage.");
+    }
 
 }
 
@@ -241,10 +266,12 @@ void UserSettings::printHelp(void){
 }
 
 void UserSettings::writeLog(void){
+    // log file = output file name with any trailing ".tsv" removed, plus "Log.txt"
     const std::string tsv = ".tsv";
-    const std::string txt = "Log.txt";
-    logFile = outputFile;
-    logFile.replace(outputFile.size() - tsv.size(), tsv.size(), txt);
+    std::string stem = outputFile;
+    if (stem.size() >= tsv.size() && stem.compare(stem.size() - tsv.size(), tsv.size(), tsv) == 0)
+        stem.erase(stem.size() - tsv.size());
+    logFile = stem + "Log.txt";
     
     std::ofstream log(logFile);
     if (!log.is_open())

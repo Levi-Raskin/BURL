@@ -13,38 +13,38 @@
 #include "Tree.hpp"
 #include "UserSettings.hpp"
 
+#include <cmath>
 #include <iostream>
 #include <limits>
+#include <map>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
-#define development
-
-BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat) : MultivariateBrownianMotionV2(),
+BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat) : MultivariateBrownianMotionV2(),
     updatedTipModel(nullptr),
-    fixedTree(*backbone),
     sweepRemaining(0),
     lastMove(MOVE_EVO_VCV),
     jointVcvProbability(0.25),
     jointMeanProbability(0.25),
     tipMoveProbability(0.25),
-    evoLogDet(0.0),
     evoLogDetSaved(0.0),
-    treeLnP(0.0),
-    lnIWnormConst(0.0),
+    omegaSaved(1.0),
     evoLnLCached(0.0),
     evoLnLAccepted(0.0),
     evoLnPCached(0.0),
     evoLnPAccepted(0.0),
     evoLnLDirty(true),
     evoLnPDirty(true),
+    evoVcvInverseValid(false),
     tipMeanMoved(false),
     updateTipsOn(true),
     savedTipIdx(-1){
 
     UserSettings& settings = UserSettings::userSettings();
 
-    fixedTree = Tree(*backbone);
+    // working copy of the tree; tips without data are dropped from it
+    Tree fixedTree(*backbone);
 
     // First pass: identify tips to drop
     std::vector<std::string> toDrop;
@@ -73,6 +73,9 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
     fixedTree.reindexNodes();
     fixedTree.initializeDownPassSequence();
 
+    if(fixedTree.getNumTaxa() < 3)
+        Msg::error("BURL needs at least 3 taxa that are in both the tree and the data; found " + std::to_string(fixedTree.getNumTaxa()));
+
     std::unordered_map<std::string, int> nodeIdxByName;
     for(Node* n : fixedTree.getDownPassSequence()){
         if(n->getIsTip()){
@@ -86,22 +89,27 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
     }
 
     //----------Data wrangling-------//
-    std::map<std::string, Eigen::MatrixXd> tipMatrices;
-    for(int i = 0; i < datRN.size(); i++){
-        std::string taxName = datRN[i];
-        Eigen::MatrixXd datRow = dat->row(i);
-        if (tipMatrices.find(taxName) == tipMatrices.end()) {
-            tipMatrices.insert({taxName, datRow});
-        } else {
-            Eigen::MatrixXd& tipDat = tipMatrices[taxName];
-            tipDat.conservativeResize(tipDat.rows() + 1, Eigen::NoChange);
-            tipDat.row(tipDat.rows() - 1) = datRow;
-        }
-    }
+    // group the rows of the data by taxon, then build each taxon's matrix at its final size
+    std::map<std::string, std::vector<int>> rowsByTaxon;
+    for(int i = 0; i < (int)datRN.size(); i++)
+        rowsByTaxon[datRN[i]].push_back(i);
 
-    if(settings.getLogTransformData() == true)
-        for(auto& s : tipMatrices)
-            s.second = s.second.array().log();
+    const bool logTransform = settings.getLogTransformData();
+    std::map<std::string, Eigen::MatrixXd> tipMatrices;
+    for(const auto& [taxName, rows] : rowsByTaxon){
+        Eigen::MatrixXd tipDat((int)rows.size(), (int)dat->cols());
+        for(int r = 0; r < (int)rows.size(); r++)
+            tipDat.row(r) = dat->row(rows[r]);
+
+        if(logTransform == true){
+            for(int r = 0; r < tipDat.rows(); r++)
+                for(int c = 0; c < tipDat.cols(); c++)
+                    if(std::isnan(tipDat(r, c)) == false && tipDat(r, c) <= 0.0)
+                        Msg::error("Log-transform requested, but " + taxName + " has a non-positive value (" + std::to_string(tipDat(r, c)) + ") in trait " + std::to_string(c));
+            tipDat = tipDat.array().log();
+        }
+        tipMatrices.emplace(taxName, std::move(tipDat));
+    }
 
     tipNames.reserve(tipMatrices.size());
     tipModels.reserve(tipMatrices.size());
@@ -129,8 +137,7 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
         tipMeansConcat.row(idx) = tipModels[idx]->getTipMean();
 
     //mvBM set up
-    MultivariateBrownianMotionV2::addData(tipNames, &tipMeansConcat);
-    MultivariateBrownianMotionV2::setTree(&fixedTree);
+    MultivariateBrownianMotionV2::addData(tipNames, &tipMeansConcat, fixedTree);
 
     if((int)tipModels.size() != fixedTree.getNumTaxa())
         Msg::error("diff # of tip models instantiated from taxa");
@@ -170,16 +177,9 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
         jointMeanProbability = 1.0 / 3.0;
     }
 
-    // Buffers and constants for the evolutionary layer.
-    evoChol.resize(numberOfTraits, numberOfTraits);
+    // Buffers for the saved evolutionary state (restored if a move is rejected).
     evoCholSaved.resize(numberOfTraits, numberOfTraits);
     evoVcvSaved.resize(numberOfTraits, numberOfTraits);
-    evoBartlett.resize(numberOfTraits, numberOfTraits);
-    evoScratch.resize(numberOfTraits, numberOfTraits);
-    evoPsiNCholLower.resize(numberOfTraits, numberOfTraits);
-    lnPScratch.resize(numberOfTraits, numberOfTraits);
-    psiCholLower  = psi.llt().matrixL();
-    lnIWnormConst = Probability::InverseWishart::lnNormalizingConstant(psi, dof);
 
     // Buffers for the mean full conditional.
     evoVcvInverse.resize(numberOfTraits, numberOfTraits);
@@ -192,21 +192,18 @@ BURL::BURL(Tree* backbone, std::vector<std::string> datRN, Eigen::MatrixXd* dat)
 
     updatedParameter = nullptr;
 
-    MultivariateBrownianMotionV2::instantiateIndependentContrasts();
-
     buildPhylogeneticPrecision();
 
-    refreshEvoFactorization();
-    treeLnP        = treeParam->lnProbability();
-    evoLnLCached   = evoLnLikelihood();
+    evoLnLCached   = MultivariateBrownianMotionV2::lnLikelihood();
     evoLnLAccepted = evoLnLCached;
-    evoLnPCached   = evoLnPriorProbability();
+    evoLnPCached   = MultivariateBrownianMotionV2::lnPriorProbability();
     evoLnPAccepted = evoLnPCached;
     evoLnLDirty    = false;
     evoLnPDirty    = false;
     evoVcvSaved    = varianceCovarianceMatrix;
     evoCholSaved   = evoChol;
     evoLogDetSaved = evoLogDet;
+    omegaSaved     = omega;
 }
 
 BURL::~BURL(void){
@@ -243,63 +240,29 @@ void BURL::print(void){
 
 // ------- log likelihood ------- //
 double BURL::lnLikelihood(void){
-
-    #ifdef development
-    double lnl = 0.0;
-    
     if(evoLnLDirty == true){
         evoLnLCached = MultivariateBrownianMotionV2::lnLikelihood();
         evoLnLDirty  = false;
     }
-    
-    lnl += evoLnLCached;
 
+    double lnl = evoLnLCached;
     for(TipModelInterface* t : tipModels)
         lnl += t->lnLikelihood();
     return lnl;
-    
-    #else
-    
-    if(evoLnLDirty == true){
-        evoLnLCached = evoLnLikelihood();
-        evoLnLDirty  = false;
-    }
-    
-    lnl += evoLnLCached;
-
-    for(TipModelInterface* t : tipModels)
-        lnl += t->lnLikelihood();
-    return lnl;
-    
-    #endif
-}
-
-double BURL::evoLnLikelihood(void){
-    scratch.leftCols(numContrasts) = contrasts.leftCols(numContrasts);
-    evoChol.triangularView<Eigen::Lower>().solveInPlace(scratch.leftCols(numContrasts));
-    const double traceSum = scratch.leftCols(numContrasts).squaredNorm();
-
-    cachedLnL = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + evoLogDet) - 0.5 * traceSum;
-    return cachedLnL;
 }
 
 // ------- log prior ------- //
 
 double BURL::lnPriorProbability(void){
     if(evoLnPDirty == true){
-        evoLnPCached = evoLnPriorProbability();
+        evoLnPCached = MultivariateBrownianMotionV2::lnPriorProbability();
         evoLnPDirty  = false;
     }
-    double lnp = evoLnPCached;
 
+    double lnp = evoLnPCached;
     for(TipModelInterface* t : tipModels)
         lnp += t->lnPriorProbability();
     return lnp;
-}
-
-double BURL::evoLnPriorProbability(void){
-    cachedLnP = treeLnP + Probability::InverseWishart::lnPdfFromCholesky(evoChol, evoLogDet, psiCholLower, dof, lnIWnormConst, lnPScratch);
-    return cachedLnP;
 }
 
 #pragma mark - Proposal mechanisms
@@ -403,6 +366,8 @@ void BURL::updateForRejection(void){
             varianceCovarianceMatrix = evoVcvSaved;
             evoChol      = evoCholSaved;
             evoLogDet    = evoLogDetSaved;
+            setOmega(omegaSaved);
+            evoVcvInverseValid = false;
             evoLnLCached = evoLnLAccepted;
             evoLnPCached = evoLnPAccepted;
             evoLnLDirty  = false;
@@ -476,32 +441,15 @@ void BURL::buildPhylogeneticPrecision(void){
 // ------- evolutionary VCV ------- //
 
 void BURL::drawEvolutionaryVcv(void){
-    RandomVariable& rng = RandomVariable::randomVariableInstance();
-
     evoVcvSaved    = varianceCovarianceMatrix;
     evoCholSaved   = evoChol;
     evoLogDetSaved = evoLogDet;
+    omegaSaved     = omega;
 
-    contrastScatterMatrix.setZero();
-    contrastScatterMatrix.selfadjointView<Eigen::Lower>().rankUpdate(contrasts.leftCols(numContrasts));
-    psiN = contrastScatterMatrix.selfadjointView<Eigen::Lower>();
-    psiN += psi;
-
-    lltEvoPsiN.compute(psiN);
-    if(lltEvoPsiN.info() != Eigen::Success)
-        Msg::error("posterior scale matrix for the evolutionary VCV is not positive definite");
-    evoPsiNCholLower = lltEvoPsiN.matrixL();
-
-    Probability::InverseWishart::bartlettFactor(&rng, evoBartlett, dof + numContrasts);
-    Probability::InverseWishart::rvFromBartlett(varianceCovarianceMatrix, evoScratch, evoPsiNCholLower, evoBartlett);
-
-    refreshEvoFactorization();
-}
-
-void BURL::refreshEvoFactorization(void){
-    lltEvo.compute(varianceCovarianceMatrix);
-    evoChol   = lltEvo.matrixL();
-    evoLogDet = 2.0 * evoChol.diagonal().array().log().sum();
+    // one Gibbs scan: Sigma | omega, contrasts (also refreshes evoChol and evoLogDet), then omega | Sigma
+    updateVarianceCovarianceMatrix();
+    updateOmega(evoChol);
+    evoVcvInverseValid = false;
 }
 
 // ------- intraspecific VCVs ------- //
@@ -522,9 +470,12 @@ double BURL::jointVarianceSweep(void){
 double BURL::jointMeanSweep(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
 
-    evoVcvInverse.setIdentity();
-    evoChol.triangularView<Eigen::Lower>().solveInPlace(evoVcvInverse);
-    evoChol.transpose().triangularView<Eigen::Upper>().solveInPlace(evoVcvInverse);
+    if(evoVcvInverseValid == false){
+        evoVcvInverse.setIdentity();
+        evoChol.triangularView<Eigen::Lower>().solveInPlace(evoVcvInverse);
+        evoChol.transpose().triangularView<Eigen::Upper>().solveInPlace(evoVcvInverse);
+        evoVcvInverseValid = true;
+    }
 
     for(int k = 0; k < (int)updatableTips.size(); k++){
         TipModelInterface* tip = updatableTips[k];
@@ -532,11 +483,7 @@ double BURL::jointMeanSweep(void){
         const double nObs    = (double)tip->getNumObservations();
 
         // ---- data half: n Sigma^-1 and n Sigma^-1 ybar -------------------
-        meanDataPrecision.setIdentity();
-        const Eigen::MatrixXd& L = tip->getVarianceCholeskyLower();
-        L.triangularView<Eigen::Lower>().solveInPlace(meanDataPrecision);
-        L.transpose().triangularView<Eigen::Upper>().solveInPlace(meanDataPrecision);
-        meanDataPrecision *= nObs;
+        meanDataPrecision = nObs * tip->getVarianceInverse();
 
         meanPrecision     = meanDataPrecision;
         meanRhs.noalias() = meanDataPrecision * tip->getDataMean();

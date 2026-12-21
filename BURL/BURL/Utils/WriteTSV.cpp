@@ -6,10 +6,11 @@
 #include <fstream>
 #include <iostream>
 
-WriteTSV::WriteTSV(void){
+WriteTSV::WriteTSV(void) : numCols(0), numRows(0), dataRows(0), rnFlag(false){
 }
 
-WriteTSV::WriteTSV(std::string filepath, bool overwrite) : filepath(filepath), numRows(0), numCols(0), rnFlag(false){
+WriteTSV::WriteTSV(std::string filepath, bool overwrite)
+    : numCols(0), numRows(0), dataRows(0), filepath(filepath), rnFlag(false){
     if(overwrite == true)
         std::remove(filepath.c_str());
     fout.open(filepath, std::ios::out | std::ios::app);
@@ -19,7 +20,7 @@ WriteTSV::~WriteTSV(void){
     fout.close();
 }
 
-void WriteTSV::addColumnNamesTSV(std::vector<std::string> cn){
+void WriteTSV::addColumnNamesTSV(const std::vector<std::string>& cn){
     if(numRows == 0){
         for(int i = 0; i < cn.size(); i++){
             if(i < (cn.size() - 1))
@@ -44,13 +45,14 @@ void WriteTSV::addFilepath(std::string fp, bool overwrite){
         std::remove(filepath.c_str());
     fout.open(filepath, std::ios::out | std::ios::app);
     numRows = 0;
+    dataRows = 0;
     numCols = 0;
     rnFlag = false;
     if (!fout.is_open())
         Msg::error("File stream is not open: " + filepath);
 }
 
-void WriteTSV::addRownamesTSV(std::vector<std::string> rn){
+void WriteTSV::addRownamesTSV(const std::vector<std::string>& rn){
     rownames = rn;
     rnFlag = true;
 }
@@ -69,67 +71,53 @@ void WriteTSV::appendDataTSV(Eigen::MatrixXd x){
     }
 }
 
-void WriteTSV::appendDataTSV(std::vector<double> data){
+void WriteTSV::appendDataTSV(const std::vector<double>& data){
     if (!fout.is_open())
         Msg::error("Attempting to write to TSV file before opening it.");
 
-    if(rnFlag == false){
-        for(int i = 0; i < data.size(); i++){
-        if(i < (data.size()-1))
-            fout << data[i] << "\t";
-        else
-            fout << data[i];
-        }
-        fout << "\n";
-        numRows++;
-    }else{
-        if (numRows >= rownames.size())
+    int n = (int)data.size();
+    if(rnFlag){
+        if (dataRows >= (int)rownames.size())
             Msg::error("Not enough row names provided");
-        fout << rownames[numRows] << "\t";
-        for(int i = 0; i < data.size(); i++){
-        if(i < (data.size()-1))
-            fout << data[i] << "\t";
-        else
-            fout << data[i];
-        }
-        fout << "\n";
-        numRows++;
+        fout << rownames[dataRows] << "\t";
     }
+    for(int i = 0; i < n; i++){
+        if(i > 0)
+            fout << "\t";
+        fout << data[i];
+    }
+    fout << "\n";
+    numRows++;
+    dataRows++;
     fout.flush();
 }
 
-void WriteTSV::appendDataTSV(std::vector<std::string> data){
+void WriteTSV::appendDataTSV(const std::vector<std::string>& data){
     if (!fout.is_open())
         Msg::error("Attempting to write to TSV file before opening it.");
-    if(rnFlag == false){
-        for(int i = 0; i < data.size(); i++){
-        if(i < (data.size()-1))
-            fout << data[i] << "\t";
-        else
-            fout << data[i];
-        }
-        fout << "\n";
-        numRows++;
-    }else{
-        if (numRows >= rownames.size())
+
+    if(rnFlag){
+        if (dataRows >= (int)rownames.size())
             Msg::error("Not enough row names provided");
-        fout << rownames[numRows] << "\t";
-        for(int i = 0; i < data.size(); i++){
-        if(i < (data.size()-1))
-            fout << data[i] << "\t";
-        else
-            fout << data[i];
-        }
-        fout << "\n";
-        numRows++;
+        fout << rownames[dataRows] << "\t";
     }
+    for(size_t i = 0; i < data.size(); i++){
+        if(i > 0)
+            fout << "\t";
+        fout << data[i];
+    }
+    fout << "\n";
+    numRows++;
+    dataRows++;
     fout.flush();
 }
 
 void WriteTSV::appendDataTSV(std::string data){
-    fout << data;
-    fout << "\n";
+    if (!fout.is_open())
+        Msg::error("Attempting to write to TSV file before opening it.");
+    fout << data << "\n";
     numRows++;
+    dataRows++;
     fout.flush();
 }
 

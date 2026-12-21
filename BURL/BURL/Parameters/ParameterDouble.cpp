@@ -3,6 +3,7 @@
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -48,11 +49,11 @@ double ParameterDouble::updateAdaptive(int numGen, double targetR){
     
     RandomVariable& rng = RandomVariable::randomVariableInstance();
     
-    double acceptRej = 0.0;
-    for(bool b : recentAcceptRej)
-        if(b == true)
-            acceptRej++;
-    acceptRej /= recentAcceptRej.size();
+    // with no history yet, report the target rate so that no adaptation is triggered
+    double acceptRej = targetR;
+    if(recentAcceptRej.empty() == false){
+        acceptRej = (double)std::count(recentAcceptRej.begin(), recentAcceptRej.end(), true) / (double)recentAcceptRej.size();
+    }
     
     if((numRejections + numAcceptances) % 100 ==0 && ((numRejections + numAcceptances) < numGen)){
             if(acceptRej < targetR - 0.2)

@@ -8,9 +8,19 @@
 #include "RandomVariable.hpp"
 #include "Tree.hpp"
 
-ParameterTree::ParameterTree(double prob, std::vector<std::string> taxonNames, double lam) :  Parameter(prob, "Tree"), lambda(lam), numRejections(0), numAcceptances(0), useCachedLnP(false){
+ParameterTree::ParameterTree(double prob, std::vector<std::string> taxonNames, double lam) :  Parameter(prob, "Tree"), lambda(lam), cachedLnP(0.0), useCachedLnP(false), numAcceptances(0), numRejections(0){
     trees[0] = new Tree(taxonNames, lambda);
     trees[1] = new Tree(*trees[0]);
+}
+
+ParameterTree::ParameterTree(double prob, const Tree& t, double lam) :  Parameter(prob, "Tree"), lambda(lam), cachedLnP(0.0), useCachedLnP(false), numAcceptances(0), numRejections(0){
+    trees[0] = new Tree(t);
+    trees[1] = new Tree(*trees[0]);
+}
+
+ParameterTree::~ParameterTree(void){
+    delete trees[0];
+    delete trees[1];
 }
 
 double ParameterTree::lnProbability(void) {
@@ -33,13 +43,6 @@ double ParameterTree::lnProbability(void) {
 void ParameterTree::print(void) {
 
     trees[0]->print();
-}
-
-void ParameterTree::setTree(Tree* t){
-    delete trees[0];
-    delete trees[1];
-    trees[0] = new Tree(*t);
-    trees[1] = trees[0];
 }
 
 double ParameterTree::update(void) {

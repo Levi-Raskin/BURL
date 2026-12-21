@@ -6,6 +6,7 @@
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 
+#include <cmath>
 #include <iostream>
 #include <limits>
 
@@ -14,22 +15,27 @@ ParameterIntraspecificVarianceGibbs::ParameterIntraspecificVarianceGibbs(double 
     mean(nullptr),
     tipData(data),
     version(0),
+    inverseVersion(std::numeric_limits<unsigned long>::max()),
     cachedlnP(-std::numeric_limits<double>::infinity()),
+    omega(1.0),
+    savedOmega(1.0),
     useCachedLnP(false),
     dataMomentsDirty(true),
     numAcceptances(0),
     numRejections(0),
     numtraits((int)data->cols()),
     nObs((int)data->rows()){
+    
+    RandomVariable& rng = RandomVariable::randomVariableInstance();
 
     dof  = numtraits + 2; //such that the mean is the scale matrix
     dofN = dof + nObs;    //degrees of freedom of the full conditional; constant
 
-    psi = Eigen::MatrixXd::Identity(numtraits, numtraits);
-
-    // Constant pieces of the IW prior, computed once instead of once per call
-    psiCholLower  = psi.llt().matrixL();
-    lnIWnormConst = Probability::InverseWishart::lnNormalizingConstant(psi, dof);
+    // Sigma_i | omega_i ~ IW(omega_i * psiBase, dof), omega_i ~ Gamma(a, b).
+    // The constant pieces of the IW prior are computed once; setOmega rescales them.
+    psiBase           = Eigen::MatrixXd::Identity(numtraits, numtraits);
+    psiBaseCholLower  = psiBase.llt().matrixL();
+    lnIWnormConstBase = Probability::InverseWishart::lnNormalizingConstant(psiBase, dof);
 
     centered.resize(nObs, numtraits);
     centeredScatter.resize(numtraits, numtraits);
@@ -42,6 +48,9 @@ ParameterIntraspecificVarianceGibbs::ParameterIntraspecificVarianceGibbs(double 
     lnPScratch.resize(numtraits, numtraits);
     dataMean.resize(numtraits);
     meanDiff.resize(numtraits);
+    
+    setOmega(Probability::Gamma::rv(&rng, omegaPriorShape, omegaPriorRate)); // start from a draw of the hyper-prior
+    savedOmega = omega;
 
     refreshDataMoments();
     Eigen::MatrixXd start = (psi + centeredScatter) / (dofN - numtraits - 1.0);
@@ -62,9 +71,10 @@ const Eigen::MatrixXd& ParameterIntraspecificVarianceGibbs::getValue(void) {
 }
 
 double ParameterIntraspecificVarianceGibbs::lnProbability(void){
-    //prior probability of sigma
+    // ln p(Sigma | omega) + ln p(omega)
     if(useCachedLnP == false){
-        cachedlnP = Probability::InverseWishart::lnPdfFromCholesky(cholLower, logDet, psiCholLower, dof, lnIWnormConst, lnPScratch);
+        cachedlnP = Probability::InverseWishart::lnPdfFromCholesky(cholLower, logDet, psiCholLower, dof, lnIWnormConst, lnPScratch)
+                  + Probability::Gamma::lnPdf(omegaPriorShape, omegaPriorRate, omega);
         useCachedLnP = true;
     }
     return cachedlnP;
@@ -101,8 +111,44 @@ void ParameterIntraspecificVarianceGibbs::completeGibbsDraw(void){
     Probability::InverseWishart::rvFromBartlett(value[0], scratchMat, psiNCholLower, bartlett);
 
     refreshFactorization();
-    useCachedLnP = false;
+    updateOmega(cholLower);     // omega | Sigma, completing the Gibbs scan (also invalidates the cached prior)
     version++;
+}
+
+void ParameterIntraspecificVarianceGibbs::setOmega(double w){
+    if(!(w > 0.0) || !std::isfinite(w))
+        Msg::error("omega must be positive and finite for " + parmName);
+
+    // psi = omega * psiBase, so chol(psi) = sqrt(omega) chol(psiBase) and ln|psi| = ln|psiBase| + p ln(omega);
+    // the IW normalizing constant contains (dof / 2) ln|psi|
+    omega         = w;
+    psi           = omega * psiBase;
+    psiCholLower  = std::sqrt(omega) * psiBaseCholLower;
+    lnIWnormConst = lnIWnormConstBase + 0.5 * dof * numtraits * std::log(omega);
+    useCachedLnP  = false;
+}
+
+void ParameterIntraspecificVarianceGibbs::updateOmega(const Eigen::MatrixXd& sigmaCholLower){
+    RandomVariable& rng = RandomVariable::randomVariableInstance();
+
+    // omega | Sigma ~ Gamma(shape = a + dof * p / 2, rate = b + tr(psiBase Sigma^-1) / 2)
+    // with tr(psiBase Sigma^-1) = || L_Sigma^-1 L_psiBase ||_F^2
+    scratchMat = psiBaseCholLower;
+    sigmaCholLower.triangularView<Eigen::Lower>().solveInPlace(scratchMat);
+
+    const double shape = omegaPriorShape + 0.5 * dof * numtraits;
+    const double rate  = omegaPriorRate  + 0.5 * scratchMat.squaredNorm();
+    setOmega(Probability::Gamma::rv(&rng, shape, rate));
+}
+
+const Eigen::MatrixXd& ParameterIntraspecificVarianceGibbs::getInverse(void){
+    if(inverseVersion != version){
+        inverse.setIdentity(numtraits, numtraits);
+        cholLower.triangularView<Eigen::Lower>().solveInPlace(inverse);
+        cholLower.transpose().triangularView<Eigen::Upper>().solveInPlace(inverse);
+        inverseVersion = version;
+    }
+    return inverse;
 }
 
 void ParameterIntraspecificVarianceGibbs::syncNumObservations(void){
@@ -142,6 +188,7 @@ void ParameterIntraspecificVarianceGibbs::updateForAcceptance(void){
     value[1]       = value[0];
     savedCholLower = cholLower;
     savedLogDet    = logDet;
+    savedOmega     = omega;
 }
 
 void ParameterIntraspecificVarianceGibbs::updateForRejection(void){
@@ -149,6 +196,6 @@ void ParameterIntraspecificVarianceGibbs::updateForRejection(void){
     value[0]     = value[1];
     cholLower    = savedCholLower;
     logDet       = savedLogDet;
-    useCachedLnP = false;
+    setOmega(savedOmega);       // restores psi, its Cholesky factor and the normalizing constant; invalidates the cached prior
     version++;
 }

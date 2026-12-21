@@ -8,20 +8,31 @@
 #include "RandomVariable.hpp"
 #include "UserSettings.hpp"
 
+#include <cmath>
 #include <iostream>
-
-#define development
+#include <limits>
 
 MultivariateBrownianMotionV2::MultivariateBrownianMotionV2(void) : Model(),
-    fixedTree(false),
-    branchLengthsInstantiated(false),
-    log2Pi(std::log(2.0 * M_PI)),
+    originalData(nullptr),
+    treeParam(nullptr),
+    root(nullptr),
     cachedLnL(-std::numeric_limits<double>::infinity()),
-    cachedLnP(-std::numeric_limits<double>::infinity()){
+    cachedLnP(-std::numeric_limits<double>::infinity()),
+    dof(0.0),
+    log2Pi(std::log(2.0 * M_PI)),
+    omega(1.0),
+    lnIWnormConstBase(0.0),
+    lnIWnormConst(0.0),
+    evoLogDet(0.0),
+    numContrasts(0),
+    numberOfInternalNodes(0),
+    numberOfNodes(0),
+    numberOfTips(0),
+    numberOfTraits(0){
     
 }
 
-void MultivariateBrownianMotionV2::addData(std::vector<std::string> rn, Eigen::MatrixXd* data){
+void MultivariateBrownianMotionV2::addData(const std::vector<std::string>& rn, Eigen::MatrixXd* data, const Tree& tree){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
     
     originalData = data;
@@ -31,23 +42,30 @@ void MultivariateBrownianMotionV2::addData(std::vector<std::string> rn, Eigen::M
     numberOfTraits = (int)originalData->cols();
     numberOfTips   = (int)originalData->rows();
 
-    // ── Tree setup ───────────────────────────────────────────────────────────
-    treeParam = new ParameterTree(1.0, originalDataRownames, 10.0);
-    treeParam->forceBinary();
+    // ── Tree setup (the tree is fixed; the model keeps its own copy) ─────────
+    treeParam = new ParameterTree(0.0, tree, 10.0);
+    treeParam->setParmPrintConsole(false);
     parameters.push_back(treeParam);
-    treeParam->getTree()->initializeDownPassSequence();
-    dpseq             = treeParam->getTree()->getDownPassSequence();
-    numberOfNodes     = (int)dpseq.size();
+
+    Tree* modelTree = treeParam->getTree();
+    modelTree->initializeDownPassSequence();
+    dpseq                 = modelTree->getDownPassSequence();
+    root                  = modelTree->getRoot();
+    numberOfNodes         = (int)dpseq.size();
     numberOfInternalNodes = numberOfNodes - numberOfTips;
 
     // ── Node-indexed storage ─────────────────────────────────────────────────
     int maxNodeIndex = 0;
     for(Node* n : dpseq)
         maxNodeIndex = std::max(maxNodeIndex, n->getIndex());
-    branchLength.resize(maxNodeIndex + 1);
+    branchLength.assign(maxNodeIndex + 1, 0.0);
     nodeVals.resize(maxNodeIndex + 1);
-    nDesc.resize(2);
     modifiedBranches.reserve(dpseq.size());
+
+    // The tree never changes, so its branch lengths are read exactly once.
+    for(Node* n : dpseq)
+        if(n != root)
+            branchLength[n->getIndex()] = modelTree->getBranchLength(n, n->getAncestor());
 
     // ── Tip data ─────────────────────────────────────────────────────────────
     tipData.resize(numberOfTips, numberOfTraits);
@@ -59,16 +77,24 @@ void MultivariateBrownianMotionV2::addData(std::vector<std::string> rn, Eigen::M
     numContrasts = 0;
     scratch.resize(numberOfTraits, numberOfInternalNodes);
     
-    // ── IW prior / posterior ─────────────────────────────────────────────────
-    dof = numberOfTraits + 2; //such that the mean is the scale matrix
-    omega = Probability::Gamma::rv(&rng, 1.0, 1.0); // hyper-prior on psi
-    psi = omega * Eigen::MatrixXd::Identity(numberOfTraits, numberOfTraits);
+    // ── Buffers for the variance-covariance matrix ───────────────────────────
     varianceCovarianceMatrix = Eigen::MatrixXd::Identity(numberOfTraits, numberOfTraits);
-    mu0 = Eigen::VectorXd::Zero(numberOfTraits);
-    dofN = dof + numberOfInternalNodes;
+    evoChol.resize(numberOfTraits, numberOfTraits);
+    psiN.resize(numberOfTraits, numberOfTraits);
+    psiNCholLower.resize(numberOfTraits, numberOfTraits);
+    bartlett.resize(numberOfTraits, numberOfTraits);
+    sigmaScratch.resize(numberOfTraits, numberOfTraits);
+    omegaScratch.resize(numberOfTraits, numberOfTraits);
+    lnPScratch.resize(numberOfTraits, numberOfTraits);
+    
+    // ── IW prior: Sigma ~ IW(omega * psiBase, dof), omega ~ Gamma ─────────────
+    dof               = numberOfTraits + 2; //such that the mean is the scale matrix
+    psiBase           = Eigen::MatrixXd::Identity(numberOfTraits, numberOfTraits);
+    psiBaseCholLower  = psiBase.llt().matrixL();
+    lnIWnormConstBase = Probability::InverseWishart::lnNormalizingConstant(psiBase, dof);
+    setOmega(Probability::Gamma::rv(&rng, omegaPriorShape, omegaPriorRate));
 
-    // ── Finalize ─────────────────────────────────────────────────────────────
-    normalizeProposalProbability();
+    // ── Initial state: Sigma from its full conditional ───────────────────────
     instantiateIndependentContrasts();
     updateVarianceCovarianceMatrix();
 }
@@ -86,6 +112,10 @@ std::vector<std::string> MultivariateBrownianMotionV2::getParameterNames(void){
         for(int j = 0; j < numberOfTraits; j++)
             parmValues.push_back("evo_vcv_(" + std::to_string(i) + "," +  std::to_string(j) + ")");
 
+    //hyper-prior on the scale of the variance covariance matrix
+    //(named so that it does not start with "evo_vcv", which the coverage check parses as an (i,j) element)
+    parmValues.push_back("evo_omega");
+
     return parmValues;
 }
 
@@ -94,57 +124,22 @@ std::vector<double> MultivariateBrownianMotionV2::getParameterString(void){
     for(int i = 0; i < numberOfTraits; i++)
         for(int j = 0; j < numberOfTraits; j++)
             parmValues.push_back(varianceCovarianceMatrix(i,j));
+    parmValues.push_back(omega);
     return parmValues;
 }
 
 double MultivariateBrownianMotionV2::lnLikelihood(void){
-    #ifdef development
-    // ------- simplest ------- //
-    
-    cachedLnL = 0.0;
-    for(int i = 0; i < numContrasts; i++){
-        Eigen::VectorXd mean = Eigen::VectorXd::Zero(numberOfTraits);
-        Eigen::VectorXd contrast = contrasts.col(i);
-        cachedLnL += Probability::MultivariateNormal::lnPdf(&contrast, &mean, &varianceCovarianceMatrix);
-    }
-    
-    return cachedLnL;
-    
-    // ------- optimized ------- //
-    
-    #else
-    cachedLnL = 0.0;
-    Eigen::LLT<Eigen::MatrixXd> llt(varianceCovarianceMatrix);
-
-    double logDetSigma = 2.0 * llt.matrixLLT().diagonal().array().log().sum();
-
+    // Sum over contrasts of MVN(0, Sigma) log densities:
+    //   -0.5 * n * (p log(2 pi) + log|Sigma|) - 0.5 * sum_i c_i' Sigma^-1 c_i,  with c_i' Sigma^-1 c_i = |L^-1 c_i|^2
     scratch.leftCols(numContrasts) = contrasts.leftCols(numContrasts);
-    llt.matrixL().solveInPlace(scratch.leftCols(numContrasts));
-    double traceSum = scratch.leftCols(numContrasts).squaredNorm();
+    evoChol.triangularView<Eigen::Lower>().solveInPlace(scratch.leftCols(numContrasts));
+    const double traceSum = scratch.leftCols(numContrasts).squaredNorm();
 
-    cachedLnL = -0.5 * numberOfInternalNodes * (numberOfTraits * log2Pi + logDetSigma) - 0.5 * traceSum;
-    
+    cachedLnL = -0.5 * numContrasts * (numberOfTraits * log2Pi + evoLogDet) - 0.5 * traceSum;
     return cachedLnL;
-    #endif
 }
 
 void MultivariateBrownianMotionV2::instantiateIndependentContrasts(void){
-    if(updatedParameter == treeParam || branchLengthsInstantiated == false ){
-        Tree* t = treeParam->getTree();
-        t->initializeDownPassSequence();
-        dpseq = t->getDownPassSequence();
-        root = t->getRoot();
-
-        for(Node* n : dpseq) {
-            if(n != root) {
-                Node* nAnc = n->getAncestor();
-                branchLength[n->getIndex()] = t->getBranchLength(n, nAnc);
-            }
-        }
-
-        branchLengthsInstantiated = true;
-    }
-
     modifiedBranches.clear();
     numContrasts = 0;   // reset column counter instead of contrasts.clear()
 
@@ -152,7 +147,7 @@ void MultivariateBrownianMotionV2::instantiateIndependentContrasts(void){
         int nIdx = n->getIndex();
 
         if(n->getIsTip() == false){
-            nDesc = n->getDescendants();
+            const std::vector<Node*>& nDesc = n->getDescendants();
             const Eigen::VectorXd& x0 = nodeVals[nDesc[0]->getIndex()];
             const Eigen::VectorXd& x1 = nodeVals[nDesc[1]->getIndex()];
             double v0 = branchLength[nDesc[0]->getIndex()];
@@ -182,18 +177,10 @@ void MultivariateBrownianMotionV2::instantiateIndependentContrasts(void){
 }
 
 double MultivariateBrownianMotionV2::lnPriorProbability(void){
-    cachedLnP = treeParam->lnProbability();
-    cachedLnP += Probability::InverseWishart::lnPdf(&varianceCovarianceMatrix, &psi, dof);
+    cachedLnP  = treeParam->lnProbability();
+    cachedLnP += Probability::InverseWishart::lnPdfFromCholesky(evoChol, evoLogDet, psiCholLower, dof, lnIWnormConst, lnPScratch);
+    cachedLnP += Probability::Gamma::lnPdf(omegaPriorShape, omegaPriorRate, omega);
     return cachedLnP;
-}
-
-void MultivariateBrownianMotionV2::normalizeProposalProbability(void){
-    double sum = 0.0;
-    for (Parameter* p : parameters)
-        sum += p->getProposalProbability();
-    if(sum > 0)
-        for (Parameter* p : parameters)
-            p->setProposalProbability(p->getProposalProbability()/sum);
 }
 
 void MultivariateBrownianMotionV2::populateObservedData(void){
@@ -213,9 +200,6 @@ void MultivariateBrownianMotionV2::populateObservedData(void){
         if(scratchIdx == -1)
             Msg::error("Could not find tip " + s + " in tree");
     }
-    
-//    if(numberOfTips != treeParam->getTree()->getNumTaxa())
-//        Msg::error("Data has disequal number of rows as tips");
 }
 
 void MultivariateBrownianMotionV2::print(void){
@@ -225,72 +209,68 @@ void MultivariateBrownianMotionV2::print(void){
     std::cout << std::endl;
 }
 
-void MultivariateBrownianMotionV2::setTree(Tree* t){
-    treeParam->setTree(t);
-    treeParam->setProposalProbability(0.0);
-    treeParam->setParmPrintConsole(false);
-    
-    normalizeProposalProbability();
-            
-    fixedTree = true;
-    treeParam->getTree()->initializeDownPassSequence();
-    dpseq = t->getDownPassSequence();
-    
-    int maxNodeIndex = 0;
-    for(Node* n : dpseq)
-        maxNodeIndex = std::max(maxNodeIndex, n->getIndex());
-    branchLength.resize(maxNodeIndex + 1);
-    nodeVals.resize(maxNodeIndex + 1);
-    
-    populateObservedData(); //need to repopulate because of edgecase where tip idxs changed
-    updateVarianceCovarianceMatrix();
+void MultivariateBrownianMotionV2::refreshEvoFactorization(void){
+    lltEvo.compute(varianceCovarianceMatrix);
+    if(lltEvo.info() != Eigen::Success)
+        Msg::error("the evolutionary VCV is not positive definite");
+    evoChol   = lltEvo.matrixL();
+    evoLogDet = 2.0 * evoChol.diagonal().array().log().sum();
+}
+
+void MultivariateBrownianMotionV2::setOmega(double w){
+    omega         = w;
+    psiCholLower  = std::sqrt(omega) * psiBaseCholLower;
+    // |omega * psiBase|^(dof/2) contributes (dof * p / 2) * log(omega) to the normalizing constant
+    lnIWnormConst = lnIWnormConstBase + 0.5 * dof * numberOfTraits * std::log(omega);
 }
 
 double MultivariateBrownianMotionV2::update(void){
-    RandomVariable& rng = RandomVariable::randomVariableInstance();
-    double hr  = 0.0;
-    if(fixedTree == false && rng.uniformRv() < 0.5){
-        updatedParameter = treeParam; //update tree
-        hr = updatedParameter->update();
-        instantiateIndependentContrasts();
-    }else{
-        updatedParameter = nullptr; // variance covariance matrix
-        instantiateIndependentContrasts();
-        updateVarianceCovarianceMatrix();
-        hr = std::numeric_limits<double>::max();
-    }
-    return hr;
+    // one Gibbs scan: Sigma | omega, contrasts, then omega | Sigma. Both draws are always accepted.
+    updatedParameter = nullptr;
+    instantiateIndependentContrasts();
+    updateVarianceCovarianceMatrix();
+    updateOmega(evoChol);
+    return std::numeric_limits<double>::max();
 }
 
 void MultivariateBrownianMotionV2::updateForAcceptance(void){
-    if(updatedParameter != nullptr)
-        updatedParameter->updateForAcceptance();
+    // nothing to commit: every move of this model is a Gibbs draw
 }
 
 void MultivariateBrownianMotionV2::updateForRejection(void){
-    if(updatedParameter != nullptr)
-        updatedParameter->updateForRejection();
+    // nothing to revert: every move of this model is a Gibbs draw that is always accepted
 }
 
-
-void MultivariateBrownianMotionV2::updateOmega(void){
+void MultivariateBrownianMotionV2::updateOmega(const Eigen::MatrixXd& sigmaCholLower){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
-    static double shape = 1 + (dof * numberOfTraits) / 2;
-    double scale = 1 + 0.5 * varianceCovarianceMatrix.inverse().trace();
-    omega = Probability::Gamma::rv(&rng, shape, scale);
-}
 
+    // omega | Sigma ~ Gamma(shape = a + dof * p / 2, rate = b + tr(psiBase Sigma^-1) / 2)
+    // with tr(psiBase Sigma^-1) = || L_Sigma^-1 L_psiBase ||_F^2
+    omegaScratch = psiBaseCholLower;
+    sigmaCholLower.triangularView<Eigen::Lower>().solveInPlace(omegaScratch);
+
+    const double shape = omegaPriorShape + 0.5 * dof * numberOfTraits;
+    const double rate  = omegaPriorRate  + 0.5 * omegaScratch.squaredNorm();
+    setOmega(Probability::Gamma::rv(&rng, shape, rate));
+}
 
 void MultivariateBrownianMotionV2::updateVarianceCovarianceMatrix(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
     
+    // Sigma | omega, contrasts ~ IW(omega * psiBase + sum_i c_i c_i', dof + numContrasts)
     contrastScatterMatrix.setZero();
     contrastScatterMatrix.selfadjointView<Eigen::Lower>().rankUpdate(contrasts.leftCols(numContrasts));
     
     psiN = contrastScatterMatrix.selfadjointView<Eigen::Lower>();
-    psiN += omega * psi;
-    Eigen::MatrixXd psiNInvLower = psiN.inverse().llt().matrixL();
-    
-    const double dofNlocal = dof + numContrasts;
-    Probability::InverseWishart::rv(&rng, varianceCovarianceMatrix, psiNInvLower, dofNlocal);
+    psiN += omega * psiBase;
+
+    lltPsiN.compute(psiN);
+    if(lltPsiN.info() != Eigen::Success)
+        Msg::error("posterior scale matrix for the evolutionary VCV is not positive definite");
+    psiNCholLower = lltPsiN.matrixL();
+
+    Probability::InverseWishart::bartlettFactor(&rng, bartlett, dof + numContrasts);
+    Probability::InverseWishart::rvFromBartlett(varianceCovarianceMatrix, sigmaScratch, psiNCholLower, bartlett);
+
+    refreshEvoFactorization();
 }

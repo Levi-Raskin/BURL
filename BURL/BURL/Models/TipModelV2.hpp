@@ -43,6 +43,7 @@ class TipModelV2 : public TipModelInterface {
         int                                                                 getNumObservations(void) const { return numRows; }
         const Eigen::VectorXd&                                              getDataMean(void);
         const Eigen::MatrixXd&                                              getVarianceCholeskyLower(void);
+        const Eigen::MatrixXd&                                              getVarianceInverse(void);
 
         // ---- joint (optionally parallel) VCV sweep ----------------------
         void                                                                drawVarianceBartlett(RandomVariable* rng);

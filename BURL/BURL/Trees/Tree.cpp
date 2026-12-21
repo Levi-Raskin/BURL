@@ -17,6 +17,8 @@ Tree::Tree(const Tree& t) {
 
 Tree::Tree(std::vector<std::string> taxonNames, double lambda) {
 
+    if(taxonNames.size() < 3)
+        Msg::error("A random tree needs at least 3 taxa; got " + std::to_string(taxonNames.size()));
     numTaxa = (int)taxonNames.size();
 
     RandomVariable& rng = RandomVariable::randomVariableInstance();

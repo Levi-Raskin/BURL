@@ -8,7 +8,10 @@
 #include "Tree.hpp"
 #include "UserSettings.hpp"
 
+#include <fstream>
+#include <iomanip>
 #include <iostream>
+#include <sstream>
 
 
 void printHeader(void);

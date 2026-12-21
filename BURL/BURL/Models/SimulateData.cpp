@@ -1,4 +1,6 @@
 #include "Msg.hpp"
+#include "MultivariateBrownianMotionV2.hpp"
+#include "ParameterIntraspecificVarianceGibbs.hpp"
 #include "Node.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
@@ -8,6 +10,7 @@
 #include "UserSettings.hpp"
 #include "Utility.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <fstream>
@@ -24,11 +27,14 @@ SimulateData::SimulateData(void) :
     UserSettings& settings = UserSettings::userSettings();
     ntraits = settings.getNumTraits();
     
-    //specify prior
+    //specify prior (must match the model)
+    //  tip VCV:   Sigma_i | omega_i ~ IW(omega_i * psi, priorDOF), omega_i ~ Gamma(a, b), independently for each tip
+    //  evo VCV:   Sigma_evo | omega ~ IW(omega * psi, priorDOF), omega ~ Gamma(a, b)
     priorDOF = ntraits + 2;
-    psi = Eigen::MatrixXd::Constant(ntraits, ntraits, 1e-6);
-    psi.diagonal().array() = 1.0;
-    psi = Eigen::VectorXd::Ones(ntraits).asDiagonal() * psi * Eigen::VectorXd::Ones(ntraits).asDiagonal();
+    psi = Eigen::MatrixXd::Identity(ntraits, ntraits);
+    sampledOmega = 1.0;
+    omegaInCredInt = 0;
+    tipOmegaInCredInt = 0;
     
     //preallocs
     nreps = settings.getNumReps();
@@ -59,6 +65,7 @@ void SimulateData::simulateData(void){
     rownames.clear();
     trueTipMeans.clear();
     trueTipVCVs.clear();
+    trueTipOmegas.clear();
     tipNameToIndex.clear();
     trueMissingValues.clear();
 
@@ -72,8 +79,10 @@ void SimulateData::simulateData(void){
 //    ntips = tree->getNumTaxa();
         
     //---simulate evo VCV---//
-    sampledEvoVCV = psi;
-    Probability::InverseWishart::rv(&rng, sampledEvoVCV, psi.llt().matrixL(), priorDOF);
+    // hyper-prior first: omega ~ Gamma(a, b); then Sigma_evo | omega ~ IW(omega * psi, priorDOF)
+    sampledOmega = Probability::Gamma::rv(&rng, MultivariateBrownianMotionV2::omegaPriorShape, MultivariateBrownianMotionV2::omegaPriorRate);
+    Eigen::MatrixXd evoScale = sampledOmega * psi;
+    sampledEvoVCV = Probability::InverseWishart::rv(&rng, evoScale, priorDOF);
     
     //---simulate data---//
     
@@ -113,9 +122,11 @@ void SimulateData::simulateData(void){
     data = Eigen::MatrixXd::Zero(ntips*nind, ntraits);
     int idx = 0;
     for(int i = 0; i < ntips; i++){
-        //sample tip VCV
+        //sample tip VCV: hyper-prior first, omega_i ~ Gamma(a, b); then Sigma_i | omega_i ~ IW(omega_i * psi, priorDOF)
         Eigen::VectorXd mu0 = Eigen::VectorXd::Zero(ntraits);
-        Eigen::MatrixXd tipVCV = Probability::InverseWishart::rv(&rng, psi, priorDOF);
+        double tipOmega = Probability::Gamma::rv(&rng, ParameterIntraspecificVarianceGibbs::omegaPriorShape, ParameterIntraspecificVarianceGibbs::omegaPriorRate);
+        Eigen::MatrixXd tipScale = tipOmega * psi;
+        Eigen::MatrixXd tipVCV = Probability::InverseWishart::rv(&rng, tipScale, priorDOF);
 
         std::string tipName = taxNames[i];
         Eigen::VectorXd tipMean = dat.row(i);
@@ -127,6 +138,7 @@ void SimulateData::simulateData(void){
         // Store true values
         trueTipMeans[tipName] = tipMean;
         trueTipVCVs[tipName] = tipVCV;
+        trueTipOmegas[tipName] = tipOmega;
         tipNameToIndex[tipName] = i;
         
         for(int j = 0; j < nind; j++){
@@ -230,6 +242,12 @@ void SimulateData::checkRankUniformity(const Eigen::MatrixXd& rDat, const std::v
     double trueTrace = sampledEvoVCV.trace();
     int rank = computeRank(evoTrace, trueTrace);
     writeRankRow("evo_vcv_trace", rank, (int)evoTrace.size());
+
+    auto omegaIt = std::find(cn.begin(), cn.end(), "evo_omega");
+    if(omegaIt != cn.end()){
+        Eigen::VectorXd omegaPosterior = postBurninThinned(rDat.col((int)std::distance(cn.begin(), omegaIt)));
+        writeRankRow("evo_omega", computeRank(omegaPosterior, sampledOmega), (int)omegaPosterior.size());
+    }
     
     // --- per-taxon intraspecific VCV: rank of TRUE trace among posterior trace draws ---
     for(auto& tipEntry : trueTipVCVs){
@@ -244,6 +262,15 @@ void SimulateData::checkRankUniformity(const Eigen::MatrixXd& rDat, const std::v
         double trueTrace = trueVCV.trace();
         int rank = computeRank(tipTrace, trueTrace);
         writeRankRow(tipName + "_vcv_trace", rank, (int)tipTrace.size());
+    }
+
+    // --- per-taxon omega_i: rank of the TRUE omega_i among its posterior draws ---
+    for(auto& tipEntry : trueTipOmegas){
+        auto omegaCol = std::find(cn.begin(), cn.end(), tipEntry.first + "_omega");
+        if(omegaCol == cn.end())
+            continue;   // singleton-observation tip: no VCV, hence no omega
+        Eigen::VectorXd omegaPosterior = postBurninThinned(rDat.col((int)std::distance(cn.begin(), omegaCol)));
+        writeRankRow(tipEntry.first + "_omega", computeRank(omegaPosterior, tipEntry.second), (int)omegaPosterior.size());
     }
 
     // --- per-taxon, per-trait intraspecific mean: rank for EACH component ---
@@ -297,6 +324,15 @@ void SimulateData::checkCredInt(void){
             }
         }
     }
+    // Evaluate coverage of omega, the hyper-prior on the scale of the evolutionary VCV
+    // (reported separately; it is not part of the total coverage)
+    auto omegaIt = std::find(cn.begin(), cn.end(), "evo_omega");
+    if(omegaIt != cn.end()){
+        auto omegaInterval = Utility::Bayesian::credibleIntervalBurnIn(rDat.col((int)std::distance(cn.begin(), omegaIt)), 0.5);
+        if(sampledOmega > omegaInterval.first && sampledOmega < omegaInterval.second)
+            omegaInCredInt++;
+    }
+
     // Evaluate tip mean coverage
     int tipMeanCoveredThisRep = 0;
     for(auto& tipEntry : trueTipMeans) {
@@ -347,6 +383,17 @@ void SimulateData::checkCredInt(void){
             }
         }
         tipVCVCoveredThisRep += tipVCVCovered;
+    }
+
+    // Evaluate coverage of omega_i, the hyper-prior on the scale of each tip VCV
+    // (reported separately; it is not part of the total coverage)
+    for(auto& tipEntry : trueTipOmegas){
+        auto omegaCol = std::find(cn.begin(), cn.end(), tipEntry.first + "_omega");
+        if(omegaCol == cn.end())
+            continue;
+        auto omegaInterval = Utility::Bayesian::credibleIntervalBurnIn(rDat.col((int)std::distance(cn.begin(), omegaCol)), 0.5);
+        if(tipEntry.second > omegaInterval.first && tipEntry.second < omegaInterval.second)
+            tipOmegaInCredInt++;
     }
     
     // Evaluate missing data imputation
@@ -446,7 +493,9 @@ void SimulateData::print(void){
     std::cout << "Pooled coverage (all element x replicate checks)" << std::endl;
     std::cout << "-----------------------------------------------------------------------" << std::endl;
     std::cout << "Evolutionary VCV coverage:            " << vcvInCredInt.sum() << "/" << (trials * ntraits * ntraits) << "\t\t | (" << (double)vcvInCredInt.sum() / (trials * ntraits * ntraits) << ")" << "\n";
+    std::cout << "Evolutionary VCV scale (omega):       " << omegaInCredInt << "/" << trials << "\t\t | (" << (double)omegaInCredInt / trials << ")" << "\n";
     std::cout << "Tip VCV coverage:                     " << total << "/" << (trials * ntips * ntraits * ntraits) << "\t\t | (" << (double)total / (trials * ntips * ntraits * ntraits) << ")" << "\n";
+    std::cout << "Tip VCV scale (omega_i):              " << tipOmegaInCredInt << "/" << (trials * ntips) << "\t\t | (" << (double)tipOmegaInCredInt / (trials * ntips) << ")" << "\n";
     std::cout << "Tip mean coverage:                    " << tipMeanInCredInt.sum() << "/" << (trials * ntips * ntraits) << "\t\t | (" << (double)tipMeanInCredInt.sum() / (trials * ntips * ntraits) << ")" << "\n";
     std::cout << "Missing data coverage:                " << imputedInCredInt.sum() << "/" << (trials * nimp) << "\t\t | (" << (double)imputedInCredInt.sum() / (trials * nimp) << ")" << "\n";
     std::cout << "-----------------------------------------------------------------------" << std::endl;
@@ -481,7 +530,9 @@ void SimulateData::writeCoverage(void){
     
     log << "-----------------------------------------------------------------------\n";
     log << "Evolutionary VCV coverage:            " << vcvInCredInt.sum() << "/" << (trials * ntraits * ntraits) << " | (" << (double)vcvInCredInt.sum() / (trials * ntraits * ntraits) << ")" << "\n";
+    log << "Evolutionary VCV scale (omega):       " << omegaInCredInt << "/" << trials << " | (" << (double)omegaInCredInt / trials << ")" << "\n";
     log << "Tip VCV coverage:                     " << total << "/" << (trials * ntips * ntraits * ntraits) << " | (" << (double)total / (trials * ntips * ntraits * ntraits) << ")" << "\n";
+    log << "Tip VCV scale (omega_i):              " << tipOmegaInCredInt << "/" << (trials * ntips) << " | (" << (double)tipOmegaInCredInt / (trials * ntips) << ")" << "\n";
     log << "Tip mean coverage:                    " <<  tipMeanInCredInt.sum() << "/" << (trials * ntips * ntraits) << " | (" << (double)tipMeanInCredInt.sum() / (trials * ntips * ntraits) << ")" << "\n";
     log << "Missing data coverage:                " <<  imputedInCredInt.sum() << "/" << (trials * nimp) << " | (" << (double)imputedInCredInt.sum() / (trials * nimp) << ")" << "\n";
 

@@ -15,7 +15,7 @@ namespace Eigen {
 namespace  Utility {
     namespace Bayesian{
         std::pair<double, double>   credibleInterval(Eigen::VectorXd v);
-        std::pair<double, double>   credibleIntervalBurnIn(Eigen::VectorXd v, double bi);
+        std::pair<double, double>   credibleIntervalBurnIn(const Eigen::Ref<const Eigen::VectorXd>& v, double bi);
         std::pair<double, double>   hpdIntervalBurnIn(Eigen::VectorXd v, double bi);
         bool                        multimodalCredibleInterval(double x, Eigen::VectorXd v, double bi);
     }

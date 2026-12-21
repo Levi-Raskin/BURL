@@ -8,18 +8,21 @@
 #include "UserSettings.hpp"
 #include "WriteTSV.hpp"
 
+#include <algorithm>
 #include <future>
 #include <iomanip>
 #include <iostream>
 
-MetropolisCoupledMcmc::MetropolisCoupledMcmc(unsigned long ng, int pf, int sf, std::vector<Model*> m) : numCycles(ng), printFrequency(pf),
-    sampleFrequency(sf),
+MetropolisCoupledMcmc::MetropolisCoupledMcmc(unsigned long ng, int pf, int sf, std::vector<Model*> m) :
     models(m),
-    numModels(models.size()),
-    coldModelIdx(-1),
-    numSwapsCold(0),
+    threadPool(m.size()),
+    numCycles(ng),
     deltaT(0.2),
-    threadPool(models.size()){
+    coldModelIdx(-1),
+    numModels((int)m.size()),
+    numSwapsCold(0),
+    printFrequency(pf),
+    sampleFrequency(sf){
     currLnL.reserve(numModels); //needs to be reserve for pushback
     newLnL.resize(numModels);
     currLnP.reserve(numModels); //needs to be reserve for pushback
@@ -32,7 +35,6 @@ MetropolisCoupledMcmc::MetropolisCoupledMcmc(unsigned long ng, int pf, int sf, s
     
     UserSettings& settings = UserSettings::userSettings();
     tracerFileName = settings.getOutputFile() + "_Outfile.tsv";
-    WriteTSV w();
 }
 
 double MetropolisCoupledMcmc::calcHeating(int idx){
@@ -107,7 +109,7 @@ void MetropolisCoupledMcmc::run(void) {
         if (n % printFrequency == 0){
             std::cout << std::fixed << std::setprecision(2);
             const size_t numAccepted = std::count(recentAcceptRej.begin(), recentAcceptRej.end(), true);
-            const double acceptanceRate = static_cast<double>(numAccepted) / recentAcceptRej.size();
+            const double acceptanceRate = recentAcceptRej.empty() ? 0.0 : static_cast<double>(numAccepted) / recentAcceptRej.size();
             std::cout << n << " -- "
                 << currLnL[coldModelIdx] << " -> " << newLnL[coldModelIdx]
                 << " | Chain swap acceptance ratio: " << acceptanceRate << "\n";

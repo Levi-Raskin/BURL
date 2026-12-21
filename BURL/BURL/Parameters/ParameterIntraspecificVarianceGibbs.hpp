@@ -15,25 +15,33 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
 
     public:
                                                         ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, Model* p);
+        void                                            drawBartlettFactor(RandomVariable* rng);
+        void                                            completeGibbsDraw(void);
         double                                          getAcceptanceRatio(void) { return ((double)numAcceptances)/((double)(numAcceptances+numRejections)); }
         bool                                            getAdaptiveProposalActive(void);
+        const Eigen::MatrixXd&                          getCenteredScatter(void) { refreshDataMoments(); return centeredScatter; }
+        const Eigen::MatrixXd&                          getCholeskyLower(void) const { return cholLower; }
+        const Eigen::VectorXd&                          getDataMean(void) { refreshDataMoments(); return dataMean; }
+        double                                          getLogDeterminant(void) const { return logDet; }
+        const Eigen::MatrixXd&                          getInverse(void); // Sigma^-1, recomputed only when the VCV has changed
+        double                                          getOmega(void){ return omega; }
         const Eigen::MatrixXd&                          getValue(void);
+        unsigned long                                   getVersion(void) const { return version; }
         double                                          lnProbability(void);
+        void                                            markDataDirty(void) { dataMomentsDirty = true; }
         void                                            print(void);
+        void                                            refreshDataMoments(void);
         void                                            setMean(ParameterIntraspecificMean* m) { mean = m; }
+        void                                            setOmega(double w);              // sets omega and everything derived from it
+        void                                            syncNumObservations(void);
         double                                          update(void);
         void                                            updateForAcceptance(void);
         void                                            updateForRejection(void);
-        const Eigen::MatrixXd&                          getCholeskyLower(void) const { return cholLower; }
-        double                                          getLogDeterminant(void) const { return logDet; }
-        unsigned long                                   getVersion(void) const { return version; }
-        void                                            markDataDirty(void) { dataMomentsDirty = true; }
-        void                                            syncNumObservations(void);
-        void                                            refreshDataMoments(void);
-        const Eigen::VectorXd&                          getDataMean(void) { refreshDataMoments(); return dataMean; }
-        const Eigen::MatrixXd&                          getCenteredScatter(void) { refreshDataMoments(); return centeredScatter; }
-        void                                            drawBartlettFactor(RandomVariable* rng);
-        void                                            completeGibbsDraw(void);
+        void                                            updateOmega(const Eigen::MatrixXd& sigmaCholLower); // Gibbs draw of omega | Sigma
+
+        // Hyper-prior on the inverse Wishart scale: omega ~ Gamma(shape a, rate b)
+        static constexpr double                         omegaPriorShape = 1.0;
+        static constexpr double                         omegaPriorRate  = 1.0;
 
     private:
         //functions
@@ -42,12 +50,15 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         std::vector<Eigen::MatrixXd>                    value;
         Eigen::MatrixXd                                 centered;
         Eigen::MatrixXd                                 centeredScatter;
-        Eigen::MatrixXd                                 psi;
-        Eigen::MatrixXd                                 psiCholLower;
+        Eigen::MatrixXd                                 psiBase;            // constant base scale matrix (identity)
+        Eigen::MatrixXd                                 psiBaseCholLower;
+        Eigen::MatrixXd                                 psi;                // effective IW scale, omega * psiBase
+        Eigen::MatrixXd                                 psiCholLower;       // Cholesky factor of psi
         Eigen::MatrixXd                                 psiN;
         Eigen::MatrixXd                                 psiNCholLower;
         Eigen::MatrixXd                                 bartlett;
         Eigen::MatrixXd                                 cholLower;
+        Eigen::MatrixXd                                 inverse;
         Eigen::MatrixXd                                 savedCholLower;
         Eigen::MatrixXd                                 scratchMat;
         Eigen::MatrixXd                                 lnPScratch;
@@ -55,16 +66,20 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         Eigen::LLT<Eigen::MatrixXd>                     lltPsiN;
         Eigen::VectorXd                                 dataMean;
         Eigen::VectorXd                                 meanDiff;
-        Model*                              model;
+        Model*                                          model;
         ParameterIntraspecificMean*                     mean;
         Eigen::MatrixXd*                                tipData;
         unsigned long                                   version;
+        unsigned long                                   inverseVersion;
+        double                                          cachedlnP;
         double                                          dof;
         double                                          dofN;
         double                                          logDet;
         double                                          savedLogDet;
-        double                                          lnIWnormConst;
-        double                                          cachedlnP;
+        double                                          lnIWnormConstBase;  // IW normalizing constant for scale psiBase
+        double                                          lnIWnormConst;      // ... for the effective scale omega * psiBase
+        double                                          omega;
+        double                                          savedOmega;
         bool                                            useCachedLnP;
         bool                                            dataMomentsDirty;
         int                                             numAcceptances;

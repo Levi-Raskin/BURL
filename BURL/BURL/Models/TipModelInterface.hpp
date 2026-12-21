@@ -26,6 +26,7 @@ class TipModelInterface : public Model{
         virtual int                                                         getNumObservations(void) const = 0;
         virtual const Eigen::VectorXd&                                      getDataMean(void) = 0;
         virtual const Eigen::MatrixXd&                                      getVarianceCholeskyLower(void) = 0;
+        virtual const Eigen::MatrixXd&                                      getVarianceInverse(void) = 0;  // cached until the VCV changes
 
         // ---- joint (optionally parallel) VCV sweep ----------------------
         virtual void                                                        drawVarianceBartlett(RandomVariable* rng) = 0;

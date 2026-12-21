@@ -12,7 +12,6 @@
 #include <iostream>
 #include <limits>
 
-#define development
 
 TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : TipModelInterface(),
     tipDataIncomplete(d),
@@ -197,6 +196,8 @@ std::vector<std::string> TipModelV2::getParameterNames(void){
             parmNames.push_back(parameters[p]->getName());
         }
     }
+    if(numRows > 1)     // a single-observation tip has no intraspecific VCV, hence no omega
+        parmNames.push_back(tipName + "_omega");
     return parmNames;
 }
 
@@ -221,6 +222,8 @@ std::vector<double> TipModelV2::getParameterString(void){
             parmValues.push_back(-1.0);
         }
     }
+    if(numRows > 1)
+        parmValues.push_back(taxonVariance->getOmega());
     return parmValues;
 }
 
@@ -252,18 +255,6 @@ double TipModelV2::computeLnLikelihood(void){
     if(numRows == 1)
         return 0.0;
 
-    #ifdef development
-    double simplest = 0;
-    Eigen::VectorXd mean = taxonMean->getValue();
-    Eigen::MatrixXd vcv = taxonVariance->getValue();
-    
-    for(int i = 0; i < numRows; i++){
-        Eigen::VectorXd obs = tipDataComplete.row(i);
-        simplest += Probability::MultivariateNormal::lnPdf(&obs, &mean, &vcv);
-    }
-    return simplest;
-    
-    #else
     if(lnLCacheValid == false ||
        lnLCacheVcvVersion  != taxonVariance->getVersion() ||
        lnLCacheDataVersion != dataVersion)
@@ -274,7 +265,6 @@ double TipModelV2::computeLnLikelihood(void){
 
     return term1 - 0.5 * (double)numRows * sigmaLogDet
                  - 0.5 * (traceTerm + (double)numRows * xDiff.squaredNorm());
-    #endif
 }
 
 void TipModelV2::refreshLikelihoodCaches(void){
@@ -454,6 +444,12 @@ const Eigen::MatrixXd& TipModelV2::getVarianceCholeskyLower(void){
     if(numRows == 1)
         Msg::error("no intraspecific VCV for " + tipName);
     return taxonVariance->getCholeskyLower();
+}
+
+const Eigen::MatrixXd& TipModelV2::getVarianceInverse(void){
+    if(numRows == 1)
+        Msg::error("no intraspecific VCV for " + tipName);
+    return taxonVariance->getInverse();
 }
 
 void TipModelV2::drawVarianceBartlett(RandomVariable* rng){

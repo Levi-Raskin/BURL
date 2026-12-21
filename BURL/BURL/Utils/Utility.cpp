@@ -1,6 +1,7 @@
 #include "Eigen/Dense"
 #include "Utility.hpp"
 
+#include <algorithm>
 #include <iomanip>
 #include <iostream>
 #include <utility>
@@ -23,8 +24,9 @@ std::pair<double, double> Utility::Bayesian::credibleInterval(Eigen::VectorXd v)
     return {lower_bound, upper_bound};
 }
 
-std::pair<double, double> Utility::Bayesian::credibleIntervalBurnIn(Eigen::VectorXd v, double bi){
+std::pair<double, double> Utility::Bayesian::credibleIntervalBurnIn(const Eigen::Ref<const Eigen::VectorXd>& v, double bi){
     std::vector<double> samples;
+    samples.reserve(v.size());
     for(int i = (int)(bi * v.size()); i < v.size(); i++)
         samples.push_back(v(i));
 

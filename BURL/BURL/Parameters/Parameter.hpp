@@ -12,6 +12,7 @@ class Parameter {
                             Parameter(void) = delete;
                             Parameter(double prob, Model* m, std::string n);
                             Parameter(double prob, std::string n);
+        virtual            ~Parameter(void) = default;
         virtual double      getAcceptanceRatio(void) = 0;
         virtual bool        getAdaptiveProposalActive(void) = 0;
         std::string         getName(void) { return parmName; }

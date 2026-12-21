@@ -10,7 +10,7 @@ class Model {
 
     public:
                                                 Model(void);
-                                               ~Model(void);
+                                       virtual ~Model(void);
         std::vector<std::string>                getHeaderString(void);
         virtual std::vector<std::string>        getParameterNames(void) = 0;
         virtual std::vector<double>             getParameterString(void) = 0;
