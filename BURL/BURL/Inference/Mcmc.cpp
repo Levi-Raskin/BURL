@@ -60,7 +60,7 @@ void Mcmc::run(void) {
     }
 }
 
-void Mcmc::sample(unsigned long n, double lnL) {
+void Mcmc::sample(int n, double lnL) {
     if(n == 1){
         w.addFilepath(tracerFileName, true);
         std::vector<std::string> cn = {"n", "lnL"};
