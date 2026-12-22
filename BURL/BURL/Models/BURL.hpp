@@ -15,6 +15,7 @@ class ParameterVectorDouble;
 class TipModelV2;
 class TipModelInterface;
 class TipModel;
+class ThreadPool;
 class Tree;
 
 class BURL : public MultivariateBrownianMotionV2{
@@ -32,10 +33,12 @@ class BURL : public MultivariateBrownianMotionV2{
         void                                                                        updateForRejection(void) override;
         
     private:
-        enum MoveType { MOVE_TIP, MOVE_JOINT_VCV, MOVE_JOINT_MEAN, MOVE_EVO_VCV };
+        enum MoveType { MOVE_TIP, MOVE_SWEEP };
         //functions
-        double                                                                      jointVarianceSweep(void);
+        double                                                                      sweep(void);
         double                                                                      jointMeanSweep(void);
+        void                                                                        drawOmegas(void);
+        void                                                                        drawTipVariances(void);
         void                                                                        buildPhylogeneticPrecision(void);
         void                                                                        drawEvolutionaryVcv(void);
         //objects in order of memory footprint
@@ -43,12 +46,12 @@ class BURL : public MultivariateBrownianMotionV2{
         std::vector<TipModelInterface*>                                             updatableTips;   // tips with >1 observation
         std::vector<TipModelInterface*>                                             withinTipMoveTips; // tips that still own a move
         std::vector<int>                                                            updatableTipNodeIdxs;
-        std::vector<int>                                                            withinTipMoveNodeIdxs;
         std::vector<int>                                                            tipNodeIdxs;
         std::vector<std::string>                                                    tipNames;
         std::vector<double>                                                         parmValues;
         std::vector<double>                                                         scratchVec;
         TipModelInterface*                                                          updatedTipModel;
+        ThreadPool*                                                                 pool;
         Eigen::MatrixXd                                                             tipMeansConcat;
         Eigen::MatrixXd                                                             evoCholSaved;
         Eigen::MatrixXd                                                             evoVcvSaved;
@@ -61,13 +64,11 @@ class BURL : public MultivariateBrownianMotionV2{
         Eigen::VectorXd                                                             meanNoise;
         Eigen::VectorXd                                                             phyloNeighborSum;   // sum_{j != i} Q_ij mu_j
         Eigen::LLT<Eigen::MatrixXd>                                                 lltMeanPrecision;
-        Eigen::RowVectorXd                                                          savedTipDataRow;
+        std::mutex                                                                  sweepMutex;
         std::condition_variable                                                     sweepCv;
         int                                                                         sweepRemaining;
         int                                                                         numThreads;
         MoveType                                                                    lastMove;
-        double                                                                      jointVcvProbability;
-        double                                                                      jointMeanProbability;
         double                                                                      tipMoveProbability;
         double                                                                      evoLogDetSaved;
         double                                                                      omegaSaved;
@@ -78,9 +79,7 @@ class BURL : public MultivariateBrownianMotionV2{
         bool                                                                        evoLnLDirty;
         bool                                                                        evoLnPDirty;
         bool                                                                        evoVcvInverseValid; // evoVcvInverse matches varianceCovarianceMatrix
-        bool                                                                        tipMeanMoved;
         bool                                                                        updateTipsOn;
-        int                                                                         savedTipIdx;
 };
 
 #endif

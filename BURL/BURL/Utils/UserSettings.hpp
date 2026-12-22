@@ -21,7 +21,6 @@ class UserSettings {
         std::string                 getInputFile(void) { checkSettings(); return inputFile; }
         std::string                 getInputTree(void) { checkSettings(); return inputTree; }
         bool                        getLogTransformData(void) { checkSettings(); return logTransformData; }
-        bool                        getMeansUseGibbs(void) { checkSettings(); return meansUseGibbs; }
         int                         getNumChains(void) { return numChains; }
         int                         getNumReps(void) { checkSettings(); return numReps; }
         int                         getNumTips(void) { checkSettings(); return numTips; }
@@ -66,7 +65,6 @@ class UserSettings {
         bool                        coverageCheck;
         bool                        dimorphism;
         bool                        logTransformData;
-        bool                        meansUseGibbs;
         bool                        runk;
         bool                        settingsInitialized;
 };

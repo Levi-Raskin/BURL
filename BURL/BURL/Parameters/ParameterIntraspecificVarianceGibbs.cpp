@@ -87,6 +87,7 @@ double ParameterIntraspecificVarianceGibbs::update(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
     drawBartlettFactor(&rng);
     completeGibbsDraw();
+    updateOmega(cholLower);
     return std::numeric_limits<double>::max(); //this is a gibbs update, hence should always be accepted
 }
 
@@ -111,7 +112,7 @@ void ParameterIntraspecificVarianceGibbs::completeGibbsDraw(void){
     Probability::InverseWishart::rvFromBartlett(value[0], scratchMat, psiNCholLower, bartlett);
 
     refreshFactorization();
-    updateOmega(cholLower);     // omega | Sigma, completing the Gibbs scan (also invalidates the cached prior)
+    useCachedLnP = false;
     version++;
 }
 

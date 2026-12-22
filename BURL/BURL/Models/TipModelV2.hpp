@@ -31,15 +31,12 @@ class TipModelV2 : public TipModelInterface {
 
         // ---- interface used by BURL ------------------------------------
         bool                                                                hasIntraspecificParameters(void) const { return numRows > 1; }
-        bool                                                                lastMoveChangedTipMean(void) const { return meanMoved; }
-        void                                                                disableVarianceMove(void);
-        bool                                                                hasWithinTipMoves(void) const { return numRows > 1 && (hasMissingData == true || updatableParameters.empty() == false); }
+        bool                                                                hasWithinTipMoves(void) const { return numRows > 1 && hasMissingData == true; }
 
         // ---- joint mean Gibbs sweep -------------------------------------
         void                                                                setMean(const Eigen::VectorXd& m);
         void                                                                commitMeanDraw(void);
         void                                                                revertMeanDraw(void);
-        void                                                                disableMeanMove(void);
         int                                                                 getNumObservations(void) const { return numRows; }
         const Eigen::VectorXd&                                              getDataMean(void);
         const Eigen::MatrixXd&                                              getVarianceCholeskyLower(void);
@@ -48,6 +45,7 @@ class TipModelV2 : public TipModelInterface {
         // ---- joint (optionally parallel) VCV sweep ----------------------
         void                                                                drawVarianceBartlett(RandomVariable* rng);
         void                                                                completeVarianceDraw(void);
+        void                                                                drawOmega(void);
         void                                                                commitVarianceDraw(void);
         void                                                                revertVarianceDraw(void);
 
@@ -57,7 +55,6 @@ class TipModelV2 : public TipModelInterface {
         double                                                              computeLnPriorProbability(void);
         void                                                                refreshLikelihoodCaches(void);
         void                                                                refreshPatternCaches(void);
-        void                                                                rebuildUpdatableParameters(void);
         void                                                                updateTipDataComplete(void);
         void                                                                updatePkGibbs(void);
         //objects ordered by memory footprint
@@ -87,7 +84,6 @@ class TipModelV2 : public TipModelInterface {
         std::vector<std::vector<int>>                                       patternRows;
         std::vector<ParameterDouble*>                                       updatedImpPkDoubles;
         std::vector<std::pair<int,int>>                                     updatedImpPkIdx;
-        std::vector<Parameter*>                                             updatableParameters; // parameters with nonzero proposal probability
         Model*                                                  model;
         ParameterIntraspecificMean*                                         taxonMean;
         ParameterIntraspecificVarianceGibbs*                                taxonVariance;
@@ -110,9 +106,6 @@ class TipModelV2 : public TipModelInterface {
         bool                                                                lnLCacheValid;
         bool                                                                patternCacheValid;
         bool                                                                hasMissingData;
-        bool                                                                gibbsPkUpdate;
-        bool                                                                meanMoved;
-        bool                                                                printFull;
         int                                                                 numCols;
         int                                                                 numRows;
         int                                                                 numImputationRejections;

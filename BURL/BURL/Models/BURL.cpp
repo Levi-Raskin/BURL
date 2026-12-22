@@ -14,6 +14,7 @@
 #include "UserSettings.hpp"
 
 #include <cmath>
+#include <algorithm>
 #include <iostream>
 #include <limits>
 #include <map>
@@ -23,11 +24,11 @@
 
 BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat) : MultivariateBrownianMotionV2(),
     updatedTipModel(nullptr),
+    pool(nullptr),
     sweepRemaining(0),
-    lastMove(MOVE_EVO_VCV),
-    jointVcvProbability(0.25),
-    jointMeanProbability(0.25),
-    tipMoveProbability(0.25),
+    numThreads(1),
+    lastMove(MOVE_SWEEP),
+    tipMoveProbability(0.75), // probability of updating missing data
     evoLogDetSaved(0.0),
     omegaSaved(1.0),
     evoLnLCached(0.0),
@@ -37,9 +38,7 @@ BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixX
     evoLnLDirty(true),
     evoLnPDirty(true),
     evoVcvInverseValid(false),
-    tipMeanMoved(false),
-    updateTipsOn(true),
-    savedTipIdx(-1){
+    updateTipsOn(true){
 
     UserSettings& settings = UserSettings::userSettings();
 
@@ -152,30 +151,21 @@ BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixX
     if(updatableTips.empty() == true){
         updateTipsOn = false;
     }else{
-        for(TipModelInterface* t : updatableTips){
-            t->disableVarianceMove();
-            if(settings.getMeansUseGibbs() == true)
-                t->disableMeanMove();
-        }
-        if(settings.getMeansUseGibbs() == false){
-            tipMoveProbability   += jointMeanProbability;
-            jointMeanProbability  = 0.0;
-        }
+        // Worker threads for the tip-VCV block of the sweep (-nt). They only pay off for large data sets and
+        // would compete with the chains for cores under MC3, so the default is serial.
+        numThreads = (settings.getNumChains() == 1) ? settings.getNumThreads() : 1;
+        if(numThreads > 1 && updatableTips.size() > 1)
+            pool = new ThreadPool(numThreads - 1);
     }
 
     for(int idx = 0; idx < (int)tipModels.size(); idx++){
         if(tipModels[idx]->hasWithinTipMoves() == true){
             withinTipMoveTips.push_back(tipModels[idx]);
-            withinTipMoveNodeIdxs.push_back(tipNodeIdxs[idx]);
         }
     }
     
-    if(withinTipMoveTips.empty() == true){
-        // no imputation to do: split the cycles over the three Gibbs blocks
-        tipMoveProbability   = 0.0;
-        jointVcvProbability  = 1.0 / 3.0;
-        jointMeanProbability = 1.0 / 3.0;
-    }
+    if(withinTipMoveTips.empty() == true)
+        tipMoveProbability = 0.0;       // nothing to impute: every cycle is a full sweep
 
     // Buffers for the saved evolutionary state (restored if a move is rejected).
     evoCholSaved.resize(numberOfTraits, numberOfTraits);
@@ -207,6 +197,7 @@ BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixX
 }
 
 BURL::~BURL(void){
+    delete pool;
     for(TipModelInterface* t : tipModels)
         delete t;
 }
@@ -270,108 +261,79 @@ double BURL::lnPriorProbability(void){
 double BURL::update(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
 
-    if(updateTipsOn == true){
-        const double u = rng.uniformRv();
+    if(updateTipsOn == true && withinTipMoveTips.empty() == false && rng.uniformRv() < tipMoveProbability){
+        lastMove = MOVE_TIP;
 
-        if(u < jointVcvProbability){
-            lastMove = MOVE_JOINT_VCV;
-            return jointVarianceSweep();
-        }
+        int drawIdx = (int)(rng.uniformRv() * withinTipMoveTips.size());
+        if(drawIdx >= (int)withinTipMoveTips.size())
+            drawIdx = (int)withinTipMoveTips.size() - 1;
 
-        if(u < jointVcvProbability + jointMeanProbability){
-            lastMove = MOVE_JOINT_MEAN;
-            return jointMeanSweep();
-        }
-
-        if(withinTipMoveTips.empty() == false &&
-           u < jointVcvProbability + jointMeanProbability + tipMoveProbability){
-            lastMove     = MOVE_TIP;
-            tipMeanMoved = false;
-
-            int drawIdx = (int)(rng.uniformRv() * withinTipMoveTips.size());
-            if(drawIdx >= (int)withinTipMoveTips.size())
-                drawIdx = (int)withinTipMoveTips.size() - 1;
-
-            updatedTipModel = withinTipMoveTips[drawIdx];
-            const double hr = updatedTipModel->update();
-
-            if(updatedTipModel->lastMoveChangedTipMean() == false)
-                return hr;
-
-            tipMeanMoved    = true;
-            savedTipIdx     = withinTipMoveNodeIdxs[drawIdx];
-            savedTipDataRow = MultivariateBrownianMotionV2::tipData.row(savedTipIdx);
-            MultivariateBrownianMotionV2::tipData.row(savedTipIdx) = updatedTipModel->getTipMean();
-            MultivariateBrownianMotionV2::instantiateIndependentContrasts();
-            evoLnLDirty = true;
-            return hr;
-        }
+        updatedTipModel = withinTipMoveTips[drawIdx];     // imputes the missing values of one tip
+        return updatedTipModel->update();
     }
 
-    lastMove = MOVE_EVO_VCV;
+    lastMove = MOVE_SWEEP;
+    return sweep();
+}
+
+// One systematic scan. Block A draws every VCV matrix (the evolutionary one and each tip's) given the current
+// means and omegas; these draws are conditionally independent, so the tip VCVs can be drawn concurrently.
+// Block B then draws every mean and every omega given the new VCV matrices.
+double BURL::sweep(void){
     drawEvolutionaryVcv();
+    if(updateTipsOn == true){
+        drawTipVariances();
+        jointMeanSweep();
+    }
+    drawOmegas();
     evoLnLDirty = true;
     evoLnPDirty = true;
     return std::numeric_limits<double>::max();
 }
 
+void BURL::drawOmegas(void){
+    updateOmega(evoChol);
+    for(TipModelInterface* t : updatableTips)
+        t->drawOmega();
+}
+
 void BURL::updateForAcceptance(void){
     switch(lastMove){
-        case MOVE_JOINT_VCV:
-            for(TipModelInterface* t : updatableTips)
+        case MOVE_SWEEP:
+            for(TipModelInterface* t : updatableTips){
                 t->commitVarianceDraw();
-            break;
-        case MOVE_JOINT_MEAN:
-            for(TipModelInterface* t : updatableTips)
                 t->commitMeanDraw();
+            }
             evoLnLAccepted = evoLnLCached;
+            evoLnPAccepted = evoLnPCached;
             break;
         case MOVE_TIP:
             updatedTipModel->updateForAcceptance();
-            if(tipMeanMoved == true)
-                evoLnLAccepted = evoLnLCached;
-            break;
-        case MOVE_EVO_VCV:
-            evoLnLAccepted = evoLnLCached;
-            evoLnPAccepted = evoLnPCached;
             break;
     }
 }
 
 void BURL::updateForRejection(void){
     switch(lastMove){
-        case MOVE_JOINT_VCV:
-            for(TipModelInterface* t : updatableTips)
-                t->revertVarianceDraw();
-            break;
-        case MOVE_JOINT_MEAN:
+        case MOVE_SWEEP:
             for(int k = 0; k < (int)updatableTips.size(); k++){
+                updatableTips[k]->revertVarianceDraw();
                 updatableTips[k]->revertMeanDraw();
                 MultivariateBrownianMotionV2::tipData.row(updatableTipNodeIdxs[k]) = updatableTips[k]->getTipMean();
             }
-            MultivariateBrownianMotionV2::instantiateIndependentContrasts();
-            evoLnLCached = evoLnLAccepted;
-            evoLnLDirty  = false;
-            break;
-        case MOVE_TIP:
-            updatedTipModel->updateForRejection();
-            if(tipMeanMoved == true){
-                MultivariateBrownianMotionV2::tipData.row(savedTipIdx) = savedTipDataRow;
-                MultivariateBrownianMotionV2::instantiateIndependentContrasts();
-                evoLnLCached = evoLnLAccepted;   // state restored -> old value is valid again
-                evoLnLDirty  = false;
-            }
-            break;
-        case MOVE_EVO_VCV:
             varianceCovarianceMatrix = evoVcvSaved;
             evoChol      = evoCholSaved;
             evoLogDet    = evoLogDetSaved;
             setOmega(omegaSaved);
             evoVcvInverseValid = false;
+            MultivariateBrownianMotionV2::instantiateIndependentContrasts();
             evoLnLCached = evoLnLAccepted;
             evoLnPCached = evoLnPAccepted;
             evoLnLDirty  = false;
             evoLnPDirty  = false;
+            break;
+        case MOVE_TIP:
+            updatedTipModel->updateForRejection();
             break;
     }
 }
@@ -446,23 +408,50 @@ void BURL::drawEvolutionaryVcv(void){
     evoLogDetSaved = evoLogDet;
     omegaSaved     = omega;
 
-    // one Gibbs scan: Sigma | omega, contrasts (also refreshes evoChol and evoLogDet), then omega | Sigma
+    // Sigma | omega, contrasts (also refreshes evoChol and evoLogDet); omega itself is drawn in drawOmegas
     updateVarianceCovarianceMatrix();
-    updateOmega(evoChol);
     evoVcvInverseValid = false;
 }
 
 // ------- intraspecific VCVs ------- //
 
-double BURL::jointVarianceSweep(void){
-    RandomVariable& rng = RandomVariable::randomVariableInstance();
+void BURL::drawTipVariances(void){
+    const int n = (int)updatableTips.size();
+    auto drawRange = [this](int lo, int hi){
+        RandomVariable& rng = RandomVariable::randomVariableInstance();   // thread-local: every thread has its own stream
+        for(int k = lo; k < hi; k++){
+            updatableTips[k]->drawVarianceBartlett(&rng);
+            updatableTips[k]->completeVarianceDraw();
+        }
+    };
 
-    for(TipModelInterface* t : updatableTips)
-        t->drawVarianceBartlett(&rng);
-    for(TipModelInterface* t : updatableTips)
-        t->completeVarianceDraw();
-        
-    return std::numeric_limits<double>::max();
+    if(pool == nullptr){
+        drawRange(0, n);
+        return;
+    }
+
+    // the calling thread takes the first chunk; the pool takes the rest
+    const int chunk     = (n + numThreads - 1) / numThreads;
+    const int numChunks = (n + chunk - 1) / chunk;
+    {
+        std::lock_guard<std::mutex> lk(sweepMutex);
+        sweepRemaining = numChunks - 1;
+    }
+    for(int c = 1; c < numChunks; c++){
+        const int lo = c * chunk;
+        const int hi = std::min(n, lo + chunk);
+        pool->enqueue([this, drawRange, lo, hi]{
+            drawRange(lo, hi);
+            {
+                std::lock_guard<std::mutex> lk(sweepMutex);
+                sweepRemaining--;
+            }
+            sweepCv.notify_one();
+        });
+    }
+    drawRange(0, std::min(n, chunk));
+    std::unique_lock<std::mutex> lk(sweepMutex);
+    sweepCv.wait(lk, [this]{ return sweepRemaining == 0; });
 }
 
 // ------- intraspecific means ------- //

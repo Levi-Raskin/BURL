@@ -30,11 +30,10 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     outputFile      = "";
     chainLength     = 100;
     numChains       = 1;
-    numThreads      = 4;
+    numThreads      = 1;
     printFrequency  = 1;
     sampleFrequency = 1;
     logTransformData = false;
-    meansUseGibbs = true;
     dimorphism = false;
     coverageCheck = false;
     runk = false;
@@ -52,7 +51,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-nt", "-log", "-citation", "-mh_means", "-dimorphism", "-coverage", "-help", "-h"
+        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-nt", "-log", "-citation", "-dimorphism", "-coverage", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk"
@@ -72,10 +71,6 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         if (arg == "-help" || arg == "-h") {
             printHelp();
             return;
-        }
-        
-        if (arg == "-mh_means"){
-            meansUseGibbs = false;
         }
         
         if (arg == "-dimorphism"){
@@ -191,14 +186,14 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         sampleFrequency = 1;
     }
 
-    if (numThreads >= maxNumThreads) {
+    if (numThreads > 1 && numThreads >= maxNumThreads) {
         Msg::warning("Requested " + std::to_string(numThreads) +
                      " threads, but only " + std::to_string(maxNumThreads) +
                      " available; capping at " + std::to_string(maxNumThreads - 1) + ".");
         numThreads = maxNumThreads - 1;
     }
 
-    if (numThreads > numChains) {
+    if (numChains > 1 && numThreads > numChains) {
         Msg::warning("Threads (" + std::to_string(numThreads) +
                      ") cannot exceed chains (" + std::to_string(numChains) +
                      "); reducing threads to match.");
@@ -258,9 +253,8 @@ void UserSettings::printHelp(void){
     std::cout << "  -n  <int>     Chain length\n";
     std::cout << "  -p  <int>     Print frequency\n";
     std::cout << "  -s  <int>     Sample frequency\n";
-    std::cout << "  -nt <int>     Number of threads\n";
+    std::cout << "  -nt <int>     Threads for the tip-VCV sweep (default 1; only helps for large data sets)\n";
     std::cout << "  -log <T/F>    Log-transform data (T/true or F/false)\n";
-    std::cout << "  -mh_means     Include this flag to use Metropolis-Hastings move on means instead of Gibbs\n";
     std::cout << "-----------------------------------------------------------------------\n";
     std::cout << "  -citation     Print citation and version information for this command line interface\n";
 }
@@ -286,7 +280,6 @@ void UserSettings::writeLog(void){
     log << "Print-to-screen frequency:             " << printFrequency << "\n";
     log << "Chain sampling frequency:              " << sampleFrequency << "\n";
     log << "Log-transform data:                    " << (logTransformData ? "true" : "false") << "\n";
-    log << "Gibbs sampler for means:               " << meansUseGibbs <<"\n";
     log.close();
 
 }

@@ -71,6 +71,7 @@ int main(int argc, const char* argv[]) {
                     s.startIncrement();
                     mcmc.run();
                     s.endIncrement();
+                    delete perikymataModel;     // releases the sweep's worker threads
                 }
                 
                 // Check coverage

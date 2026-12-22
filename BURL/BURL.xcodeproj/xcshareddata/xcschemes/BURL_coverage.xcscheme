@@ -69,11 +69,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-c 1"
-            isEnabled = "NO">
-         </CommandLineArgument>
-         <CommandLineArgument
-            argument = "-nt 1"
+            argument = "-nt 8"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument

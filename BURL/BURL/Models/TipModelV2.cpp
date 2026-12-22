@@ -6,7 +6,6 @@
 #include "BURL.hpp"
 #include "Probability.hpp"
 #include "TipModelV2.hpp"
-#include "UserSettings.hpp"
 
 #include <cmath>
 #include <iostream>
@@ -29,16 +28,11 @@ TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : TipModelInt
     acceptedLnL(0.0), acceptedLnP(0.0),
     lnLDirty(true), lnPDirty(true),
     lnLCacheValid(false), patternCacheValid(false),
-    hasMissingData(false), gibbsPkUpdate(false), meanMoved(false),
-    printFull(false),
+    hasMissingData(false),
     numCols((int)d.cols()),
     numRows((int)d.rows()),
     numImputationRejections(0), numImputationAcceptances(0){
     
-    UserSettings& settings = UserSettings::userSettings();
-    if(settings.getMeansUseGibbs() == false)
-        printFull = true;
-
     //Data wrangling and setting up tipDataComplete and missingPkVals objects
     for(int i = 0; i < tipDataIncomplete.rows(); i++){
         for(int j = 0; j < tipDataIncomplete.cols(); j++){
@@ -118,19 +112,15 @@ TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : TipModelInt
     if(numRows > 1){
         taxonVariance = new ParameterIntraspecificVarianceGibbs(1.0, tipName + "_vcv", &tipDataComplete, this);
         taxonVariance->setParmPrintConsole(false);
-        taxonMean = new ParameterIntraspecificMean(10.0, tipName + "_mean", &tipDataComplete, m);
-        taxonVariance->setParmPrintConsole(false);
+        taxonMean = new ParameterIntraspecificMean(10.0, tipName + "_mean", &tipDataComplete);
         parameters.push_back(taxonMean);
         parameters.push_back(taxonVariance);
-        taxonMean->setVarianceCovarianceMatrix(taxonVariance);
         taxonVariance->setMean(taxonMean);
 
         taxonVariance->update();
         taxonVariance->updateForAcceptance();
 
         hasMissingData = tipDataIncomplete.array().isNaN().any();
-
-        rebuildUpdatableParameters();
 
         //preallocs
         xDiff.resize(numCols);
@@ -228,12 +218,7 @@ std::vector<double> TipModelV2::getParameterString(void){
 }
 
 void TipModelV2::print(void){
-    if(numRows > 1 && printFull == true){
-        std::cout << " -- ";
-        for(Parameter* p : parameters)
-            if(p->getParmPrintConsole() == true)
-                std::cout << p->getName() << " a/r: " << p->getAcceptanceRatio() << " " << p->getAdaptiveProposalActive() << "\n";
-    }else if (numRows > 1 && printFull == false){
+    if(numRows > 1){
         for(Parameter* p : parameters)
             if(p->getParmPrintConsole() == true)
                 std::cout << p->getName() << " a/r: " << p->getAcceptanceRatio() << " " << p->getAdaptiveProposalActive();
@@ -297,86 +282,25 @@ double TipModelV2::computeLnPriorProbability(void){
 
 #pragma mark - Proposal mechanisms
 
-void TipModelV2::rebuildUpdatableParameters(void){
-    double sum = 0.0;
-    for (Parameter* p : parameters)
-        sum += p->getProposalProbability();
-    if(sum > 0.0)
-        for (Parameter* p : parameters)
-            p->setProposalProbability(p->getProposalProbability()/sum);
-
-    updatableParameters.clear();
-    for (Parameter* p : parameters)
-        if (p->getProposalProbability() > 0.0)
-            updatableParameters.push_back(p);
-}
-
-void TipModelV2::disableVarianceMove(void){
-    if(numRows == 1)
-        return;
-    taxonVariance->setProposalProbability(0.0);
-    rebuildUpdatableParameters();
-}
-
-void TipModelV2::disableMeanMove(void){
-    if(numRows == 1)
-        return;
-    taxonMean->setProposalProbability(0.0);
-    taxonMean->setParmPrintConsole(false);
-    rebuildUpdatableParameters();
-}
-
+// Imputes the missing values of this tip (Gibbs); the means and VCV are drawn in BURL's sweep.
 double TipModelV2::update(void){
     if(numRows == 1)
         return 0.0;
-    RandomVariable& rng = RandomVariable::randomVariableInstance();
-    meanMoved = false;
+    if(hasMissingData == false)
+        Msg::error("nothing to impute within " + tipName + "; it should not be in BURL's tip-move list");
 
-    const bool onlyImputation = updatableParameters.empty();
-    if(onlyImputation == true && hasMissingData == false)
-        Msg::error("nothing left to update within " + tipName + "; it should not be in BURL's tip-move list");
-
-    if(hasMissingData == true && (onlyImputation == true || rng.uniformRv() < 0.1)){
-        gibbsPkUpdate = true;
-        updatePkGibbs();
-        lnLDirty = true;
-        lnPDirty = false;   // the IW prior on Sigma is untouched by imputation
-        return std::numeric_limits<double>::max();
-    }else{
-        gibbsPkUpdate = false;
-        Parameter* parm = nullptr;
-        double sum = 0.0;
-        double u = rng.uniformRv();
-        for (Parameter* p : updatableParameters)
-            {
-            sum += p->getProposalProbability();
-            if (u < sum)
-                {
-                parm = p;
-                break;
-                }
-            }
-        if (parm == nullptr)
-            parm = updatableParameters.back();
-        updatedParameter = parm;
-        double hr = updatedParameter->update();
-        meanMoved = (parm == static_cast<Parameter*>(taxonMean));
-        lnLDirty  = true;
-        lnPDirty  = (meanMoved == false); // prior depends on Sigma only
-        return hr;
-    }
+    updatePkGibbs();
+    lnLDirty = true;
+    lnPDirty = false;   // the IW prior on Sigma is untouched by imputation
+    return std::numeric_limits<double>::max();
 }
 
 void TipModelV2::updateForAcceptance(void){
     if(numRows > 1){
-        if(gibbsPkUpdate == true){
-            //tipDataComplete is already updated; no need to rebuild it
-            numImputationAcceptances++;
-            for(ParameterDouble* p : updatedImpPkDoubles)
-                p->updateForAcceptance();
-        }else{
-            updatedParameter->updateForAcceptance();
-        }
+        //tipDataComplete is already updated; no need to rebuild it
+        numImputationAcceptances++;
+        for(ParameterDouble* p : updatedImpPkDoubles)
+            p->updateForAcceptance();
         acceptedLnL = lnLikelihood();
         acceptedLnP = lnPriorProbability();
     }
@@ -384,17 +308,13 @@ void TipModelV2::updateForAcceptance(void){
 
 void TipModelV2::updateForRejection(void){
     if(numRows > 1){
-        if(gibbsPkUpdate == true){
-            numImputationRejections++;
-            for(size_t k = 0; k < updatedImpPkDoubles.size(); k++){
-                updatedImpPkDoubles[k]->updateForRejection();
-                tipDataComplete(updatedImpPkIdx[k].first, updatedImpPkIdx[k].second) = updatedImpPkDoubles[k]->getValue();
-            }
-            dataVersion++;
-            taxonVariance->markDataDirty();
-        }else{
-            updatedParameter->updateForRejection();
+        numImputationRejections++;
+        for(size_t k = 0; k < updatedImpPkDoubles.size(); k++){
+            updatedImpPkDoubles[k]->updateForRejection();
+            tipDataComplete(updatedImpPkIdx[k].first, updatedImpPkIdx[k].second) = updatedImpPkDoubles[k]->getValue();
         }
+        dataVersion++;
+        taxonVariance->markDataDirty();
         cachedLnL = acceptedLnL;
         cachedLnP = acceptedLnP;
         lnLDirty  = false;
@@ -462,18 +382,23 @@ void TipModelV2::completeVarianceDraw(void){
     if(numRows == 1)
         return;
     taxonVariance->completeGibbsDraw();
-    cachedLnL = computeLnLikelihood();
-    cachedLnP = computeLnPriorProbability();
-    lnLDirty  = false;
-    lnPDirty  = false;
+    lnLDirty = true;    // likelihood and prior are evaluated lazily, once the rest of the sweep has finished
+    lnPDirty = true;
+}
+
+void TipModelV2::drawOmega(void){
+    if(numRows == 1)
+        return;
+    taxonVariance->updateOmega(taxonVariance->getCholeskyLower());
+    lnPDirty = true;
 }
 
 void TipModelV2::commitVarianceDraw(void){
     if(numRows == 1)
         return;
     taxonVariance->updateForAcceptance();
-    acceptedLnL = cachedLnL;
-    acceptedLnP = cachedLnP;
+    acceptedLnL = lnLikelihood();
+    acceptedLnP = lnPriorProbability();
 }
 
 void TipModelV2::revertVarianceDraw(void){
