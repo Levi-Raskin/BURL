@@ -3,7 +3,8 @@ Input tree file name:
 Output file name:                      /Users/levir/Documents/GitHub/BURL/test
 Chain length:                          100000
 Number of chains:                      1
-Number of threads:                     5
+Number of threads:                     1
+Shared intraspecific VCV:              true
 Print-to-screen frequency:             1000
 Chain sampling frequency:              100
 Log-transform data:                    false

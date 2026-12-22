@@ -35,6 +35,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     sampleFrequency = 1;
     logTransformData = false;
     coverageCheck = false;
+    sharedVCV = false;
     runk = false;
     numReps = 1;
     numTips = 0;
@@ -50,7 +51,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-nt", "-log", "-citation", "-coverage", "-help", "-h"
+        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-nt", "-log", "-citation", "-coverage", "-sharedIntraspecific", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk"
@@ -75,6 +76,10 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
                 
         if (arg == "-coverage"){
             coverageCheck = true;
+        }
+        
+        if (arg == "-sharedIntraspecific"){
+            sharedVCV = true;
         }
         
         if (arg == "-citation"){
@@ -204,7 +209,11 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     if (outputFile.empty())
         Msg::error("No output file specified (-o). Use -help for usage.");
-
+    
+    if(sharedVCV == true && numThreads > 1){
+        numThreads = 1;
+        Msg::warning("SharedVCV is not parallelized; numThreads > 1 does nothing");
+    }
     if (coverageCheck == true) {
         if (numTips < 3)
             Msg::error("Coverage check requires -ntips >= 3. Use -help for usage.");
@@ -234,6 +243,7 @@ void UserSettings::print(void) {
     std::cout << "Chain length:                          " << chainLength << std::endl;
     std::cout << "Number of chains:                      " << numChains << std::endl;
     std::cout << "Number of threads:                     " << numThreads << std::endl;
+    std::cout << "Shared intraspecific VCV:              " << (sharedVCV ? "true" : "false") << std::endl;
     std::cout << "Print-to-screen frequency:             " << printFrequency << std::endl;
     std::cout << "Chain sampling frequency:              " << sampleFrequency << std::endl;
     std::cout << "-----------------------------------------------------------------------" << std::endl;
@@ -251,6 +261,8 @@ void UserSettings::printHelp(void){
     std::cout << "  -p  <int>     Print frequency\n";
     std::cout << "  -s  <int>     Sample frequency\n";
     std::cout << "  -nt <int>     Threads for the tip-VCV sweep (default 1; only helps for large data sets)\n";
+    std::cout << "  -sharedIntraspecific\n";
+    std::cout << "                One intraspecific VCV shared by all taxa (serial; ignores -nt)\n";
     std::cout << "  -log <T/F>    Log-transform data (T/true or F/false)\n";
     std::cout << "-----------------------------------------------------------------------\n";
     std::cout << "  -citation     Print citation and version information for this command line interface\n";
@@ -274,6 +286,7 @@ void UserSettings::writeLog(void){
     log << "Chain length:                          " << chainLength << "\n";
     log << "Number of chains:                      " << numChains << "\n";
     log << "Number of threads:                     " << numThreads << "\n";
+    log << "Shared intraspecific VCV:              " << (sharedVCV ? "true" : "false") << "\n";
     log << "Print-to-screen frequency:             " << printFrequency << "\n";
     log << "Chain sampling frequency:              " << sampleFrequency << "\n";
     log << "Log-transform data:                    " << (logTransformData ? "true" : "false") << "\n";

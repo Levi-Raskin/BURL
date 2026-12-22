@@ -116,6 +116,18 @@ void ParameterIntraspecificVarianceGibbs::completeGibbsDraw(void){
     version++;
 }
 
+// Makes this parameter carry another parameter's VCV (BURLSharedVCV mirrors its shared VCV into every tip). The data
+// moments and the saved state are not touched: the caller commits or reverts the copy like any other draw.
+void ParameterIntraspecificVarianceGibbs::copyStateFrom(ParameterIntraspecificVarianceGibbs& src){
+    value[0]  = src.value[0];
+    cholLower = src.cholLower;
+    logDet    = src.logDet;
+    inverse   = src.getInverse();
+    setOmega(src.omega);        // psi, its Cholesky factor, the normalizing constant; invalidates the cached prior
+    version++;
+    inverseVersion = version;   // the copied inverse belongs to the copied VCV
+}
+
 void ParameterIntraspecificVarianceGibbs::setOmega(double w){
     if(!(w > 0.0) || !std::isfinite(w))
         Msg::error("omega must be positive and finite for " + parmName);

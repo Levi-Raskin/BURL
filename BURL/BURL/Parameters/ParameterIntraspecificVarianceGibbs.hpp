@@ -15,6 +15,7 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
 
     public:
                                                         ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, Model* p);
+        void                                            copyStateFrom(ParameterIntraspecificVarianceGibbs& src); // Sigma, its factorization and inverse, and omega
         void                                            drawBartlettFactor(RandomVariable* rng);
         void                                            completeGibbsDraw(void);
         double                                          getAcceptanceRatio(void) { return ((double)numAcceptances)/((double)(numAcceptances+numRejections)); }

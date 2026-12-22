@@ -97,7 +97,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-citation"
+            argument = "-sharedIntraspecific"
             isEnabled = "YES">
          </CommandLineArgument>
       </CommandLineArguments>

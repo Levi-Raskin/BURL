@@ -10,8 +10,6 @@
 #include <vector>
 
 class ParameterMatrix;
-class ParameterRates;
-class ParameterVectorDouble;
 class TipModelV2;
 class TipModelInterface;
 class TipModel;
@@ -32,13 +30,13 @@ class BURL : public MultivariateBrownianMotionV2{
         void                                                                        updateForAcceptance(void) override;
         void                                                                        updateForRejection(void) override;
         
-    private:
+    protected:
         enum MoveType { MOVE_TIP, MOVE_SWEEP };
         //functions
         double                                                                      sweep(void);
         double                                                                      jointMeanSweep(void);
         void                                                                        prepareMeanDraw(int k);
-        void                                                                        drawTipBlock(void);
+        virtual void                                                                drawTipBlock(void);
         void                                                                        buildPhylogeneticPrecision(void);
         void                                                                        drawEvolutionaryVcv(void);
         void                                                                        refreshEvoVcvInverse(void);

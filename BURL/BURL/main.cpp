@@ -1,4 +1,5 @@
-#include "BURL.hpp"
+#include "Models/BURL.hpp"
+#include "Models/BURLSharedVCV.hpp"
 #include "Mcmc.hpp"
 #include "Msg.hpp"
 #include "MetropolisCoupledMcmc.hpp"
@@ -58,15 +59,25 @@ int main(int argc, const char* argv[]) {
                 if(numChains > 1){
                     std::vector<Model*> perikymataModels;
                     perikymataModels.resize(numChains);
-                    for(int c = 0; c < numChains; c++)
-                        perikymataModels[c] = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                    for(int c = 0; c < numChains; c++){
+                        if(settings.getSharedVCV() == false)
+                            perikymataModels[c] = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                        else
+                            perikymataModels[c] = new BURLSharedVCV(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                    }
 
                     MetropolisCoupledMcmc mcmc(numCycles, pf, sf, perikymataModels);
                     s.startIncrement();
                     mcmc.run();
                     s.endIncrement();
                 } else if (numChains == 1){
-                    Model* perikymataModel = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                    Model* perikymataModel = nullptr;
+                    
+                    if(settings.getSharedVCV() == false)
+                        perikymataModel = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                    else
+                        perikymataModel = new BURLSharedVCV(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+
                     Mcmc mcmc(numCycles, pf, sf, perikymataModel);
                     s.startIncrement();
                     mcmc.run();
@@ -147,7 +158,13 @@ int main(int argc, const char* argv[]) {
         }else if (numChains == 1){
             std::cout << "Running standard MCMC \n";
             std::cout << "-----------------------------------------------------------------------" << std::endl;
-            Model* model = new BURL(&tree, rawReadDatNames, &readDat);
+            Model* model = nullptr;
+            
+            if(settings.getSharedVCV() == false)
+                model = new BURL(&tree, rawReadDatNames, &readDat);
+            else
+                model = new BURLSharedVCV(&tree, rawReadDatNames, &readDat);
+                
             Mcmc mcmc(numCycles, pf, sf, model);
             mcmc.run();
         }

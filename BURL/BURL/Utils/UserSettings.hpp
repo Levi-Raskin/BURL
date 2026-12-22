@@ -32,6 +32,7 @@ class UserSettings {
         bool                        getRankUniformTesting(void) { checkSettings(); return runk; }
         std::string                 getReadDataType(void) { checkSettings(); return readDatDatatype; }
         int                         getSampleFrequency(void) { checkSettings(); return sampleFrequency; }
+        bool                        getSharedVCV(void) { checkSettings(); return sharedVCV; }
         void                        print(void);
         void                        printHelp(void);
         void                        startTiming(void);
@@ -65,6 +66,7 @@ class UserSettings {
         bool                        logTransformData;
         bool                        runk;
         bool                        settingsInitialized;
+        bool                        sharedVCV;
 };
 
 #endif

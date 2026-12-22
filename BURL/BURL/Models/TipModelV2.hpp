@@ -49,6 +49,11 @@ class TipModelV2 : public TipModelInterface {
         void                                                                commitVarianceDraw(void);
         void                                                                revertVarianceDraw(void);
 
+        // ---- one VCV shared by all tips (BURLSharedVCV) -----------------
+        void                                                                adoptVariance(ParameterIntraspecificVarianceGibbs& shared);
+        const Eigen::MatrixXd&                                              getCompleteData(void) { return tipDataComplete; }
+        void                                                                setReportsVariance(bool b) { reportsVariance = b; }
+
     private:
         //functions
         double                                                              computeLnLikelihood(void);
@@ -105,6 +110,7 @@ class TipModelV2 : public TipModelInterface {
         bool                                                                lnPDirty;
         bool                                                                lnLCacheValid;
         bool                                                                patternCacheValid;
+        bool                                                                reportsVariance;   // false when the model owns the VCV (BURLSharedVCV)
         bool                                                                hasMissingData;
         int                                                                 numCols;
         int                                                                 numRows;

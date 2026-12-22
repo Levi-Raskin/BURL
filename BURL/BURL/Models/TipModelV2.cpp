@@ -28,6 +28,7 @@ TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : TipModelInt
     acceptedLnL(0.0), acceptedLnP(0.0),
     lnLDirty(true), lnPDirty(true),
     lnLCacheValid(false), patternCacheValid(false),
+    reportsVariance(true),
     hasMissingData(false),
     numCols((int)d.cols()),
     numRows((int)d.rows()),
@@ -179,6 +180,8 @@ std::vector<std::string> TipModelV2::getParameterNames(void){
             for(int i = 0; i < numCols; i++)
                 parmNames.push_back(pim->getName()+ "_" + std::to_string(i));
         }else if(piv != nullptr){
+            if(reportsVariance == false)
+                continue;
             for(int i = 0; i < numCols; i++)
                 for(int j = 0; j < numCols; j++)
                     parmNames.push_back(piv->getName() + "_(" + std::to_string(i) + "," +  std::to_string(j) + ")");
@@ -186,7 +189,7 @@ std::vector<std::string> TipModelV2::getParameterNames(void){
             parmNames.push_back(parameters[p]->getName());
         }
     }
-    if(numRows > 1)     // a single-observation tip has no intraspecific VCV, hence no omega
+    if(numRows > 1 && reportsVariance == true)     // a single-observation tip has no intraspecific VCV, hence no omega
         parmNames.push_back(tipName + "_omega");
     return parmNames;
 }
@@ -204,6 +207,8 @@ std::vector<double> TipModelV2::getParameterString(void){
             for(int k = 0; k < scratchVec.size(); k++)
                 parmValues.push_back(scratchVec(k));
         }else if(piv != nullptr){
+            if(reportsVariance == false)
+                continue;
             scratchMat = piv->getValue();
             for(int r = 0; r < scratchMat.rows(); r++)
                 for(int c = 0; c < scratchMat.cols(); c++)
@@ -212,7 +217,7 @@ std::vector<double> TipModelV2::getParameterString(void){
             parmValues.push_back(-1.0);
         }
     }
-    if(numRows > 1)
+    if(numRows > 1 && reportsVariance == true)
         parmValues.push_back(taxonVariance->getOmega());
     return parmValues;
 }
@@ -223,6 +228,16 @@ void TipModelV2::print(void){
             if(p->getParmPrintConsole() == true)
                 std::cout << p->getName() << " a/r: " << p->getAcceptanceRatio() << " " << p->getAdaptiveProposalActive();
     }
+}
+
+// BURLSharedVCV draws one VCV for all tips. Each tip keeps its own parameter object, which holds the tip's data
+// moments and caches, and that object is made to carry the shared value.
+void TipModelV2::adoptVariance(ParameterIntraspecificVarianceGibbs& shared){
+    if(numRows == 1)
+        return;
+    taxonVariance->copyStateFrom(shared);
+    lnLDirty = true;    // evaluated lazily, as after completeVarianceDraw
+    lnPDirty = true;
 }
 
 #pragma mark - Probability calculations

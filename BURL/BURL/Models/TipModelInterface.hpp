@@ -4,6 +4,7 @@
 #include "Model.hpp"
 #include "Eigen/Dense"
 
+class ParameterIntraspecificVarianceGibbs;
 class RandomVariable;
 
 class TipModelInterface : public Model{
@@ -31,6 +32,11 @@ class TipModelInterface : public Model{
         virtual void                                                        drawOmega(void) = 0;        // omega_i | Sigma_i
         virtual void                                                        commitVarianceDraw(void) = 0;
         virtual void                                                        revertVarianceDraw(void) = 0;
+
+        // ---- one VCV shared by all tips (BURLSharedVCV) -----------------
+        virtual void                                                        adoptVariance(ParameterIntraspecificVarianceGibbs& shared) = 0; // copy the shared VCV into this tip
+        virtual const Eigen::MatrixXd&                                      getCompleteData(void) = 0;  // the observations, with imputed values filled in
+        virtual void                                                        setReportsVariance(bool b) = 0; // false: the model reports the VCV and omega once, not per tip
 };
 
 #endif /* TipModelInterface_hpp */

@@ -36,6 +36,8 @@ class SimulateData{
         Eigen::VectorXi                         imputedInCredInt;   // nimp
         int                                     omegaInCredInt;     // replicates whose true omega was in its credible interval
         int                                     tipOmegaInCredInt;  // (replicate, tip) pairs whose true omega_i was in its credible interval
+        Eigen::MatrixXi                         sharedVCVInCredInt; // ntraits × ntraits (shared intraspecific VCV model)
+        int                                     sharedOmegaInCredInt; // replicates whose true shared omega was in its credible interval
         
         std::vector<double>                     evoVCVRepCoverage;
         std::vector<double>                     tipVCVRepCoverage;
@@ -56,6 +58,9 @@ class SimulateData{
         std::map<std::string, Eigen::VectorXd>  trueTipMeans;
         std::map<std::string, Eigen::MatrixXd>  trueTipVCVs;
         std::map<std::string, double>           trueTipOmegas;      // omega_i, the hyper-prior draw that scaled each tip VCV's prior
+        Eigen::MatrixXd                         trueSharedVCV;      // shared intraspecific VCV model: the one VCV that every tip's data were drawn with
+        double                                  trueSharedOmega;    // ... and the hyper-prior draw that scaled its prior
+        bool                                    sharedVCV;          // simulate and check the shared intraspecific VCV model
         std::map<std::string, int>              tipNameToIndex;
         std::vector<std::string>                tipNames;
         std::map<std::pair<int, int>, double>   trueMissingValues;
