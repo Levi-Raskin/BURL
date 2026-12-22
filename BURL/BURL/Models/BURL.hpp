@@ -37,14 +37,17 @@ class BURL : public MultivariateBrownianMotionV2{
         //functions
         double                                                                      sweep(void);
         double                                                                      jointMeanSweep(void);
-        void                                                                        drawOmegas(void);
-        void                                                                        drawTipVariances(void);
+        void                                                                        prepareMeanDraw(int k);
+        void                                                                        drawTipBlock(void);
         void                                                                        buildPhylogeneticPrecision(void);
         void                                                                        drawEvolutionaryVcv(void);
+        void                                                                        refreshEvoVcvInverse(void);
         //objects in order of memory footprint
         std::vector<TipModelInterface*>                                             tipModels;
         std::vector<TipModelInterface*>                                             updatableTips;   // tips with >1 observation
         std::vector<TipModelInterface*>                                             withinTipMoveTips; // tips that still own a move
+        std::vector<Eigen::LLT<Eigen::MatrixXd>>                                    meanPrecisionLlt;   // Cholesky of Lambda_k = n_k Sigma_k^-1 + q_kk Sigma_evo^-1, one per updatable tip
+        std::vector<Eigen::VectorXd>                                                meanDataRhs;        // n_k Sigma_k^-1 ybar_k, one per updatable tip
         std::vector<int>                                                            updatableTipNodeIdxs;
         std::vector<int>                                                            tipNodeIdxs;
         std::vector<std::string>                                                    tipNames;
@@ -57,13 +60,10 @@ class BURL : public MultivariateBrownianMotionV2{
         Eigen::MatrixXd                                                             evoVcvSaved;
         Eigen::MatrixXd                                                             phyloPrecision;
         Eigen::MatrixXd                                                             evoVcvInverse;
-        Eigen::MatrixXd                                                             meanPrecision;      // Lambda_i
-        Eigen::MatrixXd                                                             meanDataPrecision;  // n_i Sigma_i^-1
         Eigen::VectorXd                                                             meanRhs;
         Eigen::VectorXd                                                             meanDraw;
         Eigen::VectorXd                                                             meanNoise;
         Eigen::VectorXd                                                             phyloNeighborSum;   // sum_{j != i} Q_ij mu_j
-        Eigen::LLT<Eigen::MatrixXd>                                                 lltMeanPrecision;
         std::mutex                                                                  sweepMutex;
         std::condition_variable                                                     sweepCv;
         int                                                                         sweepRemaining;

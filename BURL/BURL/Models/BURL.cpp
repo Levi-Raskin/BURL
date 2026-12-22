@@ -173,8 +173,8 @@ BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixX
 
     // Buffers for the mean full conditional.
     evoVcvInverse.resize(numberOfTraits, numberOfTraits);
-    meanPrecision.resize(numberOfTraits, numberOfTraits);
-    meanDataPrecision.resize(numberOfTraits, numberOfTraits);
+    meanPrecisionLlt.resize(updatableTips.size());
+    meanDataRhs.assign(updatableTips.size(), Eigen::VectorXd::Zero(numberOfTraits));
     meanRhs.resize(numberOfTraits);
     meanDraw.resize(numberOfTraits);
     meanNoise.resize(numberOfTraits);
@@ -276,25 +276,21 @@ double BURL::update(void){
     return sweep();
 }
 
-// One systematic scan. Block A draws every VCV matrix (the evolutionary one and each tip's) given the current
-// means and omegas; these draws are conditionally independent, so the tip VCVs can be drawn concurrently.
-// Block B then draws every mean and every omega given the new VCV matrices.
+// One systematic scan. Block A draws the evolutionary VCV and then, for every tip, its VCV, its omega and the
+// factorization of its mean full conditional. Those per-tip steps depend only on that tip's own state and on the
+// evolutionary VCV, so the tips run concurrently. Block B then draws the means one tip at a time (Gauss-Seidel:
+// each mean conditions on its relatives' current means) and finally the evolutionary omega.
 double BURL::sweep(void){
     drawEvolutionaryVcv();
     if(updateTipsOn == true){
-        drawTipVariances();
+        refreshEvoVcvInverse();
+        drawTipBlock();
         jointMeanSweep();
     }
-    drawOmegas();
+    updateOmega(evoChol);
     evoLnLDirty = true;
     evoLnPDirty = true;
     return std::numeric_limits<double>::max();
-}
-
-void BURL::drawOmegas(void){
-    updateOmega(evoChol);
-    for(TipModelInterface* t : updatableTips)
-        t->drawOmega();
 }
 
 void BURL::updateForAcceptance(void){
@@ -408,20 +404,25 @@ void BURL::drawEvolutionaryVcv(void){
     evoLogDetSaved = evoLogDet;
     omegaSaved     = omega;
 
-    // Sigma | omega, contrasts (also refreshes evoChol and evoLogDet); omega itself is drawn in drawOmegas
+    // Sigma | omega, contrasts (also refreshes evoChol and evoLogDet); omega itself is drawn at the end of sweep()
     updateVarianceCovarianceMatrix();
     evoVcvInverseValid = false;
 }
 
 // ------- intraspecific VCVs ------- //
 
-void BURL::drawTipVariances(void){
+// Per tip: Sigma_k | mean, omega_k; then omega_k | Sigma_k; then the parts of the mean full conditional that do not
+// involve the other tips' means. Each iteration touches only tip k (and reads the evolutionary VCV inverse and the
+// phylogenetic precision), so iterations can run on different threads.
+void BURL::drawTipBlock(void){
     const int n = (int)updatableTips.size();
     auto drawRange = [this](int lo, int hi){
         RandomVariable& rng = RandomVariable::randomVariableInstance();   // thread-local: every thread has its own stream
         for(int k = lo; k < hi; k++){
             updatableTips[k]->drawVarianceBartlett(&rng);
             updatableTips[k]->completeVarianceDraw();
+            updatableTips[k]->drawOmega();
+            prepareMeanDraw(k);
         }
     };
 
@@ -456,30 +457,45 @@ void BURL::drawTipVariances(void){
 
 // ------- intraspecific means ------- //
 
+// Sigma_evo^-1 is needed by prepareMeanDraw (concurrently) and by jointMeanSweep, so it is refreshed before the tip block.
+void BURL::refreshEvoVcvInverse(void){
+    if(evoVcvInverseValid == true)
+        return;
+    evoVcvInverse.setIdentity();
+    evoChol.triangularView<Eigen::Lower>().solveInPlace(evoVcvInverse);
+    evoChol.transpose().triangularView<Eigen::Upper>().solveInPlace(evoVcvInverse);
+    evoVcvInverseValid = true;
+}
+
+// The part of tip k's mean full conditional that does not involve the other tips' means:
+//     precision  Lambda_k = n_k Sigma_k^-1 + q_kk Sigma_evo^-1   (stored as its Cholesky factor)
+//     data term  n_k Sigma_k^-1 ybar_k                            (the Brownian-motion term is added in jointMeanSweep)
+// It reads only tip k, Sigma_evo^-1 and the phylogenetic precision, so different tips can be prepared concurrently.
+void BURL::prepareMeanDraw(int k){
+    TipModelInterface*     tip      = updatableTips[k];
+    const double           nObs     = (double)tip->getNumObservations();
+    const int              nodeIdx  = updatableTipNodeIdxs[k];
+    const double           qii      = phyloPrecision(nodeIdx, nodeIdx);
+    const Eigen::MatrixXd& sigmaInv = tip->getVarianceInverse();
+
+    meanDataRhs[k].noalias() = nObs * (sigmaInv * tip->getDataMean());
+
+    meanPrecisionLlt[k].compute(nObs * sigmaInv + qii * evoVcvInverse);
+    if(meanPrecisionLlt[k].info() != Eigen::Success)
+        Msg::error("full conditional precision for an intraspecific mean is not positive definite");
+}
+
+// Gauss-Seidel over the tips: each mean is drawn given the current means of its relatives, so this loop is serial.
+// All that is left to do per tip is the neighbor sum and two triangular solves; the factorizations were done in
+// prepareMeanDraw.
 double BURL::jointMeanSweep(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
 
-    if(evoVcvInverseValid == false){
-        evoVcvInverse.setIdentity();
-        evoChol.triangularView<Eigen::Lower>().solveInPlace(evoVcvInverse);
-        evoChol.transpose().triangularView<Eigen::Upper>().solveInPlace(evoVcvInverse);
-        evoVcvInverseValid = true;
-    }
-
     for(int k = 0; k < (int)updatableTips.size(); k++){
         TipModelInterface* tip = updatableTips[k];
-        const int    nodeIdx = updatableTipNodeIdxs[k];
-        const double nObs    = (double)tip->getNumObservations();
+        const int nodeIdx = updatableTipNodeIdxs[k];
 
-        // ---- data half: n Sigma^-1 and n Sigma^-1 ybar -------------------
-        meanDataPrecision = nObs * tip->getVarianceInverse();
-
-        meanPrecision     = meanDataPrecision;
-        meanRhs.noalias() = meanDataPrecision * tip->getDataMean();
-
-        // ---- Brownian motion half ----------------------------------------
-        const double qii = phyloPrecision(nodeIdx, nodeIdx);
-
+        // ---- right-hand side = n Sigma^-1 ybar - Sigma_evo^-1 sum_j Q_kj mu_j ---------------------------------
         phyloNeighborSum.setZero();
         for(int j = 0; j < numberOfTips; j++){
             if(j == nodeIdx)
@@ -489,23 +505,19 @@ double BURL::jointMeanSweep(void){
                 phyloNeighborSum.noalias() += qij * MultivariateBrownianMotionV2::tipData.row(j).transpose();
         }
 
-        meanPrecision.noalias() += qii * evoVcvInverse;
-        meanRhs.noalias()       -= evoVcvInverse * phyloNeighborSum;
-        
+        meanRhs = meanDataRhs[k];
+        meanRhs.noalias() -= evoVcvInverse * phyloNeighborSum;
+
         // ---- draw ---------------------------------------------------------
         // With Lambda = L L', mu = L^-T (L^-1 b + z) has mean Lambda^-1 b and
         // covariance L^-T L^-1 = Lambda^-1. One forward solve, one back solve,
         // and never an explicit Lambda^-1.
-        lltMeanPrecision.compute(meanPrecision);
-        if(lltMeanPrecision.info() != Eigen::Success)
-            Msg::error("full conditional precision for an intraspecific mean is not positive definite");
-
         meanDraw = meanRhs;
-        lltMeanPrecision.matrixL().solveInPlace(meanDraw);
+        meanPrecisionLlt[k].matrixL().solveInPlace(meanDraw);
         for(int i = 0; i < numberOfTraits; i++)
             meanNoise(i) = Probability::Normal::rv(&rng);
         meanDraw += meanNoise;
-        lltMeanPrecision.matrixU().solveInPlace(meanDraw);
+        meanPrecisionLlt[k].matrixU().solveInPlace(meanDraw);
 
         tip->setMean(meanDraw);
         MultivariateBrownianMotionV2::tipData.row(nodeIdx) = meanDraw;

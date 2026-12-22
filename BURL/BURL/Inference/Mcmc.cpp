@@ -16,23 +16,43 @@ Mcmc::Mcmc(int ng, int pf, int sf, Model* m) : model(m), numCycles(ng), printFre
 }
 
 void Mcmc::run(void) {
-    double lnProposalRatio = model->update();
-    if(lnProposalRatio != std::numeric_limits<double>::max())
-        Msg::error("some parameter is not Gibbs!");
+    RandomVariable& rng = RandomVariable::randomVariableInstance();
+
+    double curLnL = model->lnLikelihood();
+    double curLnP = model->lnPriorProbability();
+
     for (int n = 1; n <= numCycles; n++) {
-        model->update();
+        double lnProposalRatio = model->update();
+        double newLnL = model->lnLikelihood();
+        double lnLikelihoodRatio = newLnL - curLnL;
+        double newLnP = model->lnPriorProbability();
+        double lnPriorRatio = newLnP - curLnP;
+        double lnR = lnLikelihoodRatio + lnPriorRatio + lnProposalRatio;
+
+        bool acceptMove = false;
+        if (log(rng.uniformRv()) < lnR)
+            acceptMove = true;
+            
         if (n % printFrequency == 0)
             {
-            double curLnL = model->lnLikelihood();
             std::cout << std::fixed << std::setprecision(2);
-            std::cout << n << " -- " << curLnL;
+            std::cout << n << " -- " << curLnL << " -> " << newLnL;
             model->print();
             }
             
-        model->updateForAcceptance();
-        
+        if (acceptMove == true)
+            {
+            curLnL = newLnL;
+            curLnP = newLnP;
+            model->updateForAcceptance();
+            }
+        else
+            {
+            model->updateForRejection();
+            }
+                            
         if (n == 1 || n == numCycles || n % sampleFrequency == 0 )
-            sample(n, model->lnLikelihood());
+            sample(n, curLnL);
     }
 }
 
