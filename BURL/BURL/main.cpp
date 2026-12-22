@@ -1,3 +1,4 @@
+#include "Inference/MarginalLikelihood.hpp"
 #include "Models/BURL.hpp"
 #include "Models/BURLSharedVCV.hpp"
 #include "Mcmc.hpp"
@@ -103,7 +104,6 @@ int main(int argc, const char* argv[]) {
         return 0;
     }else{
         
-
         //read in raw data
         std::vector<std::string> rawReadDatNames;
         Eigen::MatrixXd readDat;
@@ -169,6 +169,11 @@ int main(int argc, const char* argv[]) {
             mcmc.run();
         }
         settings.endTiming();
+        
+        if (settings.getMarginalLikelihood() == true) {
+
+        }
+        
         return 0;
     }
 }

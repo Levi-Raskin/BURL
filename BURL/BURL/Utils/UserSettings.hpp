@@ -20,6 +20,7 @@ class UserSettings {
         std::string                 getInputFile(void) { checkSettings(); return inputFile; }
         std::string                 getInputTree(void) { checkSettings(); return inputTree; }
         bool                        getLogTransformData(void) { checkSettings(); return logTransformData; }
+        bool                        getMarginalLikelihood(void) { checkSettings(); return marginalLikelihood; }
         int                         getNumChains(void) { return numChains; }
         int                         getNumReps(void) { checkSettings(); return numReps; }
         int                         getNumTips(void) { checkSettings(); return numTips; }
@@ -64,6 +65,7 @@ class UserSettings {
         int                         sampleFrequency;
         bool                        coverageCheck;
         bool                        logTransformData;
+        bool                        marginalLikelihood;
         bool                        runk;
         bool                        settingsInitialized;
         bool                        sharedVCV;

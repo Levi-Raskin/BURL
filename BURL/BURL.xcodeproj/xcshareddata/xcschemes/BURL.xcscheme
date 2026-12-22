@@ -81,8 +81,8 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-mh_means"
-            isEnabled = "NO">
+            argument = "-marginalLikelihood"
+            isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
             argument = "-citation"

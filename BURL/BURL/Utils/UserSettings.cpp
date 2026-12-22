@@ -34,6 +34,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     printFrequency  = 1;
     sampleFrequency = 1;
     logTransformData = false;
+    marginalLikelihood = false;
     coverageCheck = false;
     sharedVCV = false;
     runk = false;
@@ -51,7 +52,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-nt", "-log", "-citation", "-coverage", "-sharedIntraspecific", "-help", "-h"
+        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-nt", "-log", "-citation", "-coverage", "-sharedIntraspecific", "-marginalLikelihood", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk"
@@ -80,6 +81,10 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         
         if (arg == "-sharedIntraspecific"){
             sharedVCV = true;
+        }
+        
+        if (arg == "-marginalLikelihood"){
+            marginalLikelihood = true;
         }
         
         if (arg == "-citation"){
@@ -261,9 +266,11 @@ void UserSettings::printHelp(void){
     std::cout << "  -p  <int>     Print frequency\n";
     std::cout << "  -s  <int>     Sample frequency\n";
     std::cout << "  -nt <int>     Threads for the tip-VCV sweep (default 1; only helps for large data sets)\n";
+    std::cout << "  -log <T/F>    Log-transform data (T/true or F/false)\n";
+    std::cout << "  -marginalLikelihood\n";
+    std::cout << "                Marginal likelihood estimation via Chib's method\n";
     std::cout << "  -sharedIntraspecific\n";
     std::cout << "                One intraspecific VCV shared by all taxa (serial; ignores -nt)\n";
-    std::cout << "  -log <T/F>    Log-transform data (T/true or F/false)\n";
     std::cout << "-----------------------------------------------------------------------\n";
     std::cout << "  -citation     Print citation and version information for this command line interface\n";
 }
