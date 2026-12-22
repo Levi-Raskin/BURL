@@ -3,9 +3,9 @@ Input tree file name:                  /Users/levir/Documents/GitHub/PerikymataP
 Output file name:                      /Users/levir/Documents/GitHub/BURL/test_res
 Chain length:                          1000000
 Number of chains:                      1
-Number of threads:                     1
+Number of threads:                     10
+Shared intraspecific VCV:              false
 Print-to-screen frequency:             1000
 Chain sampling frequency:              100
 Log-transform data:                    false
-Gibbs sampler for means:               1
-Time elapsed (minutes):                0.1474
+Time elapsed (minutes):                0.1949

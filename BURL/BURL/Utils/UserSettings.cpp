@@ -281,7 +281,7 @@ void UserSettings::writeLog(void){
     std::string stem = outputFile;
     if (stem.size() >= tsv.size() && stem.compare(stem.size() - tsv.size(), tsv.size(), tsv) == 0)
         stem.erase(stem.size() - tsv.size());
-    logFile = stem + "Log.txt";
+    logFile = stem + "_log.txt";
     
     std::ofstream log(logFile);
     if (!log.is_open())

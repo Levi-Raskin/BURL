@@ -171,7 +171,8 @@ int main(int argc, const char* argv[]) {
         settings.endTiming();
         
         if (settings.getMarginalLikelihood() == true) {
-
+            MarginalLikelihood estimator = MarginalLikelihood(&tree, rawReadDatNames, &readDat);
+            estimator.run();
         }
         
         return 0;

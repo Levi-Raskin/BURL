@@ -8,4 +8,3 @@ Shared intraspecific VCV:              true
 Print-to-screen frequency:             1000
 Chain sampling frequency:              100
 Log-transform data:                    false
-Time elapsed (minutes):                1h 10m 1s

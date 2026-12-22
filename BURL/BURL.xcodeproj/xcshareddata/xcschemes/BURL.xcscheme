@@ -65,11 +65,11 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-n 1000000"
+            argument = "-n 10000"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-p 1000"
+            argument = "-p 100"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
