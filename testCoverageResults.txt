@@ -1,0 +1,17 @@
+Total coverage: 22906/24200 | (0.946529)
+-----------------------------------------------------------------------
+Evolutionary VCV coverage:            1857/2000 | (0.9285)
+Evolutionary VCV scale (omega):       19/20 | (0.95)
+Tip VCV coverage:                     18982/20000 | (0.9491)
+Tip VCV scale (omega_i):              191/200 | (0.955)
+Tip mean coverage:                    1872/2000 | (0.936)
+Missing data coverage:                195/200 | (0.975)
+-----------------------------------------------------------------------
+Per-replicate coverage (mean +/- SE across 20 replicates; SE = SD/sqrt(n reps))
+-----------------------------------------------------------------------
+Total coverage: 0.946529 +/- 0.00517857
+-----------------------------------------------------------------------
+Evolutionary VCV coverage:            0.9285 +/- 0.0222696
+Tip VCV coverage:                     0.9491 +/- 0.005246
+Tip mean coverage:                    0.936 +/- 0.00955318
+Missing data coverage:                0.975 +/- 0.00993399

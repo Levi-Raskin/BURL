@@ -34,7 +34,6 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     printFrequency  = 1;
     sampleFrequency = 1;
     logTransformData = false;
-    dimorphism = false;
     coverageCheck = false;
     runk = false;
     numReps = 1;
@@ -51,7 +50,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
-        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-nt", "-log", "-citation", "-dimorphism", "-coverage", "-help", "-h"
+        "-i", "-it", "-o",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk" , "-n", "-p", "-s", "-nt", "-log", "-citation", "-coverage", "-help", "-h"
     };
     std::set<std::string> valueFlags = {
         "-i", "-it", "-o", "-n", "-p", "-s", "-c", "-nt", "-log",  "-nreps", "-ntips", "-ntraits", "-nimp", "-nobs", "-runk"
@@ -70,13 +69,10 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         // Help flag (no value)
         if (arg == "-help" || arg == "-h") {
             printHelp();
+            exit(0);
             return;
         }
-        
-        if (arg == "-dimorphism"){
-            dimorphism = true;
-        }
-        
+                
         if (arg == "-coverage"){
             coverageCheck = true;
         }
@@ -85,6 +81,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
             std::cout << "Cite BURL as: \n";
             std::cout << "Raskin, L. Y.; Šešelj, M.; Huelsenbeck, J.; Lim, W.; Li, J. K.; Guatelli-Steinberg, D.; O’Hara, M. C.; & Bitarello, B. D. (2026). A hierarchical Bayesian framework accommodates intraspecific and interspecific variation in multivariate traits. bioRxiv. https://doi.org/10.64898/2026.05.28.728593 \n";
             std::cout << "BURL CLI version 0.1.0. \n";
+            exit(0);
             return;
         }
 

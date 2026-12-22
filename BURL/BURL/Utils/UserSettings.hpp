@@ -17,7 +17,6 @@ class UserSettings {
         void                        initializeSettings(int argc, const char* argv[]);
         int                         getChainLength(void) { checkSettings(); return chainLength; }
         bool                        getCoverageCheck(void) { checkSettings(); return coverageCheck; }
-        bool                        getDimorphism(void) { checkSettings(); return dimorphism; }
         std::string                 getInputFile(void) { checkSettings(); return inputFile; }
         std::string                 getInputTree(void) { checkSettings(); return inputTree; }
         bool                        getLogTransformData(void) { checkSettings(); return logTransformData; }
@@ -63,7 +62,6 @@ class UserSettings {
         int                         printFrequency;
         int                         sampleFrequency;
         bool                        coverageCheck;
-        bool                        dimorphism;
         bool                        logTransformData;
         bool                        runk;
         bool                        settingsInitialized;

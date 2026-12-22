@@ -1,0 +1,9 @@
+Input file name:                       
+Input tree file name:                  
+Output file name:                      /Users/levir/Documents/GitHub/BURL/test
+Chain length:                          100000
+Number of chains:                      1
+Number of threads:                     5
+Print-to-screen frequency:             1000
+Chain sampling frequency:              100
+Log-transform data:                    false
