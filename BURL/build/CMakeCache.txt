@@ -20,10 +20,6 @@ BURL_BINARY_DIR:STATIC=/Users/levir/Documents/GitHub/BURL/BURL/build
 //Value Computed by CMake
 BURL_IS_TOP_LEVEL:STATIC=ON
 
-//Tune for this machine's CPU (-march=native); turn off for portable
-// binaries
-BURL_NATIVE:BOOL=ON
-
 //Value Computed by CMake
 BURL_SOURCE_DIR:STATIC=/Users/levir/Documents/GitHub/BURL/BURL
 

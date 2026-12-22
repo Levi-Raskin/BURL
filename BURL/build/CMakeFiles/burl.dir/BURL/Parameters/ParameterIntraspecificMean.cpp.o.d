@@ -1177,9 +1177,5 @@ CMakeFiles/burl.dir/BURL/Parameters/ParameterIntraspecificMean.cpp.o: \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Eigenvalues/./RealQZ.h \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Eigen/src/Eigenvalues/MatrixBaseEigenvalues.h \
   /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/Parameter.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterIntraspecificVarianceGibbs.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Parameters/ParameterMatrix.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Models/Model.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Probability.hpp \
-  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/RandomVariable.hpp \
+  /Users/levir/Documents/GitHub/BURL/BURL/BURL/Utils/Msg.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream

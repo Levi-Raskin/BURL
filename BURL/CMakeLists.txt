@@ -10,8 +10,6 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
-option(BURL_NATIVE "Tune for this machine's CPU (-march=native); turn off for portable binaries" ON)
-
 # ── Collect sources (main.cpp and every subfolder, except the bundled Eigen) ──
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/BURL/*.cpp")
 list(FILTER SOURCES EXCLUDE REGEX "/BURL/Eigen/")
@@ -35,7 +33,4 @@ find_package(Threads REQUIRED)
 target_link_libraries(burl PRIVATE Threads::Threads)
 
 # ── Compiler flags ────────────────────────────────────────────────────────────
-target_compile_options(burl PRIVATE -Wall -Wextra)
-if(BURL_NATIVE)
-    target_compile_options(burl PRIVATE -march=native)
-endif()
+target_compile_options(burl PRIVATE -O3 -march=native)
