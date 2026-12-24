@@ -10,16 +10,19 @@
 MarginalLikelihood::MarginalLikelihood(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat){
     UserSettings& settings = UserSettings::userSettings();
     sharedIntraspecific = settings.getSharedVCV();
-    readOrdinateMatrices();
+    readOrdinates();
 }
 
 double MarginalLikelihood::run(void){
+    //Procedure:
+    // first: \Sigma_evo | D (estimated via trace file);
+    // then: \Sigma_intra | \Sigma_evo, D (estimated via reduced run); omegas fall out
     return -1.0;
 }
 
-void MarginalLikelihood::readOrdinateMatrices(void){
+void MarginalLikelihood::readOrdinates(void){
     UserSettings& settings = UserSettings::userSettings();
-    std::string tracerFileName = settings.getOutputFile() + "_Outfile.tsv";
+    tracerFileName = settings.getOutputFile() + "_Outfile.tsv";
     const double burnInFraction = 0.1;
 
     ordinateLabels.clear();
@@ -94,4 +97,8 @@ void MarginalLikelihood::readOrdinateMatrices(void){
         ordinateMatrices.push_back(sum / count);
         ordinateOmegas.push_back(omegaSum / count);
     }
+}
+
+void MarginalLikelihood::sigmaEvoPosteriorDensity(void){
+    
 }

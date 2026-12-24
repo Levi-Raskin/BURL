@@ -18,16 +18,13 @@ class MarginalLikelihood{
                                             Eigen::MatrixXd* dat);
         double                          run(void);
     private:
-        // Reads the trace written by the main run and sets the reference point theta*
-        // to the posterior mean of every VCV and omega (first 10% of samples discarded).
-        // The mean of positive-definite matrices is positive definite, so theta* is a valid point.
-        // Entry k of the three vectors below describes one VCV, in the order the trace lists them:
-        // "evo" first, then "intra" (shared model) or one entry per taxon with more than one observation.
-        void                            readOrdinateMatrices(void);
+        void                            sigmaEvoPosteriorDensity(void);
+        void                            readOrdinates(void);
         std::vector<std::string>        ordinateLabels;
-        std::vector<Eigen::MatrixXd>    ordinateMatrices;
+        std::vector<Eigen::MatrixXd>    ordinateMatrices; // k=0 evo, k =1+ intra
         std::vector<double>             ordinateOmegas;
         Model*                          pocketModel;
+        std::string                     tracerFileName;
         bool                            sharedIntraspecific;
 };
 
