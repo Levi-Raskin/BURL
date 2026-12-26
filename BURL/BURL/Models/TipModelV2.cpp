@@ -429,6 +429,44 @@ void TipModelV2::revertVarianceDraw(void){
 
 // ------- Missing data ------- //
 
+void TipModelV2::getObservedInformation(Eigen::MatrixXd& A, Eigen::VectorXd& b, double& c){
+    if(numRows == 1)
+        Msg::error("no intraspecific data moments for " + tipName);
+    const Eigen::MatrixXd& S = taxonVariance->getValue();
+    A = Eigen::MatrixXd::Zero(numCols, numCols);
+    b = Eigen::VectorXd::Zero(numCols);
+    c = 0.0;
+    std::map<std::vector<int>, Eigen::LLT<Eigen::MatrixXd>> cholByPattern;
+    for(int i = 0; i < numRows; i++){
+        std::vector<int> o;
+        for(int j = 0; j < numCols; j++)
+            if(std::isnan(tipDataIncomplete(i, j)) == false)
+                o.push_back(j);
+        const int no = (int)o.size();
+        auto it = cholByPattern.find(o);
+        if(it == cholByPattern.end()){
+            Eigen::MatrixXd sOO(no, no);
+            for(int r = 0; r < no; r++)
+                for(int q = 0; q < no; q++)
+                    sOO(r, q) = S(o[r], o[q]);
+            it = cholByPattern.emplace(o, Eigen::LLT<Eigen::MatrixXd>(sOO)).first;
+            if(it->second.info() != Eigen::Success)
+                Msg::error("Cholesky decomposition failed for " + tipName);
+        }
+        Eigen::VectorXd y(no);
+        for(int r = 0; r < no; r++)
+            y(r) = tipDataIncomplete(i, o[r]);
+        const Eigen::VectorXd s = it->second.solve(y);
+        const Eigen::MatrixXd inv = it->second.solve(Eigen::MatrixXd::Identity(no, no));
+        for(int r = 0; r < no; r++){
+            b(o[r]) += s(r);
+            for(int q = 0; q < no; q++)
+                A(o[r], o[q]) += inv(r, q);
+        }
+        c += -0.5 * y.dot(s) - 0.5 * ((double)no * log2pi + 2.0 * it->second.matrixLLT().diagonal().array().log().sum());
+    }
+}
+
 void TipModelV2::updateTipDataComplete(void){
     tipDataComplete = tipDataIncomplete; //populated tip data (replaces NAN with associated parameter double value
     for(int i = 0; i < tipDataComplete.rows(); i++)

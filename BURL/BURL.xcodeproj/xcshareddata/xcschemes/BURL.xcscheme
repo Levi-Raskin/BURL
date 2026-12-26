@@ -65,7 +65,7 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-n 10000"
+            argument = "-n 1000000"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument

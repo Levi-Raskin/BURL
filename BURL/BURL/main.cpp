@@ -172,7 +172,7 @@ int main(int argc, const char* argv[]) {
         
         if (settings.getMarginalLikelihood() == true) {
             MarginalLikelihood estimator = MarginalLikelihood(&tree, rawReadDatNames, &readDat);
-            estimator.run();
+            std::cout << "Pr(X): " << estimator.run() << "\n";
         }
         
         return 0;

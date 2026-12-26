@@ -40,6 +40,7 @@ class BURL : public MultivariateBrownianMotionV2{
         void                                                                        buildPhylogeneticPrecision(void);
         void                                                                        drawEvolutionaryVcv(void);
         void                                                                        refreshEvoVcvInverse(void);
+        double                                                                      lnLikelihoodIntegratedOverMeans(void);
         //objects in order of memory footprint
         std::vector<TipModelInterface*>                                             tipModels;
         std::vector<TipModelInterface*>                                             updatableTips;   // tips with >1 observation

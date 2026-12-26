@@ -1,5 +1,6 @@
 #include "MarginalLikelihood.hpp"
 #include "Models/PocketModels/BURLPocket.hpp"
+#include "Models/PocketModels/BURLPocketShared.hpp"
 #include "Utils/Msg.hpp"
 #include "Utils/Probability.hpp"
 #include "Utils/ReadTSV.hpp"
@@ -11,28 +12,32 @@
 
 MarginalLikelihood::MarginalLikelihood(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat):
     pocketModel(nullptr),
-    numCycles(10000){
+    numCycles(100000){
     UserSettings& settings = UserSettings::userSettings();
     sharedIntraspecific = settings.getSharedVCV();
     readOrdinates();
     
-    pocketModel = new BURLPocket(backbone, datRN, dat);
+    if(sharedIntraspecific == true)
+        pocketModel = new BURLPocketShared(backbone, datRN, dat);
+    else
+        pocketModel = new BURLPocket(backbone, datRN, dat);
 }
 
 MarginalLikelihood::~MarginalLikelihood(void){
     delete pocketModel;
 }
 
-double MarginalLikelihood::calculateLnLikelihood(void){
-    return 0.0;
+void MarginalLikelihood::setNumCycles(int n){
+    if(n < 10)
+        Msg::error("the reduced runs need at least 10 cycles");
+    numCycles = n;
 }
 
-double MarginalLikelihood::calculateLnPriorProbability(void){
-    return 0.0;
-}
-
-double MarginalLikelihood::calculateLnPosteriorProbability(void){
+double MarginalLikelihood::run(void){
     double lnpost = 0.0;
+    double lnl = 0.0;
+    double lnp = 0.0;
+    
     //Procedure:
     // first: \Sigma_evo | D (estimated via trace file);
     // then: \Sigma_intra | \Sigma_evo, D (estimated via reduced run); omegas fall out
@@ -66,27 +71,20 @@ double MarginalLikelihood::calculateLnPosteriorProbability(void){
             continue;
         pocketModel->clearConditionals();
         pocketModel->setTargetTip(ordinateMatrices[i], ordinateLabels[i]);
+
         for(int cyc = 0; cyc < numCycles; cyc++){
-            pocketModel->update();
-            pocketModel->updateForAcceptance();
+            pocketModel->cycle();
         }
+        
         lnpost += pocketModel->getConditionalProbability(burnInFraction);
         lnpost += Probability::Gamma::lnPdf(gammaAlpha, 1 + ordinateMatrices[i].inverse().trace() * 0.5, ordinateOmegas[i]);
         pocketModel->setTipVCV(ordinateMatrices[i], ordinateOmegas[i], ordinateLabels[i]);   // pin it for the blocks that follow
     }
     
-    return lnpost;
-}
-
-
-void MarginalLikelihood::setNumCycles(int n){
-    if(n < 10)
-        Msg::error("the reduced runs need at least 10 cycles");
-    numCycles = n;
-}
-
-double MarginalLikelihood::run(void){
-    return calculateLnLikelihood() + calculateLnPriorProbability() - calculateLnPosteriorProbability();
+    lnl = pocketModel->lnIntegratedLikelihood();
+    lnp = pocketModel->lnPriorAtPins();
+    
+    return lnl + lnp - lnpost;
 }
 
 void MarginalLikelihood::readOrdinates(void){

@@ -256,6 +256,59 @@ double BURL::lnPriorProbability(void){
     return lnp;
 }
 
+double BURL::lnLikelihoodIntegratedOverMeans(void){
+    refreshEvoVcvInverse();
+    const int p = numberOfTraits;
+    const int m = (int)updatableTips.size();
+    if(m == 0)
+        return lnLikelihood();
+
+    std::vector<bool> isUpdatable(numberOfTips, false);
+    for(int idx : updatableTipNodeIdxs)
+        isUpdatable[idx] = true;
+
+    Eigen::MatrixXd H = Eigen::MatrixXd::Zero(m * p, m * p);
+    Eigen::VectorXd rhs(m * p);
+    std::vector<Eigen::MatrixXd> info(m);
+    std::vector<Eigen::VectorXd> infoRhs(m);
+    double lnConst = 0.0;
+    for(int a = 0; a < m; a++){
+        double c;
+        static_cast<TipModelV2*>(updatableTips[a])->getObservedInformation(info[a], infoRhs[a], c);
+        lnConst += c;
+        const int nodeA = updatableTipNodeIdxs[a];
+        phyloNeighborSum.setZero();
+        for(int j = 0; j < numberOfTips; j++)
+            if(isUpdatable[j] == false)
+                phyloNeighborSum.noalias() += phyloPrecision(nodeA, j) * MultivariateBrownianMotionV2::tipData.row(j).transpose();
+        rhs.segment(a * p, p) = infoRhs[a] - evoVcvInverse * phyloNeighborSum;
+        for(int b = 0; b < m; b++)
+            H.block(a * p, b * p, p, p) = phyloPrecision(nodeA, updatableTipNodeIdxs[b]) * evoVcvInverse;
+        H.block(a * p, a * p, p, p) += info[a];
+    }
+
+    Eigen::LLT<Eigen::MatrixXd> llt(H);
+    if(llt.info() != Eigen::Success)
+        Msg::error("the precision of the tip means is not positive definite");
+    const Eigen::VectorXd mode = llt.solve(rhs);
+    const double lnDetH = 2.0 * llt.matrixLLT().diagonal().array().log().sum();
+
+    for(int a = 0; a < m; a++){
+        updatableTips[a]->setMean(mode.segment(a * p, p));
+        MultivariateBrownianMotionV2::tipData.row(updatableTipNodeIdxs[a]) = mode.segment(a * p, p).transpose();
+    }
+    MultivariateBrownianMotionV2::instantiateIndependentContrasts();
+    evoLnLDirty = true;
+
+    double lnl = MultivariateBrownianMotionV2::lnLikelihood() + lnConst;
+    for(int a = 0; a < m; a++){
+        const Eigen::VectorXd mu = mode.segment(a * p, p);
+        lnl += infoRhs[a].dot(mu) - 0.5 * mu.dot(info[a] * mu);
+    }
+
+    return lnl + 0.5 * (double)(m * p) * MultivariateBrownianMotionV2::log2Pi - 0.5 * lnDetH;
+}
+
 #pragma mark - Proposal mechanisms
 
 double BURL::update(void){

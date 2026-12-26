@@ -3,22 +3,26 @@
 
 #include "Eigen/Dense"
 #include "Models/BURL.hpp"
+#include "Models/PocketModels/PocketInterface.hpp"
 
 #include <string>
 #include <vector>
 
-class BURLPocket : public BURL{
+class BURLPocket : public BURL, public PocketInterface{
 
     public:
                                         BURLPocket(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat);
         void                            accummulateConditionalProbability(void);
         double                          getConditionalProbability(double burnIn = 0.1);
+        double                          lnIntegratedLikelihood(void);
+        double                          lnPriorAtPins(void);
+        void                            cycle(void);
         void                            clearConditionals(void) { lnConditionals.clear(); }   // keeps every pin; starts a new ordinate
         void                            reset(void);                                         // clears the accumulator, the target and every tip pin
         double                          getDof(void) { return BURL::MultivariateBrownianMotionV2::dof; }
         double                          getNumTraits(void) { return BURL::MultivariateBrownianMotionV2::numberOfTraits; }
         int                             getNumUpdatableTips(void) { return (int)BURL::updatableTips.size(); }
-        void                            setEvolOmega(double w) { BURL::setOmega(w); }
+        void                            setEvolOmega(double w) { BURL::setOmega(w); BURL::evoLnPDirty = true; }
         void                            setEvolVCV(const Eigen::MatrixXd& m);
         void                            setTipMean(const std::string& t, const Eigen::VectorXd& mu);
         void                            setTargetTip(const Eigen::MatrixXd& m, const std::string& t);   // tip t stays free; accumulate the density of m

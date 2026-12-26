@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-class BURLPocket;
+class PocketInterface;
 class Tree;
 
 //Implements Chib's method via simplified versions of BURL/BURLSharedVCV
@@ -20,9 +20,6 @@ class MarginalLikelihood{
         double                          run(void);
         void                            setNumCycles(int n);
     private:
-        double                          calculateLnLikelihood(void);
-        double                          calculateLnPosteriorProbability(void);
-        double                          calculateLnPriorProbability(void);
         void                            readOrdinates(void);
         static constexpr double         burnInFraction = 0.1;
         std::vector<std::vector<Eigen::MatrixXd>>   traceMatrices;
@@ -32,7 +29,7 @@ class MarginalLikelihood{
         std::vector<std::string>        traceTipLabels;
         std::vector<std::string>        ordinateLabels;
         std::vector<double>             ordinateOmegas;
-        BURLPocket*                     pocketModel;
+        PocketInterface*                pocketModel;
         std::string                     tracerFileName;
         bool                            sharedIntraspecific;
         int                             numTraceSamples = 0;

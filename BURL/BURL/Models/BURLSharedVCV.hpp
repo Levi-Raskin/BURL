@@ -43,7 +43,7 @@ class BURLSharedVCV : public BURL{
     protected:
         void                                                                        drawTipBlock(void) override;   // BURL's sweep calls this where BURL draws the per-tip VCVs
 
-    private:
+    protected:
         //functions
         void                                                                        refreshResiduals(void);
         //objects in order of memory footprint

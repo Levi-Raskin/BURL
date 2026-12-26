@@ -47,6 +47,19 @@ double BURLPocket::getConditionalProbability(double burnIn){
     return Utility::Math::logSumExp(lnConditionals, first) - std::log((double)(lnConditionals.size() - first));
 }
 
+double BURLPocket::lnIntegratedLikelihood(void){
+    return BURL::lnLikelihoodIntegratedOverMeans();
+}
+
+double BURLPocket::lnPriorAtPins(void){
+    return BURL::lnPriorProbability();
+}
+
+void BURLPocket::cycle(void){
+    update();
+    updateForAcceptance();
+}
+
 void BURLPocket::reset(void){
     lnConditionals.clear();
     std::fill(tipVCVConditioned.begin(), tipVCVConditioned.end(), false);
