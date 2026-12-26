@@ -33,6 +33,7 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         void                                            print(void);
         void                                            refreshDataMoments(void);
         void                                            setMean(ParameterIntraspecificMean* m) { mean = m; }
+        void                                            setValue(Eigen::MatrixXd& m) { value[0] = value[1] = m; }
         void                                            setOmega(double w);              // sets omega and everything derived from it
         void                                            syncNumObservations(void);
         double                                          update(void);

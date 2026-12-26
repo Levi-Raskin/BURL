@@ -2,6 +2,7 @@
 #define TipModelV2_hpp
 
 #include "TipModelInterface.hpp"
+#include "Parameters/ParameterIntraspecificVarianceGibbs.hpp"
 #include "Eigen/Dense"
 #include <map>
 #include <string>
@@ -10,7 +11,6 @@
 class BURL;
 class Parameter;
 class ParameterIntraspecificMean;
-class ParameterIntraspecificVarianceGibbs;
 class ParameterDouble;
 class RandomVariable;
 
@@ -53,6 +53,11 @@ class TipModelV2 : public TipModelInterface {
         void                                                                adoptVariance(ParameterIntraspecificVarianceGibbs& shared);
         const Eigen::MatrixXd&                                              getCompleteData(void) { return tipDataComplete; }
         void                                                                setReportsVariance(bool b) { reportsVariance = b; }
+
+
+        // ---- Chib's marginal likelihood tuff-----------------
+        Eigen::MatrixXd                                                     getVarianceCopy(void) { return taxonVariance->getValue(); }
+        void                                                                setVariance(Eigen::MatrixXd& m){ taxonVariance->setValue(m); }
 
     private:
         //functions
