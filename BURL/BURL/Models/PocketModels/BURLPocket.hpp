@@ -7,24 +7,30 @@
 #include <string>
 #include <vector>
 
-class BURLPocket : protected BURL{
+class BURLPocket : public BURL{
 
     public:
                                         BURLPocket(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat);
-        // ln of the Monte Carlo average of the accumulated conditional densities, discarding the first
-        // burnIn fraction of the accumulated draws: ln( mean_g exp(lnConditionals[g]) )
+        void                            accummulateConditionalProbability(void);
         double                          getConditionalProbability(double burnIn = 0.1);
-        void                            reset(void);
+        void                            clearConditionals(void) { lnConditionals.clear(); }   // keeps every pin; starts a new ordinate
+        void                            reset(void);                                         // clears the accumulator, the target and every tip pin
+        double                          getDof(void) { return BURL::MultivariateBrownianMotionV2::dof; }
+        double                          getNumTraits(void) { return BURL::MultivariateBrownianMotionV2::numberOfTraits; }
+        int                             getNumUpdatableTips(void) { return (int)BURL::updatableTips.size(); }
+        void                            setEvolOmega(double w) { BURL::setOmega(w); }
         void                            setEvolVCV(const Eigen::MatrixXd& m);
-        // Holds the VCV (and omega) of taxon t fixed. t must have more than one observation.
-        void                            setTipVCV(const Eigen::MatrixXd& m, double omega, const std::string& t);
+        void                            setTipMean(const std::string& t, const Eigen::VectorXd& mu);
+        void                            setTargetTip(const Eigen::MatrixXd& m, const std::string& t);   // tip t stays free; accumulate the density of m
+        void                            setTipVCV(const Eigen::MatrixXd& m, double omega, const std::string& t);   // pins tip t (and ends its role as target)
         double                          update(void) override;
         
     protected:
-        void                            accummulateConditionalProbability(void);
         Eigen::MatrixXd                 evoVCV;
         std::vector<bool>               tipVCVConditioned;      // indexed like updatableTips
         bool                            evoVCVConditioned;
+        int                             targetTip;              // index into updatableTips of the tip whose VCV ordinate is accumulated; -1 = the evo VCV
+        Eigen::MatrixXd                 targetVCV;              // the point at which the target tip's density is evaluated
         std::vector<double>             lnConditionals;         // ln Pr(theta_1 | X), ln Pr(theta_2 | theta_1, X), ... one per sweep
 };
 

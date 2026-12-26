@@ -1,6 +1,7 @@
 #include "MarginalLikelihood.hpp"
 #include "Models/PocketModels/BURLPocket.hpp"
 #include "Utils/Msg.hpp"
+#include "Utils/Probability.hpp"
 #include "Utils/ReadTSV.hpp"
 #include "Utils/UserSettings.hpp"
 
@@ -8,9 +9,9 @@
 #include <map>
 #include <string>
 
-MarginalLikelihood::MarginalLikelihood(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat) :
+MarginalLikelihood::MarginalLikelihood(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat):
     pocketModel(nullptr),
-    lnMarginalLikelihood(0.0){
+    numCycles(10000){
     UserSettings& settings = UserSettings::userSettings();
     sharedIntraspecific = settings.getSharedVCV();
     readOrdinates();
@@ -22,34 +23,96 @@ MarginalLikelihood::~MarginalLikelihood(void){
     delete pocketModel;
 }
 
-double MarginalLikelihood::run(void){
+double MarginalLikelihood::calculateLnLikelihood(void){
+    return 0.0;
+}
+
+double MarginalLikelihood::calculateLnPriorProbability(void){
+    return 0.0;
+}
+
+double MarginalLikelihood::calculateLnPosteriorProbability(void){
+    double lnpost = 0.0;
     //Procedure:
     // first: \Sigma_evo | D (estimated via trace file);
     // then: \Sigma_intra | \Sigma_evo, D (estimated via reduced run); omegas fall out
     
+    int evoIdx = (int)(std::find(ordinateLabels.begin(), ordinateLabels.end(), "evo") - ordinateLabels.begin());
+    if(evoIdx == (int)ordinateLabels.size())
+        Msg::error("No evolutionary VCV (\"evo\") in " + tracerFileName);
+    if((int)traceTipLabels.size() != pocketModel->getNumUpdatableTips())
+        Msg::error("The trace in " + tracerFileName + " has means for " + std::to_string(traceTipLabels.size()) +
+                   " taxa but the data have " + std::to_string(pocketModel->getNumUpdatableTips()) + " with more than one observation");
     
+    pocketModel->reset();
+    pocketModel->setEvolVCV(ordinateMatrices[evoIdx]);
+    for(int g = 0; g < numTraceSamples; g++){
+        for(size_t t = 0; t < traceTipLabels.size(); t++)
+            pocketModel->setTipMean(traceTipLabels[t], traceTipMeans[t][g]);
+        pocketModel->setEvolOmega(traceOmegas[evoIdx][g]);
+        pocketModel->accummulateConditionalProbability();
+    }
+    lnpost = pocketModel->getConditionalProbability(0.0);
     
-    return lnMarginalLikelihood;
+    //add omega posterior contribution: omega_evo | Sigma_evo* is a direct Gamma density
+    const double gammaAlpha = 1 + pocketModel->getDof() * pocketModel->getNumTraits() * 0.5;
+    lnpost += Probability::Gamma::lnPdf(gammaAlpha, 1 + ordinateMatrices[evoIdx].inverse().trace() * 0.5, ordinateOmegas[evoIdx]);
+    
+    pocketModel->reset();
+    pocketModel->setEvolVCV(ordinateMatrices[evoIdx]);
+    pocketModel->setEvolOmega(ordinateOmegas[evoIdx]);
+    for(size_t i = 0; i < ordinateMatrices.size(); i++){
+        if((int)i == evoIdx)
+            continue;
+        pocketModel->clearConditionals();
+        pocketModel->setTargetTip(ordinateMatrices[i], ordinateLabels[i]);
+        for(int cyc = 0; cyc < numCycles; cyc++){
+            pocketModel->update();
+            pocketModel->updateForAcceptance();
+        }
+        lnpost += pocketModel->getConditionalProbability(burnInFraction);
+        lnpost += Probability::Gamma::lnPdf(gammaAlpha, 1 + ordinateMatrices[i].inverse().trace() * 0.5, ordinateOmegas[i]);
+        pocketModel->setTipVCV(ordinateMatrices[i], ordinateOmegas[i], ordinateLabels[i]);   // pin it for the blocks that follow
+    }
+    
+    return lnpost;
+}
+
+
+void MarginalLikelihood::setNumCycles(int n){
+    if(n < 10)
+        Msg::error("the reduced runs need at least 10 cycles");
+    numCycles = n;
+}
+
+double MarginalLikelihood::run(void){
+    return calculateLnLikelihood() + calculateLnPriorProbability() - calculateLnPosteriorProbability();
 }
 
 void MarginalLikelihood::readOrdinates(void){
     UserSettings& settings = UserSettings::userSettings();
     tracerFileName = settings.getOutputFile() + "_Outfile.tsv";
-    const double burnInFraction = 0.1;
 
     ordinateLabels.clear();
     ordinateMatrices.clear();
     ordinateOmegas.clear();
+    traceMatrices.clear();
+    traceOmegas.clear();
+    traceTipLabels.clear();
+    traceTipMeans.clear();
 
     ReadTSV r = ReadTSV(tracerFileName, false, true);
     const std::vector<std::string> colnames = r.getColnames();
     const std::vector<std::vector<double>> rows = r.getReadData();
 
-    // Group the trace columns by label: "<label>_vcv_(i,j)" and "<label>_omega".
+    // Group the trace columns by label: "<label>_vcv_(i,j)" and "<label>_omega" for the variance blocks,
+    // "<taxon>_mean_k" for the tip means.
     struct Entry { int i; int j; int col; };
     struct Block { std::string label; std::vector<Entry> entries; int omegaCol = -1; int dim = 0; };
+    struct TipMean { std::string label; std::vector<int> cols; };      // cols[k] = column of trait k
     std::vector<Block> blocks;
-    std::map<std::string, int> blockIndex;
+    std::vector<TipMean> tipMeans;
+    std::map<std::string, int> blockIndex, tipMeanIndex;
 
     auto blockFor = [&](const std::string& label) -> Block& {
         auto it = blockIndex.find(label);
@@ -64,9 +127,11 @@ void MarginalLikelihood::readOrdinates(void){
 
     const std::string vcvTag = "_vcv_(";
     const std::string omegaTag = "_omega";
+    const std::string meanTag = "_mean_";
     for(int c = 0; c < (int)colnames.size(); c++){
         const std::string& s = colnames[c];
         size_t pos = s.find(vcvTag);
+        size_t meanPos = s.rfind(meanTag);
         if(pos != std::string::npos){
             std::string rest = s.substr(pos + vcvTag.size());      // "i,j)"
             size_t comma = rest.find(',');
@@ -79,6 +144,20 @@ void MarginalLikelihood::readOrdinates(void){
             b.dim = std::max(b.dim, std::max(i, j) + 1);
         }else if(s.size() > omegaTag.size() && s.compare(s.size() - omegaTag.size(), omegaTag.size(), omegaTag) == 0){
             blockFor(s.substr(0, s.size() - omegaTag.size())).omegaCol = c;
+        }else if(meanPos != std::string::npos && meanPos > 0 && meanPos + meanTag.size() < s.size()){
+            const std::string label = s.substr(0, meanPos);
+            const int k = std::stoi(s.substr(meanPos + meanTag.size()));
+            auto it = tipMeanIndex.find(label);
+            if(it == tipMeanIndex.end()){
+                tipMeanIndex[label] = (int)tipMeans.size();
+                tipMeans.push_back(TipMean());
+                tipMeans.back().label = label;
+                it = tipMeanIndex.find(label);
+            }
+            TipMean& tm = tipMeans[it->second];
+            if((int)tm.cols.size() <= k)
+                tm.cols.resize(k + 1, -1);
+            tm.cols[k] = c;
         }
     }
 
@@ -87,7 +166,8 @@ void MarginalLikelihood::readOrdinates(void){
 
     const int numRows = (int)rows.size();
     const int firstRow = (int)(burnInFraction * numRows);
-    if(numRows - firstRow < 1)
+    numTraceSamples = numRows - firstRow;
+    if(numTraceSamples < 1)
         Msg::error("The trace in " + tracerFileName + " has no samples after burn-in");
 
     for(const Block& b : blocks){
@@ -96,17 +176,43 @@ void MarginalLikelihood::readOrdinates(void){
         if((int)b.entries.size() != b.dim * b.dim)
             Msg::error("Incomplete VCV columns for \"" + b.label + "\" in " + tracerFileName);
 
+        std::vector<Eigen::MatrixXd> samples;
+        std::vector<double> omegas;
+        samples.reserve(numTraceSamples);
+        omegas.reserve(numTraceSamples);
         Eigen::MatrixXd sum = Eigen::MatrixXd::Zero(b.dim, b.dim);
         double omegaSum = 0.0;
         for(int k = firstRow; k < numRows; k++){
+            Eigen::MatrixXd m(b.dim, b.dim);
             for(const Entry& e : b.entries)
-                sum(e.i, e.j) += rows[k][e.col];
+                m(e.i, e.j) = rows[k][e.col];
+            sum += m;
             omegaSum += rows[k][b.omegaCol];
+            samples.push_back(m);
+            omegas.push_back(rows[k][b.omegaCol]);
         }
-        const double count = (double)(numRows - firstRow);
+        const double count = (double)numTraceSamples;
 
         ordinateLabels.push_back(b.label);
         ordinateMatrices.push_back(sum / count);
         ordinateOmegas.push_back(omegaSum / count);
+        traceMatrices.push_back(std::move(samples));
+        traceOmegas.push_back(std::move(omegas));
+    }
+
+    for(const TipMean& tm : tipMeans){
+        for(int c : tm.cols)
+            if(c < 0)
+                Msg::error("Incomplete mean columns for \"" + tm.label + "\" in " + tracerFileName);
+        std::vector<Eigen::VectorXd> samples;
+        samples.reserve(numTraceSamples);
+        for(int k = firstRow; k < numRows; k++){
+            Eigen::VectorXd mu((int)tm.cols.size());
+            for(int i = 0; i < (int)tm.cols.size(); i++)
+                mu(i) = rows[k][tm.cols[i]];
+            samples.push_back(mu);
+        }
+        traceTipLabels.push_back(tm.label);
+        traceTipMeans.push_back(std::move(samples));
     }
 }

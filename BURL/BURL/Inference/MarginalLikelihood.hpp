@@ -18,15 +18,25 @@ class MarginalLikelihood{
                                             Eigen::MatrixXd* dat);
                                        ~MarginalLikelihood(void);
         double                          run(void);
+        void                            setNumCycles(int n);
     private:
+        double                          calculateLnLikelihood(void);
+        double                          calculateLnPosteriorProbability(void);
+        double                          calculateLnPriorProbability(void);
         void                            readOrdinates(void);
-        std::vector<std::string>        ordinateLabels;
+        static constexpr double         burnInFraction = 0.1;
+        std::vector<std::vector<Eigen::MatrixXd>>   traceMatrices;
+        std::vector<std::vector<Eigen::VectorXd>>   traceTipMeans;
         std::vector<Eigen::MatrixXd>    ordinateMatrices; // k=0 evo, k =1+ intra
+        std::vector<std::vector<double>>    traceOmegas;
+        std::vector<std::string>        traceTipLabels;
+        std::vector<std::string>        ordinateLabels;
         std::vector<double>             ordinateOmegas;
         BURLPocket*                     pocketModel;
         std::string                     tracerFileName;
-        double                          lnMarginalLikelihood;
         bool                            sharedIntraspecific;
+        int                             numTraceSamples = 0;
+        int                             numCycles;
 };
 
 #endif

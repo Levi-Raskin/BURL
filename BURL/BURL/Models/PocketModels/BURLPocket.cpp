@@ -13,7 +13,8 @@
 #include <vector>
 
 BURLPocket::BURLPocket(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat) : BURL(backbone, datRN, dat),
-    evoVCVConditioned(true){
+    evoVCVConditioned(true),
+    targetTip(-1){
     tipVCVConditioned.assign(BURL::updatableTips.size(), false);
 }
 
@@ -21,18 +22,17 @@ void BURLPocket::accummulateConditionalProbability(void){
     double lnprob = 0.0;
     
     //which are we accumulating
-    if (std::find(tipVCVConditioned.begin(), tipVCVConditioned.end(), true) == tipVCVConditioned.end()){
-        //all tip VCVs are free; must be conditioning ONLY on evo VCV matrix
+    if (targetTip < 0){
+        //no target tip: the ordinate is the evo VCV, so the tip means are the only things it depends on
+        BURL::MultivariateBrownianMotionV2::instantiateIndependentContrasts();   // contrasts of the current tip means
         BURL::MultivariateBrownianMotionV2::refreshIWPosterior();
         lnprob = Probability::InverseWishart::lnPdf(evoVCV, BURL::MultivariateBrownianMotionV2::psiN, BURL::MultivariateBrownianMotionV2::dof + BURL::MultivariateBrownianMotionV2::numContrasts);
     }else{
-        for(int k = 0; k < (int)BURL::updatableTips.size(); k++){
-            if(tipVCVConditioned[k] == true){
-                ParameterIntraspecificVarianceGibbs* p = static_cast<TipModelV2*>(BURL::updatableTips[k])->getTaxonVariance();
-                p->refreshIWPosterior();
-                lnprob = Probability::InverseWishart::lnPdf(p->getValue(), p->getPsiN(), p->getDofN());
-            }
-        }
+        //the target tip is free (sampled); its VCV conditional is evaluated at the ordinate point, given the
+        //current mean, data and omega. Pinned tips contribute nothing here: they were the earlier ordinates.
+        ParameterIntraspecificVarianceGibbs* p = static_cast<TipModelV2*>(BURL::updatableTips[targetTip])->getTaxonVariance();
+        p->refreshIWPosterior();
+        lnprob = Probability::InverseWishart::lnPdf(targetVCV, p->getPsiN(), p->getDofN());
     }
     
     lnConditionals.push_back(lnprob);
@@ -50,6 +50,8 @@ double BURLPocket::getConditionalProbability(double burnIn){
 void BURLPocket::reset(void){
     lnConditionals.clear();
     std::fill(tipVCVConditioned.begin(), tipVCVConditioned.end(), false);
+    targetTip = -1;
+    targetVCV.resize(0, 0);
 }
 
 void BURLPocket::setEvolVCV(const Eigen::MatrixXd& m){
@@ -67,6 +69,42 @@ void BURLPocket::setEvolVCV(const Eigen::MatrixXd& m){
     evoVCVConditioned    = true;
 }
 
+void BURLPocket::setTipMean(const std::string& t, const Eigen::VectorXd& mu){
+    if(mu.size() != BURL::numberOfTraits)
+        Msg::error("mean for " + t + " has the wrong dimensions");
+    auto it = std::find(BURL::tipNames.begin(), BURL::tipNames.end(), t);
+    if(it == BURL::tipNames.end())
+        Msg::error("cannot set the mean of unknown taxon " + t);
+    TipModelInterface* tip = BURL::tipModels[it - BURL::tipNames.begin()];
+    for(int k = 0; k < (int)BURL::updatableTips.size(); k++){
+        if(BURL::updatableTips[k] == tip){
+            tip->setMean(mu);
+            BURL::MultivariateBrownianMotionV2::tipData.row(BURL::updatableTipNodeIdxs[k]) = mu.transpose();
+            return;
+        }
+    }
+    Msg::error(t + " has only one observation, so its mean is fixed at the observation");
+}
+
+void BURLPocket::setTargetTip(const Eigen::MatrixXd& m, const std::string& t){
+    if(m.rows() != BURL::numberOfTraits || m.cols() != BURL::numberOfTraits)
+        Msg::error("intraspecific VCV for " + t + " has the wrong dimensions");
+    auto it = std::find(BURL::tipNames.begin(), BURL::tipNames.end(), t);
+    if(it == BURL::tipNames.end())
+        Msg::error("cannot target the VCV of unknown taxon " + t);
+    TipModelInterface* tip = BURL::tipModels[it - BURL::tipNames.begin()];
+    for(int k = 0; k < (int)BURL::updatableTips.size(); k++){
+        if(BURL::updatableTips[k] == tip){
+            if(tipVCVConditioned[k])
+                Msg::error(t + " is already pinned, so it cannot be the target");
+            targetTip = k;
+            targetVCV = m;
+            return;
+        }
+    }
+    Msg::error(t + " has only one observation, so it has no intraspecific VCV to target");
+}
+
 void BURLPocket::setTipVCV(const Eigen::MatrixXd& m, double omega, const std::string& t){
     if(m.rows() != BURL::numberOfTraits || m.cols() != BURL::numberOfTraits)
         Msg::error("intraspecific VCV for " + t + " has the wrong dimensions");
@@ -78,6 +116,10 @@ void BURLPocket::setTipVCV(const Eigen::MatrixXd& m, double omega, const std::st
         if(BURL::updatableTips[k] == tip){
             static_cast<TipModelV2*>(tip)->setVariance(m, omega);
             tipVCVConditioned[k] = true;
+            if(targetTip == k){
+                targetTip = -1;
+                targetVCV.resize(0, 0);
+            }
             return;
         }
     }
