@@ -55,9 +55,10 @@ class TipModelV2 : public TipModelInterface {
         void                                                                setReportsVariance(bool b) { reportsVariance = b; }
 
 
-        // ---- Chib's marginal likelihood tuff-----------------
+        // ---- Chib's marginal likelihood stuff-----------------
         Eigen::MatrixXd                                                     getVarianceCopy(void) { return taxonVariance->getValue(); }
-        void                                                                setVariance(Eigen::MatrixXd& m){ taxonVariance->setValue(m); }
+        ParameterIntraspecificVarianceGibbs*                                getTaxonVariance(void) { return taxonVariance; }
+        void                                                                setVariance(const Eigen::MatrixXd& m, double omega){ taxonVariance->pinState(m, omega); lnLDirty = lnPDirty = true; }
 
     private:
         //functions

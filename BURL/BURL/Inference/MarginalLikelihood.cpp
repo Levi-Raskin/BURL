@@ -1,4 +1,5 @@
 #include "MarginalLikelihood.hpp"
+#include "Models/PocketModels/BURLPocket.hpp"
 #include "Utils/Msg.hpp"
 #include "Utils/ReadTSV.hpp"
 #include "Utils/UserSettings.hpp"
@@ -7,17 +8,28 @@
 #include <map>
 #include <string>
 
-MarginalLikelihood::MarginalLikelihood(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat){
+MarginalLikelihood::MarginalLikelihood(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat) :
+    pocketModel(nullptr),
+    lnMarginalLikelihood(0.0){
     UserSettings& settings = UserSettings::userSettings();
     sharedIntraspecific = settings.getSharedVCV();
     readOrdinates();
+    
+    pocketModel = new BURLPocket(backbone, datRN, dat);
+}
+
+MarginalLikelihood::~MarginalLikelihood(void){
+    delete pocketModel;
 }
 
 double MarginalLikelihood::run(void){
     //Procedure:
     // first: \Sigma_evo | D (estimated via trace file);
     // then: \Sigma_intra | \Sigma_evo, D (estimated via reduced run); omegas fall out
-    return -1.0;
+    
+    
+    
+    return lnMarginalLikelihood;
 }
 
 void MarginalLikelihood::readOrdinates(void){
@@ -97,8 +109,4 @@ void MarginalLikelihood::readOrdinates(void){
         ordinateMatrices.push_back(sum / count);
         ordinateOmegas.push_back(omegaSum / count);
     }
-}
-
-void MarginalLikelihood::sigmaEvoPosteriorDensity(void){
-    
 }

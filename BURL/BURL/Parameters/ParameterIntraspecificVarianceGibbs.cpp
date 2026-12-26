@@ -196,6 +196,26 @@ void ParameterIntraspecificVarianceGibbs::refreshFactorization(void){
     logDet    = 2.0 * cholLower.diagonal().array().log().sum();
 }
 
+// Sets the VCV and omega and brings everything derived from them (Cholesky factor, log-determinant, inverse, IW scale
+// and normalizing constant, saved copies) in line, so the parameter can be held fixed at (m, w).
+void ParameterIntraspecificVarianceGibbs::pinState(const Eigen::MatrixXd& m, double w){
+    value[0] = value[1] = m;
+    refreshFactorization();
+    savedCholLower = cholLower;
+    savedLogDet    = logDet;
+    setOmega(w);
+    savedOmega     = omega;
+    version++;                  // the inverse is rebuilt lazily from the new Cholesky factor
+}
+
+void ParameterIntraspecificVarianceGibbs::refreshIWPosterior(void){
+    refreshDataMoments();       // imputation changes the data between sweeps
+    meanDiff = dataMean - mean->getValue();
+    psiN     = centeredScatter;
+    psiN.noalias() += ((double)nObs) * meanDiff * meanDiff.transpose();
+    psiN     += psi;
+}
+
 void ParameterIntraspecificVarianceGibbs::updateForAcceptance(void){
     numAcceptances++;
     value[1]       = value[0];

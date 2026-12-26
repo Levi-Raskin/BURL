@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-class Model;
+class BURLPocket;
 class Tree;
 
 //Implements Chib's method via simplified versions of BURL/BURLSharedVCV
@@ -16,15 +16,16 @@ class MarginalLikelihood{
                                             Tree* backbone,
                                             const std::vector<std::string>& datRN,
                                             Eigen::MatrixXd* dat);
+                                       ~MarginalLikelihood(void);
         double                          run(void);
     private:
-        void                            sigmaEvoPosteriorDensity(void);
         void                            readOrdinates(void);
         std::vector<std::string>        ordinateLabels;
         std::vector<Eigen::MatrixXd>    ordinateMatrices; // k=0 evo, k =1+ intra
         std::vector<double>             ordinateOmegas;
-        Model*                          pocketModel;
+        BURLPocket*                     pocketModel;
         std::string                     tracerFileName;
+        double                          lnMarginalLikelihood;
         bool                            sharedIntraspecific;
 };
 

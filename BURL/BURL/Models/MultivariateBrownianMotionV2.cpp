@@ -217,6 +217,20 @@ void MultivariateBrownianMotionV2::refreshEvoFactorization(void){
     evoLogDet = 2.0 * evoChol.diagonal().array().log().sum();
 }
 
+void MultivariateBrownianMotionV2::refreshIWPosterior(void){
+    // Sigma | omega, contrasts ~ IW(omega * psiBase + sum_i c_i c_i', dof + numContrasts)
+    contrastScatterMatrix.setZero();
+    contrastScatterMatrix.selfadjointView<Eigen::Lower>().rankUpdate(contrasts.leftCols(numContrasts));
+    
+    psiN = contrastScatterMatrix.selfadjointView<Eigen::Lower>();
+    psiN += omega * psiBase;
+
+    lltPsiN.compute(psiN);
+    if(lltPsiN.info() != Eigen::Success)
+        Msg::error("posterior scale matrix for the evolutionary VCV is not positive definite");
+    psiNCholLower = lltPsiN.matrixL();
+}
+
 void MultivariateBrownianMotionV2::setOmega(double w){
     omega         = w;
     psiCholLower  = std::sqrt(omega) * psiBaseCholLower;
@@ -257,17 +271,7 @@ void MultivariateBrownianMotionV2::updateOmega(const Eigen::MatrixXd& sigmaCholL
 void MultivariateBrownianMotionV2::updateVarianceCovarianceMatrix(void){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
     
-    // Sigma | omega, contrasts ~ IW(omega * psiBase + sum_i c_i c_i', dof + numContrasts)
-    contrastScatterMatrix.setZero();
-    contrastScatterMatrix.selfadjointView<Eigen::Lower>().rankUpdate(contrasts.leftCols(numContrasts));
-    
-    psiN = contrastScatterMatrix.selfadjointView<Eigen::Lower>();
-    psiN += omega * psiBase;
-
-    lltPsiN.compute(psiN);
-    if(lltPsiN.info() != Eigen::Success)
-        Msg::error("posterior scale matrix for the evolutionary VCV is not positive definite");
-    psiNCholLower = lltPsiN.matrixL();
+    refreshIWPosterior();
 
     Probability::InverseWishart::bartlettFactor(&rng, bartlett, dof + numContrasts);
     Probability::InverseWishart::rvFromBartlett(varianceCovarianceMatrix, sigmaScratch, psiNCholLower, bartlett);

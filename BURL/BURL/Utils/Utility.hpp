@@ -13,6 +13,10 @@ namespace Eigen {
 }
 
 namespace  Utility {
+    namespace Math{
+        // ln( sum_{i >= first} exp(x_i) ), computed stably; -infinity if the range is empty or every term is -infinity
+        double                      logSumExp(const std::vector<double>& x, size_t first = 0);
+    }
     namespace Bayesian{
         std::pair<double, double>   credibleInterval(Eigen::VectorXd v);
         std::pair<double, double>   credibleIntervalBurnIn(const Eigen::Ref<const Eigen::VectorXd>& v, double bi);

@@ -2,9 +2,23 @@
 #include "Utility.hpp"
 
 #include <algorithm>
+#include <cmath>
+#include <limits>
 #include <iomanip>
 #include <iostream>
 #include <utility>
+
+double Utility::Math::logSumExp(const std::vector<double>& x, size_t first){
+    if(first >= x.size())
+        return -std::numeric_limits<double>::infinity();
+    const double maxVal = *std::max_element(x.begin() + first, x.end());
+    if(std::isinf(maxVal) && maxVal < 0.0)
+        return maxVal;
+    double sum = 0.0;
+    for(size_t i = first; i < x.size(); i++)
+        sum += std::exp(x[i] - maxVal);
+    return maxVal + std::log(sum);
+}
 
 std::pair<double, double> Utility::Bayesian::credibleInterval(Eigen::VectorXd v){
     std::vector<double> samples;

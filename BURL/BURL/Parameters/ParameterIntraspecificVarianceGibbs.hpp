@@ -32,8 +32,10 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         void                                            markDataDirty(void) { dataMomentsDirty = true; }
         void                                            print(void);
         void                                            refreshDataMoments(void);
+        void                                            refreshIWPosterior(void);
         void                                            setMean(ParameterIntraspecificMean* m) { mean = m; }
         void                                            setValue(Eigen::MatrixXd& m) { value[0] = value[1] = m; }
+        void                                            pinState(const Eigen::MatrixXd& m, double w); // VCV and omega, fully factorized and committed
         void                                            setOmega(double w);              // sets omega and everything derived from it
         void                                            syncNumObservations(void);
         double                                          update(void);
@@ -44,6 +46,10 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         // Hyper-prior on the inverse Wishart scale: omega ~ Gamma(shape a, rate b)
         static constexpr double                         omegaPriorShape = 1.0;
         static constexpr double                         omegaPriorRate  = 1.0;
+        
+        // ---- Chib's marginal likelihood stuff-----------------
+        const Eigen::MatrixXd&                          getPsiN(void) { return psiN; }
+        double                                          getDofN(void) { return dofN; }
 
     private:
         //functions

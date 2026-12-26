@@ -51,6 +51,7 @@ class MultivariateBrownianMotionV2 : public Model{
         void                                                                instantiateIndependentContrasts(void);
         void                                                                populateObservedData(void);
         void                                                                refreshEvoFactorization(void);   // evoChol and evoLogDet from varianceCovarianceMatrix
+        void                                                                refreshIWPosterior(void);
         void                                                                setOmega(double w);              // sets omega and everything derived from it
         void                                                                updateOmega(const Eigen::MatrixXd& sigmaCholLower); // Gibbs draw of omega | Sigma
         void                                                                updateVarianceCovarianceMatrix(void);               // Gibbs draw of Sigma | omega, contrasts

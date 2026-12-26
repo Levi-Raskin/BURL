@@ -4,28 +4,28 @@
 #include "Eigen/Dense"
 #include "Models/BURL.hpp"
 
+#include <string>
 #include <vector>
 
 class BURLPocket : protected BURL{
 
     public:
                                         BURLPocket(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat);
-        double                          getConditionalProbability(void) { return conditionalProbability / (double) numMonteCarlo; }
+        // ln of the Monte Carlo average of the accumulated conditional densities, discarding the first
+        // burnIn fraction of the accumulated draws: ln( mean_g exp(lnConditionals[g]) )
+        double                          getConditionalProbability(double burnIn = 0.1);
         void                            reset(void);
-        void                            setEvolVCV(Eigen::MatrixXd& m) {
-                                            BURL::evoVcvSaved = m;
-                                            BURL::refreshEvoFactorization();
-                                            evoVCVConditioned = true; }
-        void                            setTipVCV(Eigen::MatrixXd& m, std::string& t);
+        void                            setEvolVCV(const Eigen::MatrixXd& m);
+        // Holds the VCV (and omega) of taxon t fixed. t must have more than one observation.
+        void                            setTipVCV(const Eigen::MatrixXd& m, double omega, const std::string& t);
         double                          update(void) override;
         
     protected:
         void                            accummulateConditionalProbability(void);
-        double                          conditionalProbability; // tracks Pr(theta_1 | X), Pr(theta_2 | theta_1, X), ...
         Eigen::MatrixXd                 evoVCV;
-        std::vector<bool>               tipVCVConditioned;
+        std::vector<bool>               tipVCVConditioned;      // indexed like updatableTips
         bool                            evoVCVConditioned;
-        int                             numMonteCarlo;
+        std::vector<double>             lnConditionals;         // ln Pr(theta_1 | X), ln Pr(theta_2 | theta_1, X), ... one per sweep
 };
 
 #endif
