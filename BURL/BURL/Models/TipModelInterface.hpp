@@ -30,6 +30,7 @@ class TipModelInterface : public Model{
         virtual void                                                        drawVarianceBartlett(RandomVariable* rng) = 0;
         virtual void                                                        completeVarianceDraw(void) = 0;
         virtual void                                                        drawOmega(void) = 0;        // omega_i | Sigma_i
+        virtual double                                                      getOmega(void) = 0;
         virtual void                                                        commitVarianceDraw(void) = 0;
         virtual void                                                        revertVarianceDraw(void) = 0;
 

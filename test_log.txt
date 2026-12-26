@@ -1,4 +1,4 @@
-Input file name:                       /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/UI2dec3_10_no_pongo.csv
+Input file name:                       /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/LCdec3_10.csv
 Input tree file name:                  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/tree.txt
 Output file name:                      /Users/levir/Documents/GitHub/BURL/test
 Chain length:                          1000000
@@ -8,4 +8,4 @@ Shared intraspecific VCV:              true
 Print-to-screen frequency:             1000
 Chain sampling frequency:              100
 Log-transform data:                    false
-Time elapsed (minutes):                0.0521
+Time elapsed (minutes):                0.1214

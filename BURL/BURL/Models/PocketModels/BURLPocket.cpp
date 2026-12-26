@@ -1,5 +1,6 @@
 #include "BURLPocket.hpp"
 #include "Msg.hpp"
+#include "IntraspecificHyperParameter.hpp"
 #include "Parameters/ParameterIntraspecificVarianceGibbs.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
@@ -14,6 +15,9 @@
 
 BURLPocket::BURLPocket(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat) : BURL(backbone, datRN, dat),
     evoVCVConditioned(true),
+    hyperConditioned(false),
+    targetHyper(false),
+    targetHyperShape(1.0),
     targetTip(-1){
     tipVCVConditioned.assign(BURL::updatableTips.size(), false);
 }
@@ -22,7 +26,10 @@ void BURLPocket::accummulateConditionalProbability(void){
     double lnprob = 0.0;
     
     //which are we accumulating
-    if (targetTip < 0){
+    if (targetHyper == true){
+        BURL::collectOmegaStatistics();
+        lnprob = BURL::omegaHyper->lnConditionalOrdinate(targetHyperPsi, targetHyperShape, omegaScratch, precisionScratch);
+    }else if (targetTip < 0){
         //no target tip: the ordinate is the evo VCV, so the tip means are the only things it depends on
         BURL::MultivariateBrownianMotionV2::instantiateIndependentContrasts();   // contrasts of the current tip means
         BURL::MultivariateBrownianMotionV2::refreshIWPosterior();
@@ -63,6 +70,8 @@ void BURLPocket::cycle(void){
 void BURLPocket::reset(void){
     lnConditionals.clear();
     std::fill(tipVCVConditioned.begin(), tipVCVConditioned.end(), false);
+    hyperConditioned = false;
+    targetHyper = false;
     targetTip = -1;
     targetVCV.resize(0, 0);
 }
@@ -80,6 +89,24 @@ void BURLPocket::setEvolVCV(const Eigen::MatrixXd& m){
     BURL::evoLnLDirty    = true;
     BURL::evoLnPDirty    = true;
     evoVCVConditioned    = true;
+}
+
+double BURLPocket::snapOmegaShape(double a){
+    return BURL::omegaHyper->nearestShape(a);
+}
+
+void BURLPocket::setTargetHyper(const Eigen::MatrixXd& psi, double a){
+    if(hyperConditioned == true)
+        Msg::error("the intraspecific hyper-parameters are already pinned, so they cannot be the target");
+    targetHyper      = true;
+    targetHyperPsi   = psi;
+    targetHyperShape = a;
+}
+
+void BURLPocket::setOmegaHyper(const Eigen::MatrixXd& psi, double a){
+    BURL::omegaHyper->setState(psi, a);
+    hyperConditioned = true;
+    targetHyper = false;
 }
 
 void BURLPocket::setTipMean(const std::string& t, const Eigen::VectorXd& mu){
@@ -154,6 +181,8 @@ double BURLPocket::update(void){
         }
         BURL::prepareMeanDraw(k);
     }
+    if(hyperConditioned == false)
+        BURL::updateOmegaHyper();
         
     BURL::jointMeanSweep();
     

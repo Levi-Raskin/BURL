@@ -1,5 +1,7 @@
 #include "Msg.hpp"
 #include "MultivariateBrownianMotionV2.hpp"
+#include "IntraspecificHyperParameter.hpp"
+#include "RandomVariable.hpp"
 #include "ParameterIntraspecificMean.hpp"
 #include "ParameterIntraspecificVarianceGibbs.hpp"
 #include "BURLSharedVCV.hpp"
@@ -30,7 +32,7 @@ BURLSharedVCV::BURLSharedVCV(Tree* backbone, const std::vector<std::string>& dat
     pooledResiduals.resize(numResiduals, numberOfTraits);
     refreshResiduals();
 
-    sharedVariance = new ParameterIntraspecificVarianceGibbs(1.0, "intra_vcv", &pooledResiduals, this);
+    sharedVariance = new ParameterIntraspecificVarianceGibbs(1.0, "intra_vcv", &pooledResiduals, this, omegaHyper);
     sharedVariance->setParmPrintConsole(false);
     zeroMean = new ParameterIntraspecificMean(10.0, "intra_zero_mean", &pooledResiduals);
     zeroMean->setValue(Eigen::VectorXd::Zero(numberOfTraits));
@@ -59,6 +61,7 @@ BURLSharedVCV::~BURLSharedVCV(void){
 // evolutionary VCV and omega, then the shared intraspecific VCV and omega, then each tip's mean (and imputed values)
 std::vector<std::string> BURLSharedVCV::getParameterNames(void){
     std::vector<std::string> parmNames = MultivariateBrownianMotionV2::getParameterNames();
+    omegaHyper->appendNames(parmNames);
     for(int i = 0; i < numberOfTraits; i++)
         for(int j = 0; j < numberOfTraits; j++)
             parmNames.push_back("intra_vcv_(" + std::to_string(i) + "," + std::to_string(j) + ")");
@@ -72,6 +75,7 @@ std::vector<std::string> BURLSharedVCV::getParameterNames(void){
 
 std::vector<double> BURLSharedVCV::getParameterString(void){
     parmValues = MultivariateBrownianMotionV2::getParameterString();
+    omegaHyper->appendValues(parmValues);
     const Eigen::MatrixXd& sigmaW = sharedVariance->getValue();
     for(int i = 0; i < numberOfTraits; i++)
         for(int j = 0; j < numberOfTraits; j++)
@@ -94,7 +98,7 @@ double BURLSharedVCV::lnPriorProbability(void){
         evoLnPCached = MultivariateBrownianMotionV2::lnPriorProbability();
         evoLnPDirty  = false;
     }
-    return evoLnPCached + sharedVariance->lnProbability();
+    return evoLnPCached + sharedVariance->lnProbability() + omegaHyper->lnPriorOfOmega(sharedVariance->getOmega()) + omegaHyper->lnPriorOfHyper();
 }
 
 #pragma mark - Proposal mechanisms
@@ -119,6 +123,11 @@ void BURLSharedVCV::drawTipBlock(void){
         t->adoptVariance(*sharedVariance);
     for(int k = 0; k < (int)updatableTips.size(); k++)
         prepareMeanDraw(k);
+}
+
+void BURLSharedVCV::collectOmegaStatistics(void){
+    omegaScratch.assign(1, sharedVariance->getOmega());
+    precisionScratch = sharedVariance->getOmega() * sharedVariance->getInverse();
 }
 
 void BURLSharedVCV::updateForAcceptance(void){

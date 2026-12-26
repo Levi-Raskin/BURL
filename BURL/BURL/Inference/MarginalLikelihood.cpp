@@ -66,6 +66,17 @@ double MarginalLikelihood::run(void){
     pocketModel->reset();
     pocketModel->setEvolVCV(ordinateMatrices[evoIdx]);
     pocketModel->setEvolOmega(ordinateOmegas[evoIdx]);
+
+    if(hasHyperColumns == false)
+        Msg::error("No intraspecific hyper-parameter columns (intra_psi_(i,j), intra_omega_shape) in " + tracerFileName);
+    const double hyperShape = pocketModel->snapOmegaShape(hyperShapeStar);
+    pocketModel->clearConditionals();
+    pocketModel->setTargetHyper(hyperPsiStar, hyperShape);
+    for(int cyc = 0; cyc < numCycles; cyc++)
+        pocketModel->cycle();
+    lnpost += pocketModel->getConditionalProbability(burnInFraction);
+    pocketModel->setOmegaHyper(hyperPsiStar, hyperShape);
+
     for(size_t i = 0; i < ordinateMatrices.size(); i++){
         if((int)i == evoIdx)
             continue;
@@ -77,7 +88,7 @@ double MarginalLikelihood::run(void){
         }
         
         lnpost += pocketModel->getConditionalProbability(burnInFraction);
-        lnpost += Probability::Gamma::lnPdf(gammaAlpha, 1 + ordinateMatrices[i].inverse().trace() * 0.5, ordinateOmegas[i]);
+        lnpost += Probability::Gamma::lnPdf(hyperShape + 0.5 * pocketModel->getDof() * pocketModel->getNumTraits(), hyperShape + (hyperPsiStar * ordinateMatrices[i].inverse()).trace() * 0.5, ordinateOmegas[i]);
         pocketModel->setTipVCV(ordinateMatrices[i], ordinateOmegas[i], ordinateLabels[i]);   // pin it for the blocks that follow
     }
     
@@ -98,6 +109,7 @@ void MarginalLikelihood::readOrdinates(void){
     traceOmegas.clear();
     traceTipLabels.clear();
     traceTipMeans.clear();
+    hasHyperColumns = false;
 
     ReadTSV r = ReadTSV(tracerFileName, false, true);
     const std::vector<std::string> colnames = r.getColnames();
@@ -108,6 +120,8 @@ void MarginalLikelihood::readOrdinates(void){
     struct Entry { int i; int j; int col; };
     struct Block { std::string label; std::vector<Entry> entries; int omegaCol = -1; int dim = 0; };
     struct TipMean { std::string label; std::vector<int> cols; };      // cols[k] = column of trait k
+    std::vector<Entry> psiEntries;
+    int psiDim = 0;
     std::vector<Block> blocks;
     std::vector<TipMean> tipMeans;
     std::map<std::string, int> blockIndex, tipMeanIndex;
@@ -126,11 +140,21 @@ void MarginalLikelihood::readOrdinates(void){
     const std::string vcvTag = "_vcv_(";
     const std::string omegaTag = "_omega";
     const std::string meanTag = "_mean_";
+    const std::string psiTag = "intra_psi_(";
     for(int c = 0; c < (int)colnames.size(); c++){
         const std::string& s = colnames[c];
         size_t pos = s.find(vcvTag);
         size_t meanPos = s.rfind(meanTag);
-        if(pos != std::string::npos){
+        if(s.rfind(psiTag, 0) == 0){
+            const std::string rest = s.substr(psiTag.size());
+            const size_t comma = rest.find(',');
+            if(comma == std::string::npos)
+                Msg::error("Cannot parse trace column \"" + s + "\"");
+            const int i = std::stoi(rest.substr(0, comma));
+            const int j = std::stoi(rest.substr(comma + 1));
+            psiEntries.push_back({i, j, c});
+            psiDim = std::max(psiDim, std::max(i, j) + 1);
+        }else if(pos != std::string::npos){
             std::string rest = s.substr(pos + vcvTag.size());      // "i,j)"
             size_t comma = rest.find(',');
             if(comma == std::string::npos)
@@ -196,6 +220,24 @@ void MarginalLikelihood::readOrdinates(void){
         ordinateOmegas.push_back(omegaSum / count);
         traceMatrices.push_back(std::move(samples));
         traceOmegas.push_back(std::move(omegas));
+    }
+
+    int hyperShapeCol = -1;
+    for(int c = 0; c < (int)colnames.size(); c++)
+        if(colnames[c] == "intra_omega_shape")
+            hyperShapeCol = c;
+    if(hyperShapeCol >= 0 && psiDim > 0 && (int)psiEntries.size() == psiDim * psiDim){
+        std::vector<double> shapes;
+        hyperPsiStar = Eigen::MatrixXd::Zero(psiDim, psiDim);
+        for(int k = firstRow; k < numRows; k++){
+            for(const Entry& e : psiEntries)
+                hyperPsiStar(e.i, e.j) += rows[k][e.col];
+            shapes.push_back(rows[k][hyperShapeCol]);
+        }
+        std::sort(shapes.begin(), shapes.end());
+        hyperPsiStar   /= (double)numTraceSamples;
+        hyperShapeStar = shapes[shapes.size() / 2];
+        hasHyperColumns = true;
     }
 
     for(const TipMean& tm : tipMeans){

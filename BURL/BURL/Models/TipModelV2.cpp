@@ -111,7 +111,7 @@ TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : TipModelInt
     updateTipDataComplete();
 
     if(numRows > 1){
-        taxonVariance = new ParameterIntraspecificVarianceGibbs(1.0, tipName + "_vcv", &tipDataComplete, this);
+        taxonVariance = new ParameterIntraspecificVarianceGibbs(1.0, tipName + "_vcv", &tipDataComplete, this, m->getOmegaHyper());
         taxonVariance->setParmPrintConsole(false);
         taxonMean = new ParameterIntraspecificMean(10.0, tipName + "_mean", &tipDataComplete);
         parameters.push_back(taxonMean);

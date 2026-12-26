@@ -3,6 +3,7 @@
 #include "Eigen/Dense"
 #include "Msg.hpp"
 #include "Model.hpp"
+#include "IntraspecificHyperParameter.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 
@@ -10,12 +11,14 @@
 #include <iostream>
 #include <limits>
 
-ParameterIntraspecificVarianceGibbs::ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, Model* p) : ParameterMatrix(prob, n),
+ParameterIntraspecificVarianceGibbs::ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, Model* p, const IntraspecificHyperParameter* h) : ParameterMatrix(prob, n),
     model(p),
     mean(nullptr),
+    hyper(h),
     tipData(data),
     version(0),
     inverseVersion(std::numeric_limits<unsigned long>::max()),
+    hyperVersion(h->getVersion()),
     cachedlnP(-std::numeric_limits<double>::infinity()),
     omega(1.0),
     savedOmega(1.0),
@@ -28,14 +31,14 @@ ParameterIntraspecificVarianceGibbs::ParameterIntraspecificVarianceGibbs(double 
     
     RandomVariable& rng = RandomVariable::randomVariableInstance();
 
-    dof  = numtraits + 2; //such that the mean is the scale matrix
+    dof  = numtraits + IntraspecificHyperParameter::dofOffset; //such that the mean is the scale matrix
     dofN = dof + nObs;    //degrees of freedom of the full conditional; constant
 
-    // Sigma_i | omega_i ~ IW(omega_i * psiBase, dof), omega_i ~ Gamma(a, b).
-    // The constant pieces of the IW prior are computed once; setOmega rescales them.
-    psiBase           = Eigen::MatrixXd::Identity(numtraits, numtraits);
-    psiBaseCholLower  = psiBase.llt().matrixL();
-    lnIWnormConstBase = Probability::InverseWishart::lnNormalizingConstant(psiBase, dof);
+    // Sigma_i | omega_i, Psi0 ~ IW(omega_i * Psi0, dof). The pieces that depend on Psi0 come from the hyper-parameter
+    // and are refreshed when it changes; setOmega rescales them by omega.
+    psiBase           = hyper->getPsi();
+    psiBaseCholLower  = hyper->getPsiCholLower();
+    lnIWnormConstBase = hyper->getLnNormConst();
 
     centered.resize(nObs, numtraits);
     centeredScatter.resize(numtraits, numtraits);
@@ -49,7 +52,7 @@ ParameterIntraspecificVarianceGibbs::ParameterIntraspecificVarianceGibbs(double 
     dataMean.resize(numtraits);
     meanDiff.resize(numtraits);
     
-    setOmega(Probability::Gamma::rv(&rng, omegaPriorShape, omegaPriorRate)); // start from a draw of the hyper-prior
+    setOmega(hyper->drawOmega(&rng)); // start from a draw of the hyper-prior
     savedOmega = omega;
 
     refreshDataMoments();
@@ -71,10 +74,10 @@ const Eigen::MatrixXd& ParameterIntraspecificVarianceGibbs::getValue(void) {
 }
 
 double ParameterIntraspecificVarianceGibbs::lnProbability(void){
-    // ln p(Sigma | omega) + ln p(omega)
+    // ln p(Sigma | omega, Psi0); the prior on omega and Psi0 belongs to the model that owns the hyper-parameters
+    syncScale();
     if(useCachedLnP == false){
-        cachedlnP = Probability::InverseWishart::lnPdfFromCholesky(cholLower, logDet, psiCholLower, dof, lnIWnormConst, lnPScratch)
-                  + Probability::Gamma::lnPdf(omegaPriorShape, omegaPriorRate, omega);
+        cachedlnP = Probability::InverseWishart::lnPdfFromCholesky(cholLower, logDet, psiCholLower, dof, lnIWnormConst, lnPScratch);
         useCachedLnP = true;
     }
     return cachedlnP;
@@ -97,6 +100,7 @@ void ParameterIntraspecificVarianceGibbs::drawBartlettFactor(RandomVariable* rng
 
 void ParameterIntraspecificVarianceGibbs::completeGibbsDraw(void){
 
+    syncScale();
     refreshDataMoments();
 
     meanDiff = dataMean - mean->getValue();
@@ -128,7 +132,22 @@ void ParameterIntraspecificVarianceGibbs::copyStateFrom(ParameterIntraspecificVa
     inverseVersion = version;   // the copied inverse belongs to the copied VCV
 }
 
+void ParameterIntraspecificVarianceGibbs::refreshBase(void){
+    if(hyperVersion == hyper->getVersion())
+        return;
+    psiBase           = hyper->getPsi();
+    psiBaseCholLower  = hyper->getPsiCholLower();
+    lnIWnormConstBase = hyper->getLnNormConst();
+    hyperVersion      = hyper->getVersion();
+}
+
+void ParameterIntraspecificVarianceGibbs::syncScale(void){
+    if(hyperVersion != hyper->getVersion())
+        setOmega(omega);
+}
+
 void ParameterIntraspecificVarianceGibbs::setOmega(double w){
+    refreshBase();
     if(!(w > 0.0) || !std::isfinite(w))
         Msg::error("omega must be positive and finite for " + parmName);
 
@@ -144,13 +163,15 @@ void ParameterIntraspecificVarianceGibbs::setOmega(double w){
 void ParameterIntraspecificVarianceGibbs::updateOmega(const Eigen::MatrixXd& sigmaCholLower){
     RandomVariable& rng = RandomVariable::randomVariableInstance();
 
-    // omega | Sigma ~ Gamma(shape = a + dof * p / 2, rate = b + tr(psiBase Sigma^-1) / 2)
-    // with tr(psiBase Sigma^-1) = || L_Sigma^-1 L_psiBase ||_F^2
+    // omega | Sigma ~ Gamma(shape = a + dof * p / 2, rate = a + tr(Psi0 Sigma^-1) / 2)
+    // with tr(Psi0 Sigma^-1) = || L_Sigma^-1 L_Psi0 ||_F^2
+    syncScale();
     scratchMat = psiBaseCholLower;
     sigmaCholLower.triangularView<Eigen::Lower>().solveInPlace(scratchMat);
 
-    const double shape = omegaPriorShape + 0.5 * dof * numtraits;
-    const double rate  = omegaPriorRate  + 0.5 * scratchMat.squaredNorm();
+    const double a     = hyper->getShape();
+    const double shape = a + 0.5 * dof * numtraits;
+    const double rate  = a + 0.5 * scratchMat.squaredNorm();
     setOmega(Probability::Gamma::rv(&rng, shape, rate));
 }
 
@@ -209,6 +230,7 @@ void ParameterIntraspecificVarianceGibbs::pinState(const Eigen::MatrixXd& m, dou
 }
 
 void ParameterIntraspecificVarianceGibbs::refreshIWPosterior(void){
+    syncScale();
     refreshDataMoments();       // imputation changes the data between sweeps
     meanDiff = dataMean - mean->getValue();
     psiN     = centeredScatter;

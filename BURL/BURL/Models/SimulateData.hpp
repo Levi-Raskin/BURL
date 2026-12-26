@@ -47,7 +47,7 @@ class SimulateData{
         
         //prior parameters
         double                                  priorDOF;
-        Eigen::MatrixXd                         psi;                // base scale matrix; the evolutionary VCV has scale sampledOmega * psi, tip i's VCV has scale omega_i * psi
+        Eigen::MatrixXd                         psi;                // base scale matrix; the evolutionary VCV has scale sampledOmega * psi, tip i's VCV has scale omega_i * Psi0
         
         //simulated parameters
         Eigen::MatrixXd                         data;
@@ -59,6 +59,8 @@ class SimulateData{
         std::map<std::string, Eigen::MatrixXd>  trueTipVCVs;
         std::map<std::string, double>           trueTipOmegas;      // omega_i, the hyper-prior draw that scaled each tip VCV's prior
         Eigen::MatrixXd                         trueSharedVCV;      // shared intraspecific VCV model: the one VCV that every tip's data were drawn with
+        Eigen::MatrixXd                         truePsi;            // hyper-prior draw: the IW base scale Psi0 of every intraspecific VCV
+        double                                  trueHyperShape;     // ... and the shape of the Gamma prior on every intraspecific omega
         double                                  trueSharedOmega;    // ... and the hyper-prior draw that scaled its prior
         bool                                    sharedVCV;          // simulate and check the shared intraspecific VCV model
         std::map<std::string, int>              tipNameToIndex;

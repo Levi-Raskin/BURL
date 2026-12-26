@@ -9,12 +9,13 @@
 
 class ParameterIntraspecificMean;
 class Model;
+class IntraspecificHyperParameter;
 class RandomVariable;
 
 class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
 
     public:
-                                                        ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, Model* p);
+                                                        ParameterIntraspecificVarianceGibbs(double prob, std::string n, Eigen::MatrixXd* data, Model* p, const IntraspecificHyperParameter* h);
         void                                            copyStateFrom(ParameterIntraspecificVarianceGibbs& src); // Sigma, its factorization and inverse, and omega
         void                                            drawBartlettFactor(RandomVariable* rng);
         void                                            completeGibbsDraw(void);
@@ -43,22 +44,20 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         void                                            updateForRejection(void);
         void                                            updateOmega(const Eigen::MatrixXd& sigmaCholLower); // Gibbs draw of omega | Sigma
 
-        // Hyper-prior on the inverse Wishart scale: omega ~ Gamma(shape a, rate b)
-        static constexpr double                         omegaPriorShape = 1.0;
-        static constexpr double                         omegaPriorRate  = 1.0;
-        
         // ---- Chib's marginal likelihood stuff-----------------
         const Eigen::MatrixXd&                          getPsiN(void) { return psiN; }
         double                                          getDofN(void) { return dofN; }
 
     private:
         //functions
+        void                                            refreshBase(void);
         void                                            refreshFactorization(void);
+        void                                            syncScale(void);
         //Objects ordered by memory footprint
         std::vector<Eigen::MatrixXd>                    value;
         Eigen::MatrixXd                                 centered;
         Eigen::MatrixXd                                 centeredScatter;
-        Eigen::MatrixXd                                 psiBase;            // constant base scale matrix (identity)
+        Eigen::MatrixXd                                 psiBase;            // Psi0, the base scale matrix held by the hyper-parameter
         Eigen::MatrixXd                                 psiBaseCholLower;
         Eigen::MatrixXd                                 psi;                // effective IW scale, omega * psiBase
         Eigen::MatrixXd                                 psiCholLower;       // Cholesky factor of psi
@@ -76,9 +75,11 @@ class ParameterIntraspecificVarianceGibbs : public ParameterMatrix {
         Eigen::VectorXd                                 meanDiff;
         Model*                                          model;
         ParameterIntraspecificMean*                     mean;
+        const IntraspecificHyperParameter*              hyper;
         Eigen::MatrixXd*                                tipData;
         unsigned long                                   version;
         unsigned long                                   inverseVersion;
+        unsigned long                                   hyperVersion;
         double                                          cachedlnP;
         double                                          dof;
         double                                          dofN;

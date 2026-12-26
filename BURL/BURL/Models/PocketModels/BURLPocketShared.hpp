@@ -24,6 +24,9 @@ class BURLPocketShared : public BURLSharedVCV, public PocketInterface{
         int                             getNumUpdatableTips(void) { return (int)BURL::updatableTips.size(); }
         void                            setEvolOmega(double w) { BURL::setOmega(w); BURL::evoLnPDirty = true; }
         void                            setEvolVCV(const Eigen::MatrixXd& m);
+        double                          snapOmegaShape(double a);
+        void                            setTargetHyper(const Eigen::MatrixXd& psi, double a);
+        void                            setOmegaHyper(const Eigen::MatrixXd& psi, double a);
         void                            setTipMean(const std::string& t, const Eigen::VectorXd& mu);
         void                            setTargetTip(const Eigen::MatrixXd& m, const std::string& t);
         void                            setTipVCV(const Eigen::MatrixXd& m, double omega, const std::string& t);
@@ -35,6 +38,10 @@ class BURLPocketShared : public BURLSharedVCV, public PocketInterface{
         std::vector<double>             lnConditionals;
         bool                            pinned;
         bool                            hasTarget;
+        bool                            hyperConditioned;
+        bool                            targetHyper;
+        Eigen::MatrixXd                 targetHyperPsi;
+        double                          targetHyperShape;
 };
 
 #endif

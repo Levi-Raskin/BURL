@@ -46,6 +46,7 @@ class TipModelV2 : public TipModelInterface {
         void                                                                drawVarianceBartlett(RandomVariable* rng);
         void                                                                completeVarianceDraw(void);
         void                                                                drawOmega(void);
+        double                                                              getOmega(void){ return (numRows > 1) ? taxonVariance->getOmega() : -1.0; }
         void                                                                commitVarianceDraw(void);
         void                                                                revertVarianceDraw(void);
 

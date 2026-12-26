@@ -13,11 +13,11 @@ class Tree;
 
 /* BURL with ONE intraspecific VCV, Sigma_w, shared by every taxon:
  *
- *   y_ij ~ MVN(mu_i, Sigma_w),   Sigma_w | omega_w ~ IW(omega_w * I, p + 2),   omega_w ~ Gamma(1, 1)
+ *   y_ij ~ MVN(mu_i, Sigma_w),   Sigma_w | omega_w, Psi0 ~ IW(omega_w * Psi0, p + 2),   omega_w ~ Gamma(a, a),   Psi0 ~ Wishart, with (Psi0, a) learned (IntraspecificHyperParameter)
  *
  * Everything else is BURL: the means mu_i follow Brownian motion on the tree with VCV Sigma_evo.
  *
- * Sigma_w | rest is conjugate: IW(omega_w I + sum_i sum_j (y_ij - mu_i)(y_ij - mu_i)', p + 2 + N), with N the number of
+ * Sigma_w | rest is conjugate: IW(omega_w Psi0 + sum_i sum_j (y_ij - mu_i)(y_ij - mu_i)', p + 2 + N), with N the number of
  * observations of all taxa that have more than one. That is the update BURL makes for one taxon, applied to the
  * residuals y_ij - mu_i of all taxa stacked together, so the shared VCV is an ordinary
  * ParameterIntraspecificVarianceGibbs on those residuals with its mean fixed at zero.
@@ -42,6 +42,7 @@ class BURLSharedVCV : public BURL{
 
     protected:
         void                                                                        drawTipBlock(void) override;   // BURL's sweep calls this where BURL draws the per-tip VCVs
+        void                                                                        collectOmegaStatistics(void) override;
 
     protected:
         //functions

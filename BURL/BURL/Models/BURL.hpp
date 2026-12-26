@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+class IntraspecificHyperParameter;
 class ParameterMatrix;
 class TipModelV2;
 class TipModelInterface;
@@ -23,6 +24,7 @@ class BURL : public MultivariateBrownianMotionV2{
                                                                                    ~BURL(void);
         std::vector<std::string>                                                    getParameterNames(void) override;
         std::vector<double>                                                         getParameterString(void) override;
+        const IntraspecificHyperParameter*                                          getOmegaHyper(void) const { return omegaHyper; }
         double                                                                      lnLikelihood(void) override;
         double                                                                      lnPriorProbability(void) override;
         void                                                                        print(void) override;
@@ -37,6 +39,8 @@ class BURL : public MultivariateBrownianMotionV2{
         double                                                                      jointMeanSweep(void);
         void                                                                        prepareMeanDraw(int k);
         virtual void                                                                drawTipBlock(void);
+        virtual void                                                                collectOmegaStatistics(void);
+        void                                                                        updateOmegaHyper(void);
         void                                                                        buildPhylogeneticPrecision(void);
         void                                                                        drawEvolutionaryVcv(void);
         void                                                                        refreshEvoVcvInverse(void);
@@ -52,8 +56,11 @@ class BURL : public MultivariateBrownianMotionV2{
         std::vector<std::string>                                                    tipNames;
         std::vector<double>                                                         parmValues;
         std::vector<double>                                                         scratchVec;
+        std::vector<double>                                                         omegaScratch;
         TipModelInterface*                                                          updatedTipModel;
         ThreadPool*                                                                 pool;
+        IntraspecificHyperParameter*                                                omegaHyper;
+        Eigen::MatrixXd                                                             precisionScratch;   // sum_i omega_i Sigma_i^-1
         Eigen::MatrixXd                                                             tipMeansConcat;
         Eigen::MatrixXd                                                             evoCholSaved;
         Eigen::MatrixXd                                                             evoVcvSaved;

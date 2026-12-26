@@ -29,6 +29,9 @@ class MarginalLikelihood{
         std::vector<std::string>        traceTipLabels;
         std::vector<std::string>        ordinateLabels;
         std::vector<double>             ordinateOmegas;
+        Eigen::MatrixXd                 hyperPsiStar;
+        double                          hyperShapeStar = 1.0;
+        bool                            hasHyperColumns = false;
         PocketInterface*                pocketModel;
         std::string                     tracerFileName;
         bool                            sharedIntraspecific;

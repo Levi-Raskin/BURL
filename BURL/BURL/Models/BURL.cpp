@@ -1,6 +1,7 @@
 #include "Msg.hpp"
 #include "MultivariateBrownianMotionV2.hpp"
 #include "Node.hpp"
+#include "IntraspecificHyperParameter.hpp"
 #include "Parameter.hpp"
 #include "ParameterIntraspecificMean.hpp"
 #include "ParameterTree.hpp"
@@ -22,9 +23,37 @@
 #include <unordered_map>
 #include <vector>
 
+namespace {
+    double pooledWithinVariance(const std::map<std::string, Eigen::MatrixXd>& tipMatrices){
+        double ss  = 0.0;
+        double dof = 0.0;
+        for(const auto& s : tipMatrices){
+            const Eigen::MatrixXd& y = s.second;
+            for(int c = 0; c < y.cols(); c++){
+                int    n   = 0;
+                double sum = 0.0;
+                for(int r = 0; r < y.rows(); r++)
+                    if(std::isnan(y(r, c)) == false){
+                        n++;
+                        sum += y(r, c);
+                    }
+                if(n < 2)
+                    continue;
+                const double mu = sum / (double)n;
+                for(int r = 0; r < y.rows(); r++)
+                    if(std::isnan(y(r, c)) == false)
+                        ss += (y(r, c) - mu) * (y(r, c) - mu);
+                dof += (double)(n - 1);
+            }
+        }
+        return (dof > 0.0 && ss > 0.0) ? ss / dof : 1.0;
+    }
+}
+
 BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat) : MultivariateBrownianMotionV2(),
     updatedTipModel(nullptr),
     pool(nullptr),
+    omegaHyper(nullptr),
     sweepRemaining(0),
     numThreads(1),
     lastMove(MOVE_SWEEP),
@@ -109,6 +138,8 @@ BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixX
         }
         tipMatrices.emplace(taxName, std::move(tipDat));
     }
+
+    omegaHyper = new IntraspecificHyperParameter((int)dat->cols(), (settings.getCoverageCheck() == true) ? IntraspecificHyperParameter::defaultPriorScale : pooledWithinVariance(tipMatrices));
 
     tipNames.reserve(tipMatrices.size());
     tipModels.reserve(tipMatrices.size());
@@ -198,12 +229,14 @@ BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixX
 
 BURL::~BURL(void){
     delete pool;
+    delete omegaHyper;
     for(TipModelInterface* t : tipModels)
         delete t;
 }
 
 std::vector<std::string> BURL::getParameterNames(void){
     std::vector<std::string> parmNames = MultivariateBrownianMotionV2::getParameterNames();
+    omegaHyper->appendNames(parmNames);
     for(TipModelInterface* t : tipModels){
         std::vector<std::string> n = t->getParameterNames();
         parmNames.insert(parmNames.end(), n.begin(), n.end());
@@ -213,6 +246,7 @@ std::vector<std::string> BURL::getParameterNames(void){
 
 std::vector<double> BURL::getParameterString(void){
     parmValues = MultivariateBrownianMotionV2::getParameterString();
+    omegaHyper->appendValues(parmValues);
     for(TipModelInterface* t : tipModels){
         scratchVec = t->getParameterString();
         parmValues.insert(parmValues.end(), scratchVec.begin(), scratchVec.end());
@@ -250,9 +284,11 @@ double BURL::lnPriorProbability(void){
         evoLnPDirty  = false;
     }
 
-    double lnp = evoLnPCached;
+    double lnp = evoLnPCached + omegaHyper->lnPriorOfHyper();
     for(TipModelInterface* t : tipModels)
         lnp += t->lnPriorProbability();
+    for(TipModelInterface* t : updatableTips)
+        lnp += omegaHyper->lnPriorOfOmega(t->getOmega());
     return lnp;
 }
 
@@ -338,6 +374,7 @@ double BURL::sweep(void){
     if(updateTipsOn == true){
         refreshEvoVcvInverse();
         drawTipBlock();
+        updateOmegaHyper();
         jointMeanSweep();
     }
     updateOmega(evoChol);
@@ -506,6 +543,20 @@ void BURL::drawTipBlock(void){
     drawRange(0, std::min(n, chunk));
     std::unique_lock<std::mutex> lk(sweepMutex);
     sweepCv.wait(lk, [this]{ return sweepRemaining == 0; });
+}
+
+void BURL::collectOmegaStatistics(void){
+    omegaScratch.clear();
+    precisionScratch.setZero(numberOfTraits, numberOfTraits);
+    for(TipModelInterface* t : updatableTips){
+        omegaScratch.push_back(t->getOmega());
+        precisionScratch += t->getOmega() * t->getVarianceInverse();
+    }
+}
+
+void BURL::updateOmegaHyper(void){
+    collectOmegaStatistics();
+    omegaHyper->update(&RandomVariable::randomVariableInstance(), omegaScratch, precisionScratch);
 }
 
 // ------- intraspecific means ------- //

@@ -2,6 +2,7 @@
 #include "MultivariateBrownianMotionV2.hpp"
 #include "ParameterIntraspecificVarianceGibbs.hpp"
 #include "Node.hpp"
+#include "IntraspecificHyperParameter.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
 #include "ReadTSV.hpp"
@@ -28,7 +29,7 @@ SimulateData::SimulateData(void) :
     ntraits = settings.getNumTraits();
     
     //specify prior (must match the model)
-    //  tip VCV:   Sigma_i | omega_i ~ IW(omega_i * psi, priorDOF), omega_i ~ Gamma(a, b), independently for each tip
+    //  tip VCV:   Sigma_i | omega_i, Psi0 ~ IW(omega_i * Psi0, priorDOF), omega_i ~ Gamma(a, a), independently for each tip; Psi0 ~ Wishart
     //  evo VCV:   Sigma_evo | omega ~ IW(omega * psi, priorDOF), omega ~ Gamma(a, b)
     priorDOF = ntraits + 2;
     psi = Eigen::MatrixXd::Identity(ntraits, ntraits);
@@ -38,6 +39,8 @@ SimulateData::SimulateData(void) :
     sharedVCV = settings.getSharedVCV();
     sharedOmegaInCredInt = 0;
     trueSharedOmega = 1.0;
+    truePsi = Eigen::MatrixXd::Identity(ntraits, ntraits);
+    trueHyperShape = 1.0;
     
     //preallocs
     nreps = settings.getNumReps();
@@ -118,29 +121,34 @@ void SimulateData::simulateData(void){
         }
     }
 
+    IntraspecificHyperParameter trueHyper(ntraits, IntraspecificHyperParameter::defaultPriorScale);
+    trueHyper.drawFromPrior(&rng);
+    truePsi        = trueHyper.getPsi();
+    trueHyperShape = trueHyper.getShape();
+
     //add tip VCVs and simulate data at tips
     //vector of tip means
     Eigen::MatrixXd dat = Utility::EigenUtils::vectorMatrix2Eigen(taxDat);
         
     //shared intraspecific VCV model: one VCV, with its own hyper-prior draw, for every tip
     if(sharedVCV == true){
-        trueSharedOmega = Probability::Gamma::rv(&rng, ParameterIntraspecificVarianceGibbs::omegaPriorShape, ParameterIntraspecificVarianceGibbs::omegaPriorRate);
-        trueSharedVCV = Probability::InverseWishart::rv(&rng, trueSharedOmega * psi, priorDOF);
+        trueSharedOmega = trueHyper.drawOmega(&rng);
+        trueSharedVCV = Probability::InverseWishart::rv(&rng, trueSharedOmega * truePsi, priorDOF);
     }
 
     //sample individuals at each tip
     data = Eigen::MatrixXd::Zero(ntips*nind, ntraits);
     int idx = 0;
     for(int i = 0; i < ntips; i++){
-        //sample tip VCV: hyper-prior first, omega_i ~ Gamma(a, b); then Sigma_i | omega_i ~ IW(omega_i * psi, priorDOF)
+        //sample tip VCV: hyper-prior first, omega_i ~ Gamma(a, a); then Sigma_i | omega_i, Psi0 ~ IW(omega_i * Psi0, priorDOF)
         Eigen::VectorXd mu0 = Eigen::VectorXd::Zero(ntraits);
         double tipOmega = trueSharedOmega;
         Eigen::MatrixXd tipVCV;
         if(sharedVCV == true){
             tipVCV = trueSharedVCV;
         }else{
-            tipOmega = Probability::Gamma::rv(&rng, ParameterIntraspecificVarianceGibbs::omegaPriorShape, ParameterIntraspecificVarianceGibbs::omegaPriorRate);
-            Eigen::MatrixXd tipScale = tipOmega * psi;
+            tipOmega = trueHyper.drawOmega(&rng);
+            Eigen::MatrixXd tipScale = tipOmega * truePsi;
             tipVCV = Probability::InverseWishart::rv(&rng, tipScale, priorDOF);
         }
 
@@ -267,6 +275,11 @@ void SimulateData::checkRankUniformity(const Eigen::MatrixXd& rDat, const std::v
         writeRankRow("evo_omega", computeRank(omegaPosterior, sampledOmega), (int)omegaPosterior.size());
     }
     
+    if(std::find(cn.begin(), cn.end(), "intra_psi_(0,0)") != cn.end()){
+        Eigen::VectorXd psiTrace = vcvTraceTrace(rDat, cn, "intra_psi", ntraits);
+        writeRankRow("intra_psi_trace", computeRank(psiTrace, truePsi.trace()), (int)psiTrace.size());
+    }
+
     // --- shared intraspecific VCV and its omega ---
     if(sharedVCV == true){
         Eigen::VectorXd intraTrace = vcvTraceTrace(rDat, cn, "intra_vcv", ntraits);

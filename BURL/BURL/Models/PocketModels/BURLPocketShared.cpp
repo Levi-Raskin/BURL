@@ -1,5 +1,6 @@
 #include "BURLPocketShared.hpp"
 #include "Msg.hpp"
+#include "IntraspecificHyperParameter.hpp"
 #include "Parameters/ParameterIntraspecificVarianceGibbs.hpp"
 #include "Probability.hpp"
 #include "TipModelInterface.hpp"
@@ -12,13 +13,19 @@
 
 BURLPocketShared::BURLPocketShared(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat) : BURLSharedVCV(backbone, datRN, dat),
     pinned(false),
-    hasTarget(false){
+    hasTarget(false),
+    hyperConditioned(false),
+    targetHyper(false),
+    targetHyperShape(1.0){
 }
 
 void BURLPocketShared::accummulateConditionalProbability(void){
     double lnprob = 0.0;
     
-    if (hasTarget == false){
+    if (targetHyper == true){
+        BURLSharedVCV::collectOmegaStatistics();
+        lnprob = BURL::omegaHyper->lnConditionalOrdinate(targetHyperPsi, targetHyperShape, omegaScratch, precisionScratch);
+    }else if (hasTarget == false){
         BURL::MultivariateBrownianMotionV2::instantiateIndependentContrasts();
         BURL::MultivariateBrownianMotionV2::refreshIWPosterior();
         lnprob = Probability::InverseWishart::lnPdf(evoVCV, BURL::MultivariateBrownianMotionV2::psiN, BURL::MultivariateBrownianMotionV2::dof + BURL::MultivariateBrownianMotionV2::numContrasts);
@@ -58,6 +65,8 @@ void BURLPocketShared::reset(void){
     lnConditionals.clear();
     pinned = false;
     hasTarget = false;
+    hyperConditioned = false;
+    targetHyper = false;
     targetVCV.resize(0, 0);
 }
 
@@ -73,6 +82,24 @@ void BURLPocketShared::setEvolVCV(const Eigen::MatrixXd& m){
     BURL::evoVcvInverseValid = false;
     BURL::evoLnLDirty    = true;
     BURL::evoLnPDirty    = true;
+}
+
+double BURLPocketShared::snapOmegaShape(double a){
+    return BURL::omegaHyper->nearestShape(a);
+}
+
+void BURLPocketShared::setTargetHyper(const Eigen::MatrixXd& psi, double a){
+    if(hyperConditioned == true)
+        Msg::error("the intraspecific hyper-parameters are already pinned, so they cannot be the target");
+    targetHyper      = true;
+    targetHyperPsi   = psi;
+    targetHyperShape = a;
+}
+
+void BURLPocketShared::setOmegaHyper(const Eigen::MatrixXd& psi, double a){
+    BURL::omegaHyper->setState(psi, a);
+    hyperConditioned = true;
+    targetHyper = false;
 }
 
 void BURLPocketShared::setTipMean(const std::string& t, const Eigen::VectorXd& mu){
@@ -117,6 +144,8 @@ double BURLPocketShared::update(void){
     
     if(pinned == false){
         BURLSharedVCV::drawTipBlock();
+        if(hyperConditioned == false)
+            BURLSharedVCV::updateOmegaHyper();
     }else{
         for(int k = 0; k < (int)BURL::updatableTips.size(); k++)
             BURL::prepareMeanDraw(k);
