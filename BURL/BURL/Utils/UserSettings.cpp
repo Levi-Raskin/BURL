@@ -16,7 +16,7 @@ void UserSettings::appendMarginalLikelihoodLog(double x){
     if (!log.is_open())
         Msg::error("Could not open log file: " + logFile);
 
-    log << "log Marginal Likelihood:                " << x << "\n";
+    log << "log Marginal Likelihood:               " << x << "\n";
     log.close();
 }
 

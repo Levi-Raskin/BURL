@@ -1,1 +1,10 @@
-ln Marginal Likelihood:                /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/LCdec3_10.csv
+Input file name:                       
+Input tree file name:                  
+Output file name:                      /Users/levir/Documents/GitHub/BURL/test
+Chain length:                          100000
+Number of chains:                      1
+Number of threads:                     1
+Shared intraspecific VCV:              false
+Print-to-screen frequency:             1000
+Chain sampling frequency:              100
+Log-transform data:                    false
