@@ -178,7 +178,7 @@ void MultivariateBrownianMotionV2::instantiateIndependentContrasts(void){
 
 double MultivariateBrownianMotionV2::lnPriorProbability(void){
 //    cachedLnP  = treeParam->lnProbability();
-    cachedLnP  = 0.0intra_Lambda_;
+    cachedLnP  = 0.0;
     cachedLnP += Probability::InverseWishart::lnPdfFromCholesky(evoChol, evoLogDet, psiCholLower, dof, lnIWnormConst, lnPScratch);
     cachedLnP += Probability::Gamma::lnPdf(omegaPriorShape, omegaPriorRate, omega);
     return cachedLnP;

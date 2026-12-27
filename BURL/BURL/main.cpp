@@ -178,8 +178,8 @@ int main(int argc, const char* argv[]) {
             const IntraspecificHyperParameter* hyper = static_cast<BURL*>(model)->getOmegaHyper();
             settings.appendLog("Priors");
             settings.appendLog(UserSettings::logLine("  Evolutionary VCV", "Inverse-Wishart(scale = omega_evo * I, df = p + 2), p = number of traits; omega_evo ~ Gamma(shape 1, rate 1)"));
-            settings.appendLog(UserSettings::logLine("  Intraspecific VCV", std::string(settings.getSharedVCV() ? "one VCV shared by all taxa: " : "one per taxon: ") + "Inverse-Wishart(scale = omega * Psi0, df = p + 2); omega ~ Gamma(shape a, rate a)"));
-            settings.appendLog(UserSettings::logLine("  Psi0", "Wishart(df = p + 2, scale = s / (p + 2) * I); s = pooled within-taxon variance = " + std::to_string(hyper->getPriorScale())));
+            settings.appendLog(UserSettings::logLine("  Intraspecific VCV", std::string(settings.getSharedVCV() ? "one VCV shared by all taxa: " : "one per taxon: ") + "Inverse-Wishart(scale = omega * Lambda0, df = p + 2); omega ~ Gamma(shape a, rate a)"));
+            settings.appendLog(UserSettings::logLine("  Lambda0", "Wishart(df = p + 2, scale = s / (p + 2) * I); s = pooled within-taxon variance = " + std::to_string(hyper->getPriorScale())));
             settings.appendLog(UserSettings::logLine("  a", "uniform over 48 log-spaced values from 0.25 to 50"));
             settings.appendLog(UserSettings::logLine("  Branch lengths", "fixed at the values in the tree file"));
             Mcmc mcmc(numCycles, pf, sf, model);

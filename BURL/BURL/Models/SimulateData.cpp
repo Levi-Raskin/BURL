@@ -176,6 +176,20 @@ void SimulateData::simulateData(void){
     }
 
     //---add missing elements---//
+    auto canBeMissing = [&](int r, int c){
+        if(trueMissingValues.count({r, c}) > 0)
+            return false;
+        const int first = (r / nind) * nind;
+        int observedInTaxon = 0;
+        for(int k = first; k < first + nind; k++)
+            if(std::isnan(data(k, c)) == false)
+                observedInTaxon++;
+        int observedInRow = 0;
+        for(int j = 0; j < (int)data.cols(); j++)
+            if(std::isnan(data(r, j)) == false)
+                observedInRow++;
+        return observedInTaxon > 1 && observedInRow > 1;
+    };
     for(int i =0; i < nimp; i++){
         int missingI, missingJ;
         int cnt = 0;
@@ -183,9 +197,9 @@ void SimulateData::simulateData(void){
             missingI = (int)(rng.uniformRv() * data.rows());
             missingJ = (int)(rng.uniformRv() * data.cols());
             cnt++;
-            if(cnt > 100)
-                Msg::error("nimp probably higher than # of data elemnts");
-        } while (trueMissingValues.count({missingI, missingJ}) > 0);
+            if(cnt > 10000)
+                Msg::error("nimp is too high: every taxon needs at least two specimens, and each trait must stay observed in at least one specimen of every taxon");
+        } while (canBeMissing(missingI, missingJ) == false);
 
         trueMissingValues.insert({{missingI, missingJ}, data(missingI, missingJ)});
         data(missingI, missingJ) = std::numeric_limits<double>::quiet_NaN();
@@ -276,7 +290,7 @@ void SimulateData::checkRankUniformity(const Eigen::MatrixXd& rDat, const std::v
     }
     
     if(std::find(cn.begin(), cn.end(), "intra_Lambda_(0,0)") != cn.end()){
-        Eigen::VectorXd psiTrace = vcvTraceTrace(rDat, cn, "intra_psi", ntraits);
+        Eigen::VectorXd psiTrace = vcvTraceTrace(rDat, cn, "intra_Lambda", ntraits);
         writeRankRow("intra_Lambda_trace", computeRank(psiTrace, truePsi.trace()), (int)psiTrace.size());
     }
 
