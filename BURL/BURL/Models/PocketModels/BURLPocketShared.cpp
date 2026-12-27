@@ -48,6 +48,10 @@ double BURLPocketShared::getConditionalProbability(double burnIn){
     return Utility::Math::logSumExp(lnConditionals, first) - std::log((double)(lnConditionals.size() - first));
 }
 
+double BURLPocketShared::getConditionalProbabilityStdErr(double burnIn){
+    return Utility::Math::logMeanExpStdErr(lnConditionals, (size_t)(burnIn * (double)lnConditionals.size()));
+}
+
 double BURLPocketShared::lnIntegratedLikelihood(void){
     return BURL::lnLikelihoodIntegratedOverMeans();
 }

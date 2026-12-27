@@ -17,6 +17,7 @@ class MarginalLikelihood{
                                             const std::vector<std::string>& datRN,
                                             Eigen::MatrixXd* dat);
                                        ~MarginalLikelihood(void);
+        double                          getStdError(void) const { return stdErr; }
         double                          run(void);
         void                            setNumCycles(int n);
     private:
@@ -31,6 +32,7 @@ class MarginalLikelihood{
         std::vector<double>             ordinateOmegas;
         Eigen::MatrixXd                 hyperPsiStar;
         double                          hyperShapeStar = 1.0;
+        double                          stdErr = 0.0;
         bool                            hasHyperColumns = false;
         PocketInterface*                pocketModel;
         std::string                     tracerFileName;

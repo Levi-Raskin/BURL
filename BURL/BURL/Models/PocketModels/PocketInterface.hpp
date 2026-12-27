@@ -11,6 +11,7 @@ class PocketInterface{
         virtual                         ~PocketInterface(void) {}
         virtual void                    accummulateConditionalProbability(void) = 0;
         virtual double                  getConditionalProbability(double burnIn) = 0;
+        virtual double                  getConditionalProbabilityStdErr(double burnIn) = 0;
         virtual void                    clearConditionals(void) = 0;
         virtual void                    reset(void) = 0;
         virtual void                    cycle(void) = 0;

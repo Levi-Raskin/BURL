@@ -7,6 +7,9 @@
 #include "Utils/UserSettings.hpp"
 
 #include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <limits>
 #include <map>
 #include <string>
 
@@ -37,6 +40,27 @@ double MarginalLikelihood::run(void){
     double lnpost = 0.0;
     double lnl = 0.0;
     double lnp = 0.0;
+    double varSum = 0.0;
+    bool stdErrAvailable = true;
+    auto addError = [&](double se){
+        if(std::isnan(se))
+            stdErrAvailable = false;
+        else
+            varSum += se * se;
+    };
+    const int totalSteps = (int)ordinateLabels.size() + 1;
+    int step = 0;
+    auto reducedRun = [&](const std::string& what){
+        step++;
+        std::cout << "Step " << step << " of " << totalSteps << ": " << what << " (" << numCycles << " cycles)" << std::flush;
+        const int quarter = std::max(1, numCycles / 4);
+        for(int cyc = 0; cyc < numCycles; cyc++){
+            pocketModel->cycle();
+            if((cyc + 1) % quarter == 0)
+                std::cout << " " << (int)(100.0 * (double)(cyc + 1) / (double)numCycles) << "%" << std::flush;
+        }
+        std::cout << std::endl;
+    };
     
     //Procedure:
     // first: \Sigma_evo | D (estimated via trace file);
@@ -49,6 +73,9 @@ double MarginalLikelihood::run(void){
         Msg::error("The trace in " + tracerFileName + " has means for " + std::to_string(traceTipLabels.size()) +
                    " taxa but the data have " + std::to_string(pocketModel->getNumUpdatableTips()) + " with more than one observation");
     
+    std::cout << "Estimating the log marginal likelihood (Chib's method)" << std::endl;
+    step++;
+    std::cout << "Step " << step << " of " << totalSteps << ": evolutionary VCV (from " << numTraceSamples << " saved samples after burn-in)" << std::endl;
     pocketModel->reset();
     pocketModel->setEvolVCV(ordinateMatrices[evoIdx]);
     for(int g = 0; g < numTraceSamples; g++){
@@ -58,6 +85,7 @@ double MarginalLikelihood::run(void){
         pocketModel->accummulateConditionalProbability();
     }
     lnpost = pocketModel->getConditionalProbability(0.0);
+    addError(pocketModel->getConditionalProbabilityStdErr(0.0));
     
     //add omega posterior contribution: omega_evo | Sigma_evo* is a direct Gamma density
     const double gammaAlpha = 1 + pocketModel->getDof() * pocketModel->getNumTraits() * 0.5;
@@ -68,13 +96,13 @@ double MarginalLikelihood::run(void){
     pocketModel->setEvolOmega(ordinateOmegas[evoIdx]);
 
     if(hasHyperColumns == false)
-        Msg::error("No intraspecific hyper-parameter columns (intra_psi_(i,j), intra_omega_shape) in " + tracerFileName);
+        Msg::error("No intraspecific hyper-parameter columns (intra_Lambda_(i,j), intra_omega_shape) in " + tracerFileName);
     const double hyperShape = pocketModel->snapOmegaShape(hyperShapeStar);
     pocketModel->clearConditionals();
     pocketModel->setTargetHyper(hyperPsiStar, hyperShape);
-    for(int cyc = 0; cyc < numCycles; cyc++)
-        pocketModel->cycle();
+    reducedRun("intraspecific hyper-parameters");
     lnpost += pocketModel->getConditionalProbability(burnInFraction);
+    addError(pocketModel->getConditionalProbabilityStdErr(burnInFraction));
     pocketModel->setOmegaHyper(hyperPsiStar, hyperShape);
 
     for(size_t i = 0; i < ordinateMatrices.size(); i++){
@@ -83,11 +111,10 @@ double MarginalLikelihood::run(void){
         pocketModel->clearConditionals();
         pocketModel->setTargetTip(ordinateMatrices[i], ordinateLabels[i]);
 
-        for(int cyc = 0; cyc < numCycles; cyc++){
-            pocketModel->cycle();
-        }
+        reducedRun("intraspecific VCV of " + ordinateLabels[i]);
         
         lnpost += pocketModel->getConditionalProbability(burnInFraction);
+        addError(pocketModel->getConditionalProbabilityStdErr(burnInFraction));
         lnpost += Probability::Gamma::lnPdf(hyperShape + 0.5 * pocketModel->getDof() * pocketModel->getNumTraits(), hyperShape + (hyperPsiStar * ordinateMatrices[i].inverse()).trace() * 0.5, ordinateOmegas[i]);
         pocketModel->setTipVCV(ordinateMatrices[i], ordinateOmegas[i], ordinateLabels[i]);   // pin it for the blocks that follow
     }
@@ -95,12 +122,13 @@ double MarginalLikelihood::run(void){
     lnl = pocketModel->lnIntegratedLikelihood();
     lnp = pocketModel->lnPriorAtPins();
     
+    stdErr = (stdErrAvailable == true) ? std::sqrt(varSum) : std::numeric_limits<double>::quiet_NaN();
     return lnl + lnp - lnpost;
 }
 
 void MarginalLikelihood::readOrdinates(void){
     UserSettings& settings = UserSettings::userSettings();
-    tracerFileName = settings.getOutputFile() + "_Outfile.tsv";
+    tracerFileName = settings.getTraceFile();
 
     ordinateLabels.clear();
     ordinateMatrices.clear();
@@ -140,46 +168,73 @@ void MarginalLikelihood::readOrdinates(void){
     const std::string vcvTag = "_vcv_(";
     const std::string omegaTag = "_omega";
     const std::string meanTag = "_mean_";
-    const std::string psiTag = "intra_psi_(";
+    const std::string psiTag = "intra_Lambda_(";
+    const std::vector<std::string> traits = settings.getTraitNames();
+
+    // "a,b)" -> trait indices of a and b
+    auto parsePair = [&](const std::string& column, const std::string& rest, int& i, int& j){
+        const size_t comma = rest.find(',');
+        if(comma == std::string::npos)
+            Msg::error("Cannot parse trace column \"" + column + "\"");
+        std::string second = rest.substr(comma + 1);
+        if(second.empty() == false && second.back() == ')')
+            second.pop_back();
+        i = settings.getTraitIndex(rest.substr(0, comma));
+        j = settings.getTraitIndex(second);
+        if(i < 0 || j < 0)
+            Msg::error("Trace column \"" + column + "\" names a trait that is not in the data file");
+    };
+    // "<taxon>_mean_<trait>" -> taxon, trait index
+    auto splitMean = [&](const std::string& column, std::string& label, int& k) -> bool {
+        if(traits.empty()){
+            const size_t pos = column.rfind(meanTag);
+            if(pos == std::string::npos || pos == 0 || pos + meanTag.size() >= column.size())
+                return false;
+            k = settings.getTraitIndex(column.substr(pos + meanTag.size()));
+            label = column.substr(0, pos);
+            return k >= 0;
+        }
+        for(int t = 0; t < (int)traits.size(); t++){
+            const std::string suffix = meanTag + traits[t];
+            if(column.size() > suffix.size() && column.compare(column.size() - suffix.size(), suffix.size(), suffix) == 0){
+                label = column.substr(0, column.size() - suffix.size());
+                k = t;
+                return true;
+            }
+        }
+        return false;
+    };
+
     for(int c = 0; c < (int)colnames.size(); c++){
         const std::string& s = colnames[c];
         size_t pos = s.find(vcvTag);
-        size_t meanPos = s.rfind(meanTag);
+        std::string meanLabel;
+        int meanTrait = -1;
         if(s.rfind(psiTag, 0) == 0){
-            const std::string rest = s.substr(psiTag.size());
-            const size_t comma = rest.find(',');
-            if(comma == std::string::npos)
-                Msg::error("Cannot parse trace column \"" + s + "\"");
-            const int i = std::stoi(rest.substr(0, comma));
-            const int j = std::stoi(rest.substr(comma + 1));
+            int i, j;
+            parsePair(s, s.substr(psiTag.size()), i, j);
             psiEntries.push_back({i, j, c});
             psiDim = std::max(psiDim, std::max(i, j) + 1);
         }else if(pos != std::string::npos){
-            std::string rest = s.substr(pos + vcvTag.size());      // "i,j)"
-            size_t comma = rest.find(',');
-            if(comma == std::string::npos)
-                Msg::error("Cannot parse trace column \"" + s + "\"");
+            int i, j;
+            parsePair(s, s.substr(pos + vcvTag.size()), i, j);
             Block& b = blockFor(s.substr(0, pos));
-            int i = std::stoi(rest.substr(0, comma));
-            int j = std::stoi(rest.substr(comma + 1));
             b.entries.push_back({i, j, c});
             b.dim = std::max(b.dim, std::max(i, j) + 1);
-        }else if(s.size() > omegaTag.size() && s.compare(s.size() - omegaTag.size(), omegaTag.size(), omegaTag) == 0){
-            blockFor(s.substr(0, s.size() - omegaTag.size())).omegaCol = c;
-        }else if(meanPos != std::string::npos && meanPos > 0 && meanPos + meanTag.size() < s.size()){
-            const std::string label = s.substr(0, meanPos);
-            const int k = std::stoi(s.substr(meanPos + meanTag.size()));
-            auto it = tipMeanIndex.find(label);
+        }else if(splitMean(s, meanLabel, meanTrait)){
+            auto it = tipMeanIndex.find(meanLabel);
             if(it == tipMeanIndex.end()){
-                tipMeanIndex[label] = (int)tipMeans.size();
+                tipMeanIndex[meanLabel] = (int)tipMeans.size();
                 tipMeans.push_back(TipMean());
-                tipMeans.back().label = label;
-                it = tipMeanIndex.find(label);
+                tipMeans.back().label = meanLabel;
+                it = tipMeanIndex.find(meanLabel);
             }
             TipMean& tm = tipMeans[it->second];
-            if((int)tm.cols.size() <= k)
-                tm.cols.resize(k + 1, -1);
-            tm.cols[k] = c;
+            if((int)tm.cols.size() <= meanTrait)
+                tm.cols.resize(meanTrait + 1, -1);
+            tm.cols[meanTrait] = c;
+        }else if(s.size() > omegaTag.size() && s.compare(s.size() - omegaTag.size(), omegaTag.size(), omegaTag) == 0){
+            blockFor(s.substr(0, s.size() - omegaTag.size())).omegaCol = c;
         }
     }
 

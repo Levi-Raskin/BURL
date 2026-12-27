@@ -14,6 +14,7 @@ class BURLPocketShared : public BURLSharedVCV, public PocketInterface{
                                         BURLPocketShared(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixXd* dat);
         void                            accummulateConditionalProbability(void);
         double                          getConditionalProbability(double burnIn = 0.1);
+        double                          getConditionalProbabilityStdErr(double burnIn = 0.1);
         double                          lnIntegratedLikelihood(void);
         double                          lnPriorAtPins(void);
         void                            cycle(void);

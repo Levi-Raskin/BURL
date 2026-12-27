@@ -33,4 +33,21 @@ find_package(Threads REQUIRED)
 target_link_libraries(burl PRIVATE Threads::Threads)
 
 # ── Compiler flags ────────────────────────────────────────────────────────────
-target_compile_options(burl PRIVATE -O3 -march=native)
+# -march=native tunes the binary to this computer's CPU. It can run faster, but the binary may fail with
+# "illegal instruction" on another machine (for example cluster compute nodes) and some compilers reject the flag.
+option(BURL_NATIVE "Tune the build to this computer's CPU (-march=native)" OFF)
+target_compile_options(burl PRIVATE -O3)
+if(BURL_NATIVE)
+    include(CheckCXXCompilerFlag)
+    check_cxx_compiler_flag(-march=native BURL_HAS_MARCH_NATIVE)
+    if(BURL_HAS_MARCH_NATIVE)
+        target_compile_options(burl PRIVATE -march=native)
+    else()
+        message(WARNING "BURL_NATIVE was requested but this compiler does not accept -march=native; building without it.")
+    endif()
+endif()
+
+# ── Tests: run with "ctest --output-on-failure" from the build folder ─────────
+enable_testing()
+add_test(NAME burl_cli
+         COMMAND bash ${CMAKE_SOURCE_DIR}/../tests/run_tests.sh $<TARGET_FILE:burl>)

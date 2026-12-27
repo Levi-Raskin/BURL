@@ -8,16 +8,90 @@
 #include <vector>
 #include <thread>
 
+#include <climits>
+#include <cmath>
+#include <ctime>
+
+#include "Eigen/Dense"
+
 #include "Msg.hpp"
 #include "UserSettings.hpp"
+#include "Utility.hpp"
 
-void UserSettings::appendMarginalLikelihoodLog(double x){
+void UserSettings::appendLog(const std::string& s){
+    std::ofstream log(logFile, std::ios::app);
+    if (!log.is_open())
+        Msg::error("Could not open log file: " + logFile);
+    log << s << "\n";
+    log.close();
+}
+
+void UserSettings::appendMarginalLikelihoodLog(double x, double stdErr){
     std::ofstream log(logFile, std::ios::app);
     if (!log.is_open())
         Msg::error("Could not open log file: " + logFile);
 
-    log << "log Marginal Likelihood:               " << x << "\n";
+    log << logLine("log Marginal Likelihood", std::to_string(x)) << "\n";
+    log << logLine("Marginal Likelihood MC std. error", std::isnan(stdErr) ? "not available (too few samples)" : std::to_string(stdErr)) << "\n";
     log.close();
+}
+
+std::string UserSettings::logLine(const std::string& label, const std::string& value){
+    std::string l = label + ":";
+    if (l.size() < 39)
+        l.append(39 - l.size(), ' ');
+    return l + value;
+}
+
+std::string UserSettings::getTraitLabel(int i){
+    if (traitNames.empty())
+        return std::to_string(i);
+    if (i < 0 || i >= (int)traitNames.size())
+        Msg::error("Trait index " + std::to_string(i) + " is out of range");
+    return traitNames[i];
+}
+
+int UserSettings::getTraitIndex(const std::string& label){
+    if (traitNames.empty()){
+        try { return std::stoi(label); } catch (const std::exception&) { return -1; }
+    }
+    for (int i = 0; i < (int)traitNames.size(); i++)
+        if (traitNames[i] == label)
+            return i;
+    return -1;
+}
+
+void UserSettings::setTraitNames(const std::vector<std::string>& names){
+    std::vector<std::string> clean;
+    std::vector<std::string> changed;
+    for (size_t k = 0; k < names.size(); k++){
+        const std::string raw = Utility::Strings::trim(names[k]);
+        std::string n;
+        for (char c : raw){
+            const bool keep = std::isalnum((unsigned char)c) || c == '.' || c == '-';
+            if (keep)
+                n += c;
+            else if (n.empty() == false && n.back() != '_')
+                n += '_';
+        }
+        while (n.empty() == false && n.back() == '_')
+            n.pop_back();
+        if (n.empty())
+            Msg::error("Column " + std::to_string(k + 2) + " of the data file's header (\"" + raw + "\") has no usable name. Every trait needs a name made of letters and digits.");
+        for (size_t j = 0; j < clean.size(); j++)
+            if (clean[j] == n)
+                Msg::error("Columns " + std::to_string(j + 2) + " and " + std::to_string(k + 2) + " of the data file's header have the same trait name \"" + n + "\".");
+        if (n != raw)
+            changed.push_back("\"" + raw + "\" -> \"" + n + "\"");
+        clean.push_back(n);
+    }
+    traitNames = clean;
+    if (changed.empty() == false){
+        std::string ex;
+        for (size_t k = 0; k < changed.size() && k < 3; k++)
+            ex += (k > 0 ? ", " : "") + changed[k];
+        Msg::warning(std::to_string(changed.size()) + " trait name(s) were edited for the output files (spaces and special characters become \"_\"): " + ex + (changed.size() > 3 ? ", ..." : ""));
+    }
 }
 
 void UserSettings::checkSettings(void) {
@@ -57,6 +131,9 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         arguments.push_back(std::string(argv[i]));
 
     executablePath = arguments[0];
+    for (size_t k = 1; k < arguments.size(); k++)
+        commandLine += (k > 1 ? " " : "") + arguments[k];
+    bool chainLengthGiven = false, printFrequencyGiven = false, sampleFrequencyGiven = false;
 
     // Known flags and whether they take a value
     std::set<std::string> knownFlags = {
@@ -98,7 +175,7 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
         if (arg == "-citation"){
             std::cout << "Cite BURL as: \n";
             std::cout << "Raskin, L. Y.; Šešelj, M.; Huelsenbeck, J.; Lim, W.; Li, J. K.; Guatelli-Steinberg, D.; O’Hara, M. C.; & Bitarello, B. D. (2026). A hierarchical Bayesian framework accommodates intraspecific and interspecific variation in multivariate traits. bioRxiv. https://doi.org/10.64898/2026.05.28.728593 \n";
-            std::cout << "BURL CLI version 0.1.0. \n";
+            std::cout << "BURL CLI version " << BURL_VERSION << ". \n";
             exit(0);
             return;
         }
@@ -117,15 +194,21 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
             if (arg == "-i") {
                 inputFile = val;
                 std::string ext = (val.length() >= 3) ? val.substr(val.length() - 3) : "";
+                std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c){ return (char)std::tolower(c); });
                 if (ext != "tsv" && ext != "csv")
                     Msg::warning("Input file \"" + val + "\" does not have a .tsv or .csv extension.");
                 readDatDatatype = ext;
 
             } else if (arg == "-it") {
                 inputTree = val;
-                std::string ext = (val.length() >= 3) ? val.substr(val.length() - 3) : "";
-                if (ext != "txt")
-                    Msg::warning("Input tree file \"" + val + "\" does not have a .txt extension.");
+                std::string lowerVal = val;
+                std::transform(lowerVal.begin(), lowerVal.end(), lowerVal.begin(), [](unsigned char c){ return (char)std::tolower(c); });
+                bool newickExt = false;
+                for (const std::string& e : {".txt", ".nwk", ".newick", ".tre", ".tree"})
+                    if (lowerVal.size() > e.size() && lowerVal.compare(lowerVal.size() - e.size(), e.size(), e) == 0)
+                        newickExt = true;
+                if (newickExt == false)
+                    Msg::warning("Input tree file \"" + val + "\" does not end in .txt, .nwk, .newick, .tre or .tree; it will be read as Newick.");
 
             } else if (arg == "-o") {
                 outputFile = val;
@@ -153,13 +236,21 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
                 bool isInt = !digits.empty() && std::all_of(digits.begin(), digits.end(), ::isdigit);
 
                 if (!isInt)
-                    Msg::error("Flag \"" + arg + "\" expects an integer, but got \"" + val + "\".");
+                    Msg::error("Flag \"" + arg + "\" expects a whole number (for example 1000000, not 1e6), but got \"" + val + "\".");
 
-                int intVal = std::stoi(val);
+                long long bigVal = 0;
+                try {
+                    bigVal = std::stoll(val);
+                } catch (const std::exception&) {
+                    bigVal = LLONG_MAX;
+                }
+                if (bigVal > INT_MAX || bigVal < INT_MIN)
+                    Msg::error("Flag \"" + arg + "\" value \"" + val + "\" is out of range (the largest allowed value is " + std::to_string(INT_MAX) + ").");
+                int intVal = (int)bigVal;
 
-                if (arg == "-n")        chainLength     = intVal;
-                else if (arg == "-p")   printFrequency  = intVal;
-                else if (arg == "-s")   sampleFrequency = intVal;
+                if (arg == "-n")        { chainLength     = intVal; chainLengthGiven = true; }
+                else if (arg == "-p")   { printFrequency  = intVal; printFrequencyGiven = true; }
+                else if (arg == "-s")   { sampleFrequency = intVal; sampleFrequencyGiven = true; }
 //                else if (arg == "-c")   numChains       = intVal;
                 else if (arg == "-nt")  numThreads      = intVal;
                 else if (arg == "-ntips")   numTips     = intVal;
@@ -174,6 +265,23 @@ void UserSettings::initializeSettings(int argc, const char* argv[]) {
     settingsInitialized = true;
 
     // ── Post-parse validation  ──────────────────────────────
+
+    if (coverageCheck == false && (chainLengthGiven == false || printFrequencyGiven == false || sampleFrequencyGiven == false)) {
+        std::string used;
+        if (chainLengthGiven == false) {
+            chainLength = 1000000;
+            used += " -n " + std::to_string(chainLength);
+        }
+        if (printFrequencyGiven == false) {
+            printFrequency = std::max(1, chainLength / 100);
+            used += " -p " + std::to_string(printFrequency);
+        }
+        if (sampleFrequencyGiven == false) {
+            sampleFrequency = std::max(1, chainLength / 1000);
+            used += " -s " + std::to_string(sampleFrequency);
+        }
+        Msg::warning("Not given on the command line, so using:" + used + ". Set -n (chain length), -p (print frequency) and -s (sample frequency) to choose.");
+    }
 
     int maxNumThreads = (int)std::thread::hardware_concurrency();
     if (maxNumThreads <= 0) {
@@ -268,15 +376,16 @@ void UserSettings::printHelp(void){
     std::cout << "Options:\n";
     std::cout << "  -i  <file>    Input file        (expecting TSV or CSV)\n";
     std::cout << "                  *Input file requires rownames labeling species and colnames labeling traits\n";
-    std::cout << "  -it <file>    Input tree file   (expecting one line text file .txt, .nwk tested)\n";
-    std::cout << "  -o  <file>    Output file       (Outputs TSV only)\n";
-    std::cout << "  -n  <int>     Chain length\n";
-    std::cout << "  -p  <int>     Print frequency\n";
-    std::cout << "  -s  <int>     Sample frequency\n";
+    std::cout << "  -it <file>    Input tree file   (Newick with branch lengths, e.g. ((A:0.1,B:0.2):0.3,C:0.4);)\n";
+    std::cout << "  -o  <name>    Output name; writes <name>_Outfile.tsv (samples) and <name>_log.txt (log)\n";
+    std::cout << "  -n  <int>     Chain length in cycles (default 1000000)\n";
+    std::cout << "  -p  <int>     Print to screen every p cycles (default n/100)\n";
+    std::cout << "  -s  <int>     Save a sample every s cycles (default n/1000)\n";
     std::cout << "  -nt <int>     Threads for the tip-VCV sweep (default 1; only helps for large data sets)\n";
     std::cout << "  -log <T/F>    Log-transform data (T/true or F/false)\n";
     std::cout << "  -marginalLikelihood\n";
-    std::cout << "                Marginal likelihood estimation via Chib's method\n";
+    std::cout << "                Estimate the log marginal likelihood (Chib's method) after the MCMC and report it with a\n";
+    std::cout << "                Monte Carlo standard error; compare models by the difference in log marginal likelihood\n";
     std::cout << "  -sharedIntraspecific\n";
     std::cout << "                One intraspecific VCV shared by all taxa (serial; ignores -nt)\n";
     std::cout << "-----------------------------------------------------------------------\n";
@@ -284,17 +393,31 @@ void UserSettings::printHelp(void){
 }
 
 void UserSettings::writeLog(void){
-    // log file = output file name with any trailing ".tsv" removed, plus "Log.txt"
+    // log file = output file name with any trailing ".tsv" removed, plus "_log.txt"
     const std::string tsv = ".tsv";
     std::string stem = outputFile;
     if (stem.size() >= tsv.size() && stem.compare(stem.size() - tsv.size(), tsv.size(), tsv) == 0)
         stem.erase(stem.size() - tsv.size());
     logFile = stem + "_log.txt";
-    
+
+    std::string existing;
+    for (const std::string& f : {logFile, getTraceFile()})
+        if (std::ifstream(f).good())
+            existing += (existing.empty() ? "" : ", ") + f;
+    if (existing.empty() == false)
+        Msg::warning("These output files already exist and will be overwritten: " + existing);
+
     std::ofstream log(logFile);
     if (!log.is_open())
         Msg::error("Could not open log file: " + logFile);
 
+    const std::time_t now = std::time(nullptr);
+    char stamp[32];
+    std::strftime(stamp, sizeof(stamp), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
+
+    log << logLine("BURL version", BURL_VERSION) << "\n";
+    log << logLine("Run started", stamp) << "\n";
+    log << logLine("Command line", commandLine) << "\n";
     log << "Input file name:                       " << inputFile << "\n";
     log << "Input tree file name:                  " << inputTree << "\n";
     log << "Output file name:                      " << outputFile << "\n";

@@ -1,8 +1,13 @@
 #include "Eigen/Dense"
+#include "Msg.hpp"
 #include "Utility.hpp"
 
 #include <algorithm>
+#include <cctype>
+#include <cerrno>
 #include <cmath>
+#include <cstdlib>
+#include <fstream>
 #include <limits>
 #include <iomanip>
 #include <iostream>
@@ -18,6 +23,166 @@ double Utility::Math::logSumExp(const std::vector<double>& x, size_t first){
     for(size_t i = first; i < x.size(); i++)
         sum += std::exp(x[i] - maxVal);
     return maxVal + std::log(sum);
+}
+
+double Utility::Math::logMeanExpStdErr(const std::vector<double>& x, size_t first, int numBatches){
+    if(first >= x.size() || numBatches < 2)
+        return std::numeric_limits<double>::quiet_NaN();
+    const size_t m = (x.size() - first) / (size_t)numBatches;
+    if(m < 2)
+        return std::numeric_limits<double>::quiet_NaN();
+    const double maxVal = *std::max_element(x.begin() + first, x.end());
+    if(std::isfinite(maxVal) == false)
+        return std::numeric_limits<double>::quiet_NaN();
+    const size_t start = x.size() - m * (size_t)numBatches;
+    std::vector<double> batchMeans(numBatches, 0.0);
+    double grand = 0.0;
+    for(int k = 0; k < numBatches; k++){
+        for(size_t i = 0; i < m; i++)
+            batchMeans[k] += std::exp(x[start + (size_t)k * m + i] - maxVal);
+        batchMeans[k] /= (double)m;
+        grand += batchMeans[k];
+    }
+    grand /= (double)numBatches;
+    double ss = 0.0;
+    for(int k = 0; k < numBatches; k++)
+        ss += (batchMeans[k] - grand) * (batchMeans[k] - grand);
+    return std::sqrt(ss / ((double)(numBatches - 1) * (double)numBatches)) / grand;
+}
+
+std::string Utility::Strings::trim(const std::string& s){
+    const char* ws = " \t\r\n";
+    const size_t b = s.find_first_not_of(ws);
+    if(b == std::string::npos)
+        return "";
+    return s.substr(b, s.find_last_not_of(ws) - b + 1);
+}
+
+bool Utility::Strings::isMissingToken(const std::string& s){
+    std::string t = trim(s);
+    std::transform(t.begin(), t.end(), t.begin(), [](unsigned char c){ return (char)std::tolower(c); });
+    return t.empty() || t == "na" || t == "n/a" || t == "nan" || t == "?" || t == ".";
+}
+
+bool Utility::Strings::parseDouble(const std::string& s, double& x){
+    const std::string t = trim(s);
+    if(t.empty() || t.find_first_of("xX") != std::string::npos)
+        return false;
+    errno = 0;
+    char* end = nullptr;
+    const double v = std::strtod(t.c_str(), &end);
+    if(end == t.c_str() || *end != '\0' || errno == ERANGE || std::isfinite(v) == false)
+        return false;
+    x = v;
+    return true;
+}
+
+std::vector<std::string> Utility::Strings::splitLine(const std::string& line, char delim){
+    std::vector<std::string> cells;
+    std::string cell;
+    bool inQuote = false;
+    for(size_t i = 0; i < line.size(); i++){
+        const char c = line[i];
+        if(c == '"'){
+            if(inQuote && i + 1 < line.size() && line[i + 1] == '"'){
+                cell += '"';
+                i++;
+            }else{
+                inQuote = !inQuote;
+            }
+        }else if(c == delim && inQuote == false){
+            cells.push_back(trim(cell));
+            cell.clear();
+        }else{
+            cell += c;
+        }
+    }
+    cells.push_back(trim(cell));
+    return cells;
+}
+
+Utility::Table::Raw Utility::Table::read(const std::string& path, char delim, bool rn, bool cn){
+    std::ifstream file(path, std::ios::binary);
+    if(!file.is_open())
+        Msg::error("Could not open file: " + path);
+
+    Raw t;
+    std::string line;
+    int lineNo = 0;
+    size_t width = 0;
+    bool haveWidth = false;
+    while(std::getline(file, line)){
+        lineNo++;
+        if(lineNo == 1 && line.compare(0, 3, "\xEF\xBB\xBF") == 0)
+            line.erase(0, 3);
+        std::vector<std::string> cells = Strings::splitLine(line, delim);
+        size_t last = cells.size();
+        while(last > 0 && cells[last - 1].empty())
+            last--;
+        if(last == 0)
+            continue;       // blank line, or a line of nothing but delimiters (spreadsheet exports)
+
+        if(haveWidth == false){
+            width = last;
+            haveWidth = true;
+            if(width == 1 && line.find(';') != std::string::npos)
+                Msg::error(path + " seems to be semicolon-separated. BURL reads comma-separated (.csv) or tab-separated (.tsv) files.");
+            if(cn == true){
+                cells.resize(width);
+                t.colnames = cells;
+                size_t numeric = 0;
+                double dummy;
+                for(size_t c = (rn ? 1 : 0); c < cells.size(); c++)
+                    if(Strings::isMissingToken(cells[c]) == false && Strings::parseDouble(cells[c], dummy))
+                        numeric++;
+                if(numeric > 0 && numeric == cells.size() - (rn ? 1 : 0))
+                    Msg::error("The first line of " + path + " must be a header of column names, but it looks like data. Add a header row naming each trait.");
+                continue;
+            }
+        }
+        if(cells.size() < width)
+            Msg::error(path + ", line " + std::to_string(lineNo) + " has " + std::to_string(cells.size()) + " cells but the header has " + std::to_string(width) + ". Are cells missing from this row?");
+        for(size_t c = width; c < cells.size(); c++)
+            if(cells[c].empty() == false)
+                Msg::error(path + ", line " + std::to_string(lineNo) + " has more cells than the header (" + std::to_string(width) + "). Check for extra delimiters or decimal commas.");
+        cells.resize(width);
+
+        if(rn == true){
+            if(cells[0].empty())
+                Msg::error(path + ", line " + std::to_string(lineNo) + " has no name in its first column.");
+            t.rownames.push_back(cells[0]);
+            cells.erase(cells.begin());
+        }
+        t.cells.push_back(cells);
+        t.lines.push_back(lineNo);
+    }
+    if(haveWidth == false)
+        Msg::error(path + " is empty.");
+    if(t.cells.empty())
+        Msg::error(path + " has no data rows.");
+    if(t.cells[0].empty())
+        Msg::error(path + " has no data columns; the first column is read as the taxon name and the rest as traits.");
+    return t;
+}
+
+std::vector<std::vector<double>> Utility::Table::toNumbers(const Raw& t, const std::string& path, bool rn){
+    std::vector<std::vector<double>> out;
+    out.reserve(t.cells.size());
+    for(size_t r = 0; r < t.cells.size(); r++){
+        std::vector<double> row;
+        row.reserve(t.cells[r].size());
+        for(size_t c = 0; c < t.cells[r].size(); c++){
+            double x = std::numeric_limits<double>::quiet_NaN();
+            if(Strings::isMissingToken(t.cells[r][c]) == false && Strings::parseDouble(t.cells[r][c], x) == false){
+                const size_t hc = c + (rn ? 1 : 0);
+                const std::string col = (hc < t.colnames.size()) ? t.colnames[hc] : std::to_string(hc + 1);
+                Msg::error(path + ", line " + std::to_string(t.lines[r]) + (rn ? " (taxon \"" + t.rownames[r] + "\")" : "") + ": the value \"" + t.cells[r][c] + "\" in column \"" + col + "\" is not a number. Use NA or leave the cell empty for missing data.");
+            }
+            row.push_back(x);
+        }
+        out.push_back(row);
+    }
+    return out;
 }
 
 std::pair<double, double> Utility::Bayesian::credibleInterval(Eigen::VectorXd v){

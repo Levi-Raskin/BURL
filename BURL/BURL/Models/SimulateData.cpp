@@ -275,9 +275,9 @@ void SimulateData::checkRankUniformity(const Eigen::MatrixXd& rDat, const std::v
         writeRankRow("evo_omega", computeRank(omegaPosterior, sampledOmega), (int)omegaPosterior.size());
     }
     
-    if(std::find(cn.begin(), cn.end(), "intra_psi_(0,0)") != cn.end()){
+    if(std::find(cn.begin(), cn.end(), "intra_Lambda_(0,0)") != cn.end()){
         Eigen::VectorXd psiTrace = vcvTraceTrace(rDat, cn, "intra_psi", ntraits);
-        writeRankRow("intra_psi_trace", computeRank(psiTrace, truePsi.trace()), (int)psiTrace.size());
+        writeRankRow("intra_Lambda_trace", computeRank(psiTrace, truePsi.trace()), (int)psiTrace.size());
     }
 
     // --- shared intraspecific VCV and its omega ---

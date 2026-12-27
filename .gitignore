@@ -4,3 +4,5 @@ xcuserdata/
 /BURL/build
 build/
 /.vscode
+/examples/*_Outfile.tsv
+/examples/*_log.txt

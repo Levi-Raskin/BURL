@@ -2,6 +2,7 @@
 #include "Msg.hpp"
 #include "Probability.hpp"
 #include "RandomVariable.hpp"
+#include "UserSettings.hpp"
 #include "Utility.hpp"
 
 #include <algorithm>
@@ -35,7 +36,7 @@ IntraspecificHyperParameter::IntraspecificHyperParameter(int p, double scale) :
 void IntraspecificHyperParameter::appendNames(std::vector<std::string>& names) const {
     for(int i = 0; i < numTraits; i++)
         for(int j = 0; j < numTraits; j++)
-            names.push_back("intra_psi_(" + std::to_string(i) + "," + std::to_string(j) + ")");
+            names.push_back("intra_Lambda_(" + UserSettings::userSettings().getTraitLabel(i) + "," + UserSettings::userSettings().getTraitLabel(j) + ")");
     names.push_back("intra_omega_shape");
 }
 

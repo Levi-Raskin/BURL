@@ -6,6 +6,7 @@
 #include "BURL.hpp"
 #include "Probability.hpp"
 #include "TipModelV2.hpp"
+#include "UserSettings.hpp"
 
 #include <cmath>
 #include <iostream>
@@ -40,7 +41,7 @@ TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : TipModelInt
             if(std::isnan(tipDataIncomplete(i,j))){
                 ParameterDouble* newParm = new ParameterDouble(
                     0.0,
-                    "missing_" + tipName + "_(" + std::to_string(i) + "," + std::to_string(j) + ")"
+                    "missing_" + tipName + "_(" + std::to_string(i) + "," + UserSettings::userSettings().getTraitLabel(j) + ")"
                 );
                 newParm->setParmPrintConsole(false);
                 parameters.push_back(newParm);
@@ -96,7 +97,7 @@ TipModelV2::TipModelV2(std::string tn, Eigen::MatrixXd d, BURL* m) : TipModelInt
                 }
             }
             if(nObserved == 0)
-                Msg::error("Taxon " + tipName + " has no observed values for trait " + std::to_string(j));
+                Msg::error("Taxon " + tipName + " has no observed values for trait " + UserSettings::userSettings().getTraitLabel(j));
             const double colMean = sum / (double)nObserved;
             for(int i = 0; i < numRows; i++){
                 auto it = missingPkVals.find(std::make_pair(i, j));
@@ -178,13 +179,13 @@ std::vector<std::string> TipModelV2::getParameterNames(void){
         ParameterIntraspecificVarianceGibbs* piv = dynamic_cast<ParameterIntraspecificVarianceGibbs*>(parameters[p]);
         if(pim != nullptr){
             for(int i = 0; i < numCols; i++)
-                parmNames.push_back(pim->getName()+ "_" + std::to_string(i));
+                parmNames.push_back(pim->getName()+ "_" + UserSettings::userSettings().getTraitLabel(i));
         }else if(piv != nullptr){
             if(reportsVariance == false)
                 continue;
             for(int i = 0; i < numCols; i++)
                 for(int j = 0; j < numCols; j++)
-                    parmNames.push_back(piv->getName() + "_(" + std::to_string(i) + "," +  std::to_string(j) + ")");
+                    parmNames.push_back(piv->getName() + "_(" + UserSettings::userSettings().getTraitLabel(i) + "," + UserSettings::userSettings().getTraitLabel(j) + ")");
         }else{
             parmNames.push_back(parameters[p]->getName());
         }

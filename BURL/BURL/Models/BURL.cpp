@@ -92,7 +92,6 @@ BURL::BURL(Tree* backbone, const std::vector<std::string>& datRN, Eigen::MatrixX
     }
 
     for(const std::string& name : toDrop){
-        std::cout << "dropping " << name << std::endl;
         fixedTree.dropTip(name);
     }
 

@@ -1,10 +1,29 @@
-Input file name:                       
-Input tree file name:                  
+BURL version:                          0.1.0
+Run started:                           2026-12-27 13:11:10
+Command line:                          -i /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/LCdec3_10.csv -it /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/tree.txt -o /Users/levir/Documents/GitHub/BURL/test -n 1000000 -p 1000 -s 100 -nt 5 -marginalLikelihood
+Input file name:                       /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/LCdec3_10.csv
+Input tree file name:                  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/tree.txt
 Output file name:                      /Users/levir/Documents/GitHub/BURL/test
-Chain length:                          100000
+Chain length:                          1000000
 Number of chains:                      1
-Number of threads:                     1
+Number of threads:                     5
 Shared intraspecific VCV:              false
 Print-to-screen frequency:             1000
 Chain sampling frequency:              100
 Log-transform data:                    false
+Taxa used:                             8
+Specimens:                             110
+Taxa with a single specimen:           0
+Missing values:                        165
+Traits (8):                            Decile_3, Decile_4, Decile_5, Decile_6, Decile_7, Decile_8, Decile_9, Buccal_decile_10_cervical
+Tips in tree:                          8
+Tree tips left out (no data):          none
+Priors
+  Evolutionary VCV:                    Inverse-Wishart(scale = omega_evo * I, df = p + 2), p = number of traits; omega_evo ~ Gamma(shape 1, rate 1)
+  Intraspecific VCV:                   one per taxon: Inverse-Wishart(scale = omega * Psi0, df = p + 2); omega ~ Gamma(shape a, rate a)
+  Psi0:                                Wishart(df = p + 2, scale = s / (p + 2) * I); s = pooled within-taxon variance = 8.458174
+  a:                                   uniform over 48 log-spaced values from 0.25 to 50
+  Branch lengths:                      fixed at the values in the tree file
+Time elapsed (minutes):                0.2002
+log Marginal Likelihood:               -1622.865018
+Marginal Likelihood MC std. error:     0.463404

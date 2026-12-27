@@ -15,6 +15,7 @@ class ReadTSV{
                                                 ReadTSV(std::string filepath, bool rownames, bool colnames);
                                                 ReadTSV(std::string filepath, bool rownames, bool colnames, bool string);
         std::vector<std::string>                getColnames(void){return colnames;}
+        std::vector<int>                        getLineNumbers(void){return lineNumbers;}
         Eigen::MatrixXd                         getEigenMat(void);
         std::vector<std::vector<double>>        getReadData(void){return doubleData;}
         std::vector<std::vector<std::string>>   getReadStringData(void){return stringData;}
@@ -23,6 +24,7 @@ class ReadTSV{
     private:
         std::vector<std::vector<double>>        doubleData;
         std::vector<std::string>                colnames;
+        std::vector<int>                        lineNumbers;
         std::vector<std::string>                rownames;
         bool                                    hasColnames;
         bool                                    hasRownames;

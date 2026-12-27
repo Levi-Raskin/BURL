@@ -21,6 +21,7 @@ class IntraspecificHyperParameter{
         const Eigen::MatrixXd&                      getPsi(void) const { return psi; }
         const Eigen::MatrixXd&                      getPsiCholLower(void) const { return psiChol; }
         double                                      getLnNormConst(void) const { return lnNormConst; }
+        double                                      getPriorScale(void) const { return priorScaleMatrix(0, 0) * priorDof; }
         double                                      getShape(void) const { return shape; }
         unsigned long                               getVersion(void) const { return version; }
         double                                      lnConditionalOrdinate(const Eigen::MatrixXd& psiStar, double a, const std::vector<double>& omegas, const Eigen::MatrixXd& weightedPrecision) const;

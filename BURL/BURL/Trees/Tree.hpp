@@ -25,6 +25,7 @@ class Tree {
         void                                dropTip(std::string tip);
         void                                dropTip(int idx);
         void                                forceBinary(void);
+        void                                checkBifurcating(void);
         std::vector<Node*>                  getAllDescendants(Node* n);
         double                              getBranchLength(Node* e1, Node* e2);
         std::vector<Node*>&                 getDownPassSequence(void) { return downPassSequence; }
@@ -37,6 +38,7 @@ class Tree {
         void                                keepTips(std::vector<std::string> t);
         void                                print(void);
         void                                print(std::string header);
+        static std::string                  readNewickFile(const std::string& path);
         void                                reindexNodes(void);
         
     private:

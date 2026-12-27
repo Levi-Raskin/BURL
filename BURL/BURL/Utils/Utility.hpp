@@ -1,6 +1,7 @@
 #ifndef Utility_hpp
 #define Utility_hpp
 
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -16,6 +17,24 @@ namespace  Utility {
     namespace Math{
         // ln( sum_{i >= first} exp(x_i) ), computed stably; -infinity if the range is empty or every term is -infinity
         double                      logSumExp(const std::vector<double>& x, size_t first = 0);
+        // standard error of ln(mean_i exp(x_i)) over i >= first, from batch means; NaN if there are too few samples
+        double                      logMeanExpStdErr(const std::vector<double>& x, size_t first = 0, int numBatches = 20);
+    }
+    namespace Strings{
+        bool                        isMissingToken(const std::string& s);
+        bool                        parseDouble(const std::string& s, double& x);
+        std::vector<std::string>    splitLine(const std::string& line, char delim);
+        std::string                 trim(const std::string& s);
+    }
+    namespace Table{
+        struct Raw{
+            std::vector<std::string>                colnames;   // the whole header row, including the row-name column's header
+            std::vector<std::string>                rownames;
+            std::vector<std::vector<std::string>>   cells;      // data cells, without the row-name column
+            std::vector<int>                        lines;      // line number in the file of each data row
+        };
+        Raw                                         read(const std::string& path, char delim, bool rn, bool cn);
+        std::vector<std::vector<double>>            toNumbers(const Raw& t, const std::string& path, bool rn);
     }
     namespace Bayesian{
         std::pair<double, double>   credibleInterval(Eigen::VectorXd v);

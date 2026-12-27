@@ -5,10 +5,59 @@
 #include "RandomVariable.hpp"
 #include "Tree.hpp"
 
+#include <algorithm>
+#include <cctype>
 #include <cmath>
+#include <cstdlib>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <set>
 #include <vector>
+
+namespace {
+    // Readies a Newick string: refuses NEXUS, drops [comments] (e.g. [&R]), turns line breaks into spaces
+    std::string cleanNewick(const std::string& raw){
+        std::string lower = raw;
+        std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c){ return (char)std::tolower(c); });
+        if(lower.find("#nexus") != std::string::npos || lower.find("begin trees") != std::string::npos || lower.find("begin taxa") != std::string::npos)
+            Msg::error("The tree file looks like a NEXUS file, which BURL does not read. Save the tree as plain Newick, for example ((A:0.1,B:0.2):0.3,C:0.4); (in R: ape::write.tree).");
+
+        std::string s = raw;
+        if(s.compare(0, 3, "\xEF\xBB\xBF") == 0)
+            s.erase(0, 3);
+        std::string out;
+        int depth = 0;
+        bool inQuote = false;
+        char quote = 0;
+        for(char c : s){
+            if(inQuote){
+                out += c;
+                if(c == quote)
+                    inQuote = false;
+            }else if(depth > 0){
+                if(c == '[')
+                    depth++;
+                else if(c == ']')
+                    depth--;
+            }else if(c == '['){
+                depth = 1;
+            }else if(c == '\'' || c == '"'){
+                inQuote = true;
+                quote = c;
+                out += c;
+            }else{
+                out += (c == '\r' || c == '\n' || c == '\t') ? ' ' : c;
+            }
+        }
+        if(depth > 0)
+            Msg::error("The tree has a \"[\" comment that is never closed with \"]\".");
+        const size_t b = out.find_first_not_of(' ');
+        if(b == std::string::npos)
+            Msg::error("The tree file is empty.");
+        return out.substr(b, out.find_last_not_of(' ') - b + 1);
+    }
+}
 
 Tree::Tree(const Tree& t) {
 
@@ -87,12 +136,29 @@ Tree::Tree(std::vector<std::string> taxonNames, double lambda) {
 
 Tree::Tree(std::string newick){
     numTaxa = 0;
-    std::vector<std::string> newickTokens = parseNewickString(newick);
+    root = nullptr;
+    freeNode = nullptr;
+    std::vector<std::string> newickTokens = parseNewickString(cleanNewick(newick));
+    if(newickTokens.empty() || newickTokens[0] != "(")
+        Msg::error("The tree must be in Newick format and start with \"(\", for example ((A:0.1,B:0.2):0.3,C:0.4);");
+    int numOpen = 0, numClose = 0;
+    for(const std::string& t : newickTokens){
+        if(t == "(")
+            numOpen++;
+        else if(t == ")")
+            numClose++;
+    }
+    if(numOpen != numClose)
+        Msg::error("The tree has " + std::to_string(numOpen) + " \"(\" but " + std::to_string(numClose) + " \")\". Check for a missing or extra parenthesis.");
+
     Node* p = nullptr;
     bool readingBl = false;
+    std::string prev = "";
     for(int i = 0; i < newickTokens.size(); i++){
         std::string token = newickTokens[i];
         if(token == "("){
+            if(prev != "" && prev != "(" && prev != ",")
+                Msg::error("The tree has an unexpected \"(\" after \"" + prev + "\".");
             Node* newNode = addNode();
             if(p == nullptr){
                 root = newNode;
@@ -103,33 +169,69 @@ Tree::Tree(std::string newick){
             }
             p = newNode;
         }else if (token == ")" || token == ","){
+            if(prev == "(" || prev == "," || prev == ":")
+                Msg::error("The tree has an empty taxon name or branch length before \"" + token + "\".");
             if(p->getAncestor() == nullptr)
-                Msg::error("no anc found for p");
+                Msg::error("The tree has an unexpected \"" + token + "\" after the parenthesis that closes the whole tree.");
             p = p->getAncestor();
         }else if (token == ";"){
+            if(prev == ":")
+                Msg::error("The tree has a \":\" with no branch length after it.");
             if(p != root)
-                Msg::error("expecting to be at root");
+                Msg::error("The tree's parentheses do not close back to the root.");
         }else if (token == ":"){
+            if(prev == "(" || prev == "," || prev == ":")
+                Msg::error("The tree has an unexpected \":\".");
             readingBl = true;
         }else{
             if(readingBl == false){
-                Node* newNode = addNode();
-                newNode->addNeighbor(p);
-                newNode->setAncestor(p);
-                p->addNeighbor(newNode);
-                newNode->setName(token);
-                newNode->setIsTip(true);
-                tips.push_back(newNode);
-                numTaxa++;
-                p = newNode;
+                if(prev != ")"){        // a label after ")" names the internal node (a clade name or support value) and is ignored
+                    if(prev != "(" && prev != ",")
+                        Msg::error("The tree has an unexpected label \"" + token + "\" after \"" + prev + "\".");
+                    Node* newNode = addNode();
+                    newNode->addNeighbor(p);
+                    newNode->setAncestor(p);
+                    p->addNeighbor(newNode);
+                    newNode->setName(token);
+                    newNode->setIsTip(true);
+                    tips.push_back(newNode);
+                    numTaxa++;
+                    p = newNode;
+                }
             }else{
-                double x = stod(token);
+                char* end = nullptr;
+                double x = std::strtod(token.c_str(), &end);
+                if(end == token.c_str() || *end != '\0' || std::isfinite(x) == false)
+                    Msg::error("The tree has a branch length \"" + token + "\" that is not a number.");
                 if(p->getAncestor() != nullptr)
                     setBranch(p, p->getAncestor(), x);
                 readingBl = false;
             }
         }
+        prev = token;
     }
+
+    std::set<std::string> seen;
+    for(Node* t : tips)
+        if(seen.insert(t->getName()).second == false)
+            Msg::error("The taxon name \"" + t->getName() + "\" appears more than once in the tree.");
+
+    int numMissing = 0;
+    std::string example;
+    for(Node* n : nodes){
+        if(n == root)
+            continue;
+        std::pair<Node*,Node*> key;
+        initializeBranchLengthKey(key, n, n->getAncestor());
+        if(branchLengths.find(key) == branchLengths.end()){
+            numMissing++;
+            if(example.empty())
+                example = n->getIsTip() ? "taxon " + n->getName() : "an internal branch";
+        }
+    }
+    if(numMissing > 0)
+        Msg::error("The tree has no branch length for " + std::to_string(numMissing) + " of its " + std::to_string((int)nodes.size() - 1) + " branches (for example the branch to " + example + "). BURL needs a Newick tree with branch lengths, for example ((A:0.1,B:0.2):0.3,C:0.4);");
+
     initializeDownPassSequence();
     int idx = numTaxa;
     int tIdx = 0;
@@ -140,6 +242,15 @@ Tree::Tree(std::string newick){
             if (p->getIsTip() == false)
                 p->setIndex(idx++);
         }
+}
+
+std::string Tree::readNewickFile(const std::string& path){
+    std::ifstream file(path, std::ios::binary);
+    if(!file.is_open())
+        Msg::error("Could not open tree file: " + path);
+    std::stringstream ss;
+    ss << file.rdbuf();
+    return ss.str();
 }
 
 Tree::~Tree(void) {
@@ -404,12 +515,15 @@ void Tree::forceBinary(void){
         reroot(newRoot);
     }
     
-    for(Node* n : downPassSequence)
-        if(n->getDescendants().size() != 2 && n->getIsTip() == false){
-            print();
-            Msg::error("Tree is not binary");
-        }
-        
+    checkBifurcating();
+}
+
+void Tree::checkBifurcating(void){
+    for(Node* n : downPassSequence){
+        const size_t d = n->getDescendants().size();
+        if(n->getIsTip() == false && d != 2 && (n != root || d != 3))
+            Msg::error("The tree is not fully bifurcating: an internal node has " + std::to_string(d) + " descendants. Resolve polytomies first (in R: ape::multi2di); only the root may have three descendants.");
+    }
 }
 
 double Tree::getBranchLength(Node* e1, Node* e2) {
@@ -417,13 +531,8 @@ double Tree::getBranchLength(Node* e1, Node* e2) {
     std::pair<Node*,Node*> key;
     initializeBranchLengthKey(key, e1, e2);
     BranchLengths::iterator it = branchLengths.find(key);
-    if (it == branchLengths.end()){
-        print("Tree with issue");
-        std::cout << "for nodes: " << e1->getIndex() << " " << e2->getIndex() << std::endl;
-        std::cout << "for nodes: " << e1 << " " << e2 << std::endl;
-        std::cout << "e1 anc: " << e1->getAncestor()->getIndex() << std::endl;
+    if (it == branchLengths.end())
         Msg::error("Could not find branch to return");
-    }
     return it->second;
 }
 
@@ -492,26 +601,39 @@ std::vector<std::string>  Tree::parseNewickString(std::string newickStr){
     std::vector<std::string> tokens;
     
     std::string token = "";
+    bool inQuote = false;
+    char quote = 0;
+    auto flush = [&](void){
+        const size_t b = token.find_first_not_of(' ');
+        if(b != std::string::npos)
+            tokens.push_back(token.substr(b, token.find_last_not_of(' ') - b + 1));
+        token = "";
+    };
     for(int i = 0; i < newickStr.length(); i++){
         char c = newickStr[i];
-        if(c == '(' || c == ')' || c==',' || c==':' ||c == ';'){
-            if(token != ""){
-                tokens.push_back(token);
-                token = "";
-            }
+        if(inQuote){
+            if(c == quote)
+                inQuote = false;
+            else
+                token += c;
+        }else if(c == '\'' || c == '"'){
+            inQuote = true;
+            quote = c;
+        }else if(c == '(' || c == ')' || c==',' || c==':' ||c == ';'){
+            flush();
             tokens.push_back(std::string(1,c));
+            if(c == ';'){
+                if(newickStr.find_first_not_of(' ', i + 1) != std::string::npos)
+                    Msg::warning("The tree file has more text after the first \";\"; only the first tree is used.");
+                break;
+            }
         }else{
-            token += std::string(1,c);
+            token += c;
         }
     }
-    
-    if(token != "")
-        tokens.push_back(token);
-    
-//    for(int i = 0; i < tokens.size(); i++){
-//        std::cout << i << " " << tokens[i] << std::endl;
-//    }
-//        
+    if(inQuote)
+        Msg::error("The tree has a quoted name that is never closed.");
+    flush();
     
     return tokens;
 }

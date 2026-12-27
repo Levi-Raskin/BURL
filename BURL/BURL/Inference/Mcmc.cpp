@@ -12,7 +12,7 @@
 
 Mcmc::Mcmc(int ng, int pf, int sf, Model* m) : model(m), numCycles(ng), printFrequency(pf), sampleFrequency(sf) {
     UserSettings& settings = UserSettings::userSettings();
-    tracerFileName = settings.getOutputFile() + "_Outfile.tsv";
+    tracerFileName = settings.getTraceFile();
 }
 
 void Mcmc::run(void) {

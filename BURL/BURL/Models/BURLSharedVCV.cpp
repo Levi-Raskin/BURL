@@ -7,6 +7,7 @@
 #include "BURLSharedVCV.hpp"
 #include "ThreadPool.hpp"
 #include "TipModelInterface.hpp"
+#include "UserSettings.hpp"
 
 #include <string>
 #include <vector>
@@ -64,7 +65,7 @@ std::vector<std::string> BURLSharedVCV::getParameterNames(void){
     omegaHyper->appendNames(parmNames);
     for(int i = 0; i < numberOfTraits; i++)
         for(int j = 0; j < numberOfTraits; j++)
-            parmNames.push_back("intra_vcv_(" + std::to_string(i) + "," + std::to_string(j) + ")");
+            parmNames.push_back("intra_vcv_(" + UserSettings::userSettings().getTraitLabel(i) + "," + UserSettings::userSettings().getTraitLabel(j) + ")");
     parmNames.push_back("intra_omega");
     for(TipModelInterface* t : tipModels){
         std::vector<std::string> n = t->getParameterNames();

@@ -110,7 +110,7 @@ std::vector<std::string> MultivariateBrownianMotionV2::getParameterNames(void){
     //variance covariance matrix
     for(int i = 0; i < numberOfTraits; i++)
         for(int j = 0; j < numberOfTraits; j++)
-            parmValues.push_back("evo_vcv_(" + std::to_string(i) + "," +  std::to_string(j) + ")");
+            parmValues.push_back("evo_vcv_(" + UserSettings::userSettings().getTraitLabel(i) + "," + UserSettings::userSettings().getTraitLabel(j) + ")");
 
     //hyper-prior on the scale of the variance covariance matrix
     //(named so that it does not start with "evo_vcv", which the coverage check parses as an (i,j) element)
@@ -178,7 +178,7 @@ void MultivariateBrownianMotionV2::instantiateIndependentContrasts(void){
 
 double MultivariateBrownianMotionV2::lnPriorProbability(void){
 //    cachedLnP  = treeParam->lnProbability();
-    cachedLnP  = 0.0;
+    cachedLnP  = 0.0intra_Lambda_;
     cachedLnP += Probability::InverseWishart::lnPdfFromCholesky(evoChol, evoLogDet, psiCholLower, dof, lnIWnormConst, lnPScratch);
     cachedLnP += Probability::Gamma::lnPdf(omegaPriorShape, omegaPriorRate, omega);
     return cachedLnP;
