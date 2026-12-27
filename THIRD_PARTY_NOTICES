@@ -1,0 +1,8 @@
+Third-party software included in this project:
+
+Eigen
+https://libeigen.gitlab.io/
+
+Eigen is primarily licensed under the Mozilla Public License 2.0 (MPL-2.0).
+
+Third-party licenses applicable to Eigen components are documented in the Eigen directory.
