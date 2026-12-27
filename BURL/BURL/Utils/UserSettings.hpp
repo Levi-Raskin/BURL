@@ -13,6 +13,7 @@ class UserSettings {
                                         static UserSettings us;
                                         return us;
                                         }
+        void                        appendMarginalLikelihoodLog(double x);
         void                        appendOutputFile(std::string s) { outputFile = outputFile + s;}
         void                        initializeSettings(int argc, const char* argv[]);
         int                         getChainLength(void) { checkSettings(); return chainLength; }

@@ -172,7 +172,7 @@ int main(int argc, const char* argv[]) {
         
         if (settings.getMarginalLikelihood() == true) {
             MarginalLikelihood estimator = MarginalLikelihood(&tree, rawReadDatNames, &readDat);
-            std::cout << "Pr(X): " << estimator.run() << "\n";
+            settings.appendMarginalLikelihoodLog(estimator.run());
         }
         
         return 0;
@@ -199,9 +199,9 @@ std::string formatDuration(double seconds) {
 void printHeader(void) {
 
     std::cout << std::endl;
-    std::cout << "-----------------------------------------------------------------------" << std::endl;
+    std::cout << "-------------------------------------------------------------------------" << std::endl;
     std::cout << "   BURL - Between and within-group Uncertainty in Rates across Lineages" << std::endl;
     std::cout << "   * Levi Yoder Raskin (University of California, Berkeley)" << std::endl;
     std::cout << "   * John P. Huelsenbeck (University of California, Berkeley)" << std::endl;
-    std::cout << "-----------------------------------------------------------------------" << std::endl;
+    std::cout << "-------------------------------------------------------------------------" << std::endl;
 }

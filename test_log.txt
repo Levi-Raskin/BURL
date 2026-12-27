@@ -1,11 +1,1 @@
-Input file name:                       /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/LCdec3_10.csv
-Input tree file name:                  /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/tree.txt
-Output file name:                      /Users/levir/Documents/GitHub/BURL/test
-Chain length:                          1000000
-Number of chains:                      1
-Number of threads:                     1
-Shared intraspecific VCV:              true
-Print-to-screen frequency:             1000
-Chain sampling frequency:              100
-Log-transform data:                    false
-Time elapsed (minutes):                0.1214
+ln Marginal Likelihood:                /Users/levir/Documents/GitHub/PerikymataPhylogenetics/data/LCdec3_10.csv

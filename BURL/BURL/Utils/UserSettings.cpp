@@ -11,6 +11,14 @@
 #include "Msg.hpp"
 #include "UserSettings.hpp"
 
+void UserSettings::appendMarginalLikelihoodLog(double x){
+    std::ofstream log(logFile, std::ios::app);
+    if (!log.is_open())
+        Msg::error("Could not open log file: " + logFile);
+
+    log << "log Marginal Likelihood:                " << x << "\n";
+    log.close();
+}
 
 void UserSettings::checkSettings(void) {
 
