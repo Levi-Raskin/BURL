@@ -15,7 +15,7 @@ cmake -S BURL -B BURL/build
 cmake --build BURL/build -j
 ```
 
-This builds the program `BURL/build/burl`. Then, still inside the `BURL` folder you cloned, analyse the example data (8 great ape taxa, 8 perikymata traits, with missing values):
+This builds the program `BURL/build/burl`. Then, still inside the `BURL` folder you cloned, analyze the example data (8 great ape taxa, 8 perikymata traits, with missing values):
 
 ```{bash}
 ./BURL/build/burl \
