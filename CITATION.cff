@@ -1,0 +1,45 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: >-
+  BURL: Between and within-group Uncertainty in Rates across
+  Lineages.
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Levi
+    family-names: Raskin
+    email: levi_raskin@berkeley.edu
+    affiliation: 'University of California, Berkeley'
+    orcid: 'https://orcid.org/0009-0001-2680-8417'
+  - given-names: John
+    family-names: Huelsenbeck
+    email: johnh@berkeley.edu
+    affiliation: 'University of California, Berkeley'
+    orcid: 'https://orcid.org/0000-0002-3050-9997'
+identifiers:
+  - type: doi
+    value: 10.64898/2026.05.28.728593
+    description: bioRxiv manuscript
+repository-code: 'https://github.com/Levi-Raskin/BURL'
+abstract: >-
+  BURL is a hierarchical Bayesian tool for phylogenetic
+  comparative analysis of multivariate traits. It estimates
+  a unique intraspecific distribution for each taxon,
+  propagating uncertainty in 1) taxon means, 2) taxon
+  variance-covariance matrices, and 3) missing data within a
+  taxon into evolutionary parameter inference. BURL's output
+  can be used in downstream comparative analyses on taxon
+  means, taxon intraspecific covariance structure, or
+  evolutionary rates and covariances, effectively
+  propagating uncertainty in each parameter of interest into
+  a downstream analysis, like phylogenetic ANOVA or
+  modularity analyses.
+keywords:
+  - phylogenetic comparative methods
+  - intraspecific variation
+  - Bayesian inference
+license: GPL-3.0
