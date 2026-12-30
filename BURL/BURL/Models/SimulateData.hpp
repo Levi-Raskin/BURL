@@ -7,13 +7,14 @@
 #include <map>
 class SimulateData{
     public:
-                                                SimulateData(void);
+                                                SimulateData(bool fitSharedModel = false);
         void                                    checkCredInt(void);
         void                                    endIncrement(void);
         Eigen::MatrixXd*                        getSimulatedData(void){ return &data; };
         std::vector<std::string>                getSimulatedRownames(void){ return rownames; };
         Tree*                                   getSimulatedTree(void){ return tree; };
         double                                  getIncrementedElapsed(void) const { return incrementedElapsed; };
+        void                                    pairWith(const SimulateData& o);
         void                                    print(void);
         void                                    startIncrement(void);
         void                                    writeCoverage(void);
@@ -63,6 +64,7 @@ class SimulateData{
         double                                  trueHyperShape;     // ... and the shape of the Gamma prior on every intraspecific omega
         double                                  trueSharedOmega;    // ... and the hyper-prior draw that scaled its prior
         bool                                    sharedVCV;          // simulate and check the shared intraspecific VCV model
+        bool                                    fitShared;
         std::map<std::string, int>              tipNameToIndex;
         std::vector<std::string>                tipNames;
         std::map<std::pair<int, int>, double>   trueMissingValues;

@@ -16,7 +16,7 @@
 #include <iostream>
 #include <fstream>
 
-SimulateData::SimulateData(void) :
+SimulateData::SimulateData(bool fitSharedModel) :
     tree(nullptr),
     incrementedElapsed(0.0),
     incrementRunning(false),
@@ -36,7 +36,8 @@ SimulateData::SimulateData(void) :
     sampledOmega = 1.0;
     omegaInCredInt = 0;
     tipOmegaInCredInt = 0;
-    sharedVCV = settings.getSharedVCV();
+    fitShared = fitSharedModel;
+    sharedVCV = settings.getSharedVCV() && settings.getRankUniformTesting() && !fitShared;
     sharedOmegaInCredInt = 0;
     trueSharedOmega = 1.0;
     truePsi = Eigen::MatrixXd::Identity(ntraits, ntraits);
@@ -204,6 +205,15 @@ void SimulateData::simulateData(void){
         trueMissingValues.insert({{missingI, missingJ}, data(missingI, missingJ)});
         data(missingI, missingJ) = std::numeric_limits<double>::quiet_NaN();
     }
+}
+
+void SimulateData::pairWith(const SimulateData& o){
+    trials++;
+    sampledEvoVCV = o.sampledEvoVCV;
+    sampledOmega = o.sampledOmega;
+    trueTipMeans = o.trueTipMeans;
+    trueMissingValues = o.trueMissingValues;
+    tipNameToIndex = o.tipNameToIndex;
 }
 
 void SimulateData::startIncrement(void){
@@ -514,10 +524,10 @@ void SimulateData::checkCredInt(void){
 
     // the intraspecific VCV elements checked in this replicate: one shared matrix, or one per tip
     const int intraCoveredThisRep = (sharedVCV == true) ? sharedVCVCoveredThisRep : tipVCVCoveredThisRep;
-    const int intraElements       = ((sharedVCV == true) ? 1 : ntips) * ntraits * ntraits;
+    const int intraElements       = fitShared ? 0 : ((sharedVCV == true) ? 1 : ntips) * ntraits * ntraits;
 
     double evoRateThisRep     = (ntraits > 0) ? (double)evoVCVCovered / (double)(ntraits * ntraits) : std::nan("");
-    double tipVCVRateThisRep  = (ntips > 0 && ntraits > 0) ? (double)intraCoveredThisRep / (double)intraElements : std::nan("");
+    double tipVCVRateThisRep  = (intraElements > 0) ? (double)intraCoveredThisRep / (double)intraElements : std::nan("");
     double tipMeanRateThisRep = (ntips > 0 && ntraits > 0) ? (double)tipMeanCoveredThisRep / (double)(ntips * ntraits) : std::nan("");
 
     evoVCVRepCoverage.push_back(evoRateThisRep);
@@ -571,7 +581,7 @@ void SimulateData::print(void){
     // the intraspecific VCV rows: one shared matrix, or one per tip
     const bool shared      = (sharedVCV == true);
     const int  intraCovered = shared ? sharedVCVInCredInt.sum() : total;
-    const int  intraTotal   = trials * (shared ? 1 : ntips) * ntraits * ntraits;
+    const int  intraTotal   = fitShared ? 0 : trials * (shared ? 1 : ntips) * ntraits * ntraits;
     const int  omegaCovered = shared ? sharedOmegaInCredInt : tipOmegaInCredInt;
     const int  omegaTotal   = shared ? trials : trials * ntips;
     std::string intraLabel  = shared ? "Shared VCV coverage:" : "Tip VCV coverage:";
@@ -590,8 +600,10 @@ void SimulateData::print(void){
     std::cout << "-----------------------------------------------------------------------" << std::endl;
     std::cout << "Evolutionary VCV coverage:            " << vcvInCredInt.sum() << "/" << (trials * ntraits * ntraits) << "\t\t | (" << (double)vcvInCredInt.sum() / (trials * ntraits * ntraits) << ")" << "\n";
     std::cout << "Evolutionary VCV scale (omega):       " << omegaInCredInt << "/" << trials << "\t\t | (" << (double)omegaInCredInt / trials << ")" << "\n";
-    std::cout << intraLabel << intraCovered << "/" << intraTotal << "\t\t | (" << (double)intraCovered / intraTotal << ")" << "\n";
-    std::cout << omegaLabel << omegaCovered << "/" << omegaTotal << "\t\t | (" << (double)omegaCovered / omegaTotal << ")" << "\n";
+    if(fitShared == false){
+        std::cout << intraLabel << intraCovered << "/" << intraTotal << "\t\t | (" << (double)intraCovered / intraTotal << ")" << "\n";
+        std::cout << omegaLabel << omegaCovered << "/" << omegaTotal << "\t\t | (" << (double)omegaCovered / omegaTotal << ")" << "\n";
+    }
     std::cout << "Tip mean coverage:                    " << tipMeanInCredInt.sum() << "/" << (trials * ntips * ntraits) << "\t\t | (" << (double)tipMeanInCredInt.sum() / (trials * ntips * ntraits) << ")" << "\n";
     std::cout << "Missing data coverage:                " << imputedInCredInt.sum() << "/" << (trials * nimp) << "\t\t | (" << (double)imputedInCredInt.sum() / (trials * nimp) << ")" << "\n";
     std::cout << "-----------------------------------------------------------------------" << std::endl;
@@ -599,7 +611,8 @@ void SimulateData::print(void){
     std::cout << "-----------------------------------------------------------------------" << std::endl;
     std::cout << "Total coverage:                       " << totalStats.first << " +/- " << totalStats.second << "\n";
     std::cout << "Evolutionary VCV coverage:            " << evoStats.first << " +/- " << evoStats.second << "\n";
-    std::cout << intraLabel << tipVCVStats.first << " +/- " << tipVCVStats.second << "\n";
+    if(fitShared == false)
+        std::cout << intraLabel << tipVCVStats.first << " +/- " << tipVCVStats.second << "\n";
     std::cout << "Tip mean coverage:                    " << tipMeanStats.first << " +/- " << tipMeanStats.second << "\n";
     std::cout << "Missing data coverage:                " << missingStats.first << " +/- " << missingStats.second << "\n";
     std::cout << "-----------------------------------------------------------------------" << std::endl;
@@ -620,7 +633,7 @@ void SimulateData::writeCoverage(void){
     // the intraspecific VCV rows: one shared matrix, or one per tip
     const bool shared      = (sharedVCV == true);
     const int  intraCovered = shared ? sharedVCVInCredInt.sum() : total;
-    const int  intraTotal   = trials * (shared ? 1 : ntips) * ntraits * ntraits;
+    const int  intraTotal   = fitShared ? 0 : trials * (shared ? 1 : ntips) * ntraits * ntraits;
     const int  omegaCovered = shared ? sharedOmegaInCredInt : tipOmegaInCredInt;
     const int  omegaTotal   = shared ? trials : trials * ntips;
     std::string intraLabel  = shared ? "Shared VCV coverage:" : "Tip VCV coverage:";
@@ -639,8 +652,10 @@ void SimulateData::writeCoverage(void){
     log << "-----------------------------------------------------------------------\n";
     log << "Evolutionary VCV coverage:            " << vcvInCredInt.sum() << "/" << (trials * ntraits * ntraits) << " | (" << (double)vcvInCredInt.sum() / (trials * ntraits * ntraits) << ")" << "\n";
     log << "Evolutionary VCV scale (omega):       " << omegaInCredInt << "/" << trials << " | (" << (double)omegaInCredInt / trials << ")" << "\n";
-    log << intraLabel << intraCovered << "/" << intraTotal << " | (" << (double)intraCovered / intraTotal << ")" << "\n";
-    log << omegaLabel << omegaCovered << "/" << omegaTotal << " | (" << (double)omegaCovered / omegaTotal << ")" << "\n";
+    if(fitShared == false){
+        log << intraLabel << intraCovered << "/" << intraTotal << " | (" << (double)intraCovered / intraTotal << ")" << "\n";
+        log << omegaLabel << omegaCovered << "/" << omegaTotal << " | (" << (double)omegaCovered / omegaTotal << ")" << "\n";
+    }
     log << "Tip mean coverage:                    " <<  tipMeanInCredInt.sum() << "/" << (trials * ntips * ntraits) << " | (" << (double)tipMeanInCredInt.sum() / (trials * ntips * ntraits) << ")" << "\n";
     log << "Missing data coverage:                " <<  imputedInCredInt.sum() << "/" << (trials * nimp) << " | (" << (double)imputedInCredInt.sum() / (trials * nimp) << ")" << "\n";
 
@@ -656,7 +671,8 @@ void SimulateData::writeCoverage(void){
     log << "Total coverage: " << totalStats.first << " +/- " << totalStats.second << "\n";
     log << "-----------------------------------------------------------------------\n";
     log << "Evolutionary VCV coverage:            " << evoStats.first << " +/- " << evoStats.second << "\n";
-    log << intraLabel << tipVCVStats.first << " +/- " << tipVCVStats.second << "\n";
+    if(fitShared == false)
+        log << intraLabel << tipVCVStats.first << " +/- " << tipVCVStats.second << "\n";
     log << "Tip mean coverage:                    " << tipMeanStats.first << " +/- " << tipMeanStats.second << "\n";
     log << "Missing data coverage:                " << missingStats.first << " +/- " << missingStats.second << "\n";
 

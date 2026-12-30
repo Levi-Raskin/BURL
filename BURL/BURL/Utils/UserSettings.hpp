@@ -18,6 +18,7 @@ class UserSettings {
         void                        appendLog(const std::string& s);
         void                        appendMarginalLikelihoodLog(double x, double stdErr);
         void                        appendOutputFile(std::string s) { outputFile = outputFile + s;}
+        void                        setOutputFile(const std::string& s) { outputFile = s; }
         void                        initializeSettings(int argc, const char* argv[]);
         int                         getChainLength(void) { checkSettings(); return chainLength; }
         bool                        getCoverageCheck(void) { checkSettings(); return coverageCheck; }

@@ -44,7 +44,42 @@ int main(int argc, const char* argv[]) {
             int numReps = settings.getNumReps();
             
             SimulateData s = SimulateData();
-            
+            SimulateData sharedFit(true);
+            const bool simulateShared = settings.getSharedVCV() && settings.getRankUniformTesting();
+            const bool paired = settings.getSharedVCV() && !settings.getRankUniformTesting();
+            const std::string stem = settings.getOutputFile();
+
+            auto fit = [&](SimulateData& scorer, bool shared){
+                if(numChains > 1){
+                    std::vector<Model*> perikymataModels;
+                    perikymataModels.resize(numChains);
+                    for(int c = 0; c < numChains; c++){
+                        if(shared == false)
+                            perikymataModels[c] = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                        else
+                            perikymataModels[c] = new BURLSharedVCV(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                    }
+
+                    MetropolisCoupledMcmc mcmc(numCycles, pf, sf, perikymataModels);
+                    scorer.startIncrement();
+                    mcmc.run();
+                    scorer.endIncrement();
+                } else if (numChains == 1){
+                    Model* perikymataModel = nullptr;
+
+                    if(shared == false)
+                        perikymataModel = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+                    else
+                        perikymataModel = new BURLSharedVCV(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
+
+                    Mcmc mcmc(numCycles, pf, sf, perikymataModel);
+                    scorer.startIncrement();
+                    mcmc.run();
+                    scorer.endIncrement();
+                    delete perikymataModel;
+                }
+            };
+
             //--------------------------//
 
             for(int i = 0; i < numReps; i++){
@@ -65,47 +100,35 @@ int main(int argc, const char* argv[]) {
                 // Simulate data
                 s.simulateData();
                 
-                if(numChains > 1){
-                    std::vector<Model*> perikymataModels;
-                    perikymataModels.resize(numChains);
-                    for(int c = 0; c < numChains; c++){
-                        if(settings.getSharedVCV() == false)
-                            perikymataModels[c] = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
-                        else
-                            perikymataModels[c] = new BURLSharedVCV(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
-                    }
-
-                    MetropolisCoupledMcmc mcmc(numCycles, pf, sf, perikymataModels);
-                    s.startIncrement();
-                    mcmc.run();
-                    s.endIncrement();
-                } else if (numChains == 1){
-                    Model* perikymataModel = nullptr;
-                    
-                    if(settings.getSharedVCV() == false)
-                        perikymataModel = new BURL(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
-                    else
-                        perikymataModel = new BURLSharedVCV(s.getSimulatedTree(), s.getSimulatedRownames(), s.getSimulatedData());
-
-                    Mcmc mcmc(numCycles, pf, sf, perikymataModel);
-                    s.startIncrement();
-                    mcmc.run();
-                    s.endIncrement();
-                    delete perikymataModel;     // releases the sweep's worker threads
-                }
-                
-                // Check coverage
+                fit(s, simulateShared);
                 s.checkCredInt();
                 s.print();
+
+                if(paired){
+                    settings.setOutputFile(stem + "shared_");
+                    sharedFit.pairWith(s);
+                    fit(sharedFit, true);
+                    sharedFit.checkCredInt();
+                    std::cout << "Shared intraspecific VCV model fitted to the same data set" << std::endl;
+                    sharedFit.print();
+                    settings.setOutputFile(stem);
+                }
             }
 
             {
                 std::cout << "-----------------------------------------------------------------------" << std::endl;
                 std::cout << "All " << numReps << " reps completed | MCMC time: "
                           << formatDuration(s.getIncrementedElapsed()) << std::endl;
+                if(paired)
+                    std::cout << "Shared intraspecific VCV model MCMC time: " << formatDuration(sharedFit.getIncrementedElapsed()) << std::endl;
                 std::cout << "-----------------------------------------------------------------------" << std::endl;
             }
             
+            if(paired){
+                settings.setOutputFile(stem + "shared_");
+                sharedFit.writeCoverage();
+                settings.setOutputFile(stem);
+            }
             s.writeCoverage();
             settings.endTiming(formatDuration(s.getIncrementedElapsed()));
 
